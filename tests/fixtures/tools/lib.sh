@@ -8,6 +8,7 @@ fx_init() {
   git -C "${1:-.}" config commit.gpgsign false
   git -C "${1:-.}" config tag.gpgsign false
   git -C "${1:-.}" config core.autocrlf false
+  git -C "${1:-.}" config maintenance.auto false
 }
 
 fx_starter() {
@@ -87,6 +88,7 @@ fx_init_sha256() {
   git -C "${1:-.}" config commit.gpgsign false
   git -C "${1:-.}" config tag.gpgsign false
   git -C "${1:-.}" config core.autocrlf false
+  git -C "${1:-.}" config maintenance.auto false
 }
 
 fx_hooks_on() { git config core.hooksPath .githooks; }
