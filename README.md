@@ -39,6 +39,14 @@ This writes nine files and leaves the hooks off so the files can be read first:
 | `ROADMAP.md`, `BACKLOG.md`, `GLOSSARY.md` | The three root records |
 | `.githooks/pre-commit`, `.githooks/commit-msg` | The hooks |
 
+`init` works only when none of the nine files exist yet, or when all of them do. A repository that already has some of them, most often its own `AGENTS.md` or `BACKLOG.md`, is refused with exit 2 and nothing is written:
+
+```text
+agstd: error: 2 of 9 agstd files present; missing: .agstd-version, agstd.toml, ...
+```
+
+Until `init` can adopt such a repository, do it by hand: run `agstd init --no-activate` in an empty scratch repository, copy the missing files across, and leave the existing ones in place. Then run `agstd check`, which says what the existing files still need: `AGENTS.md` must link to `docs/agstd.md`, and `BACKLOG.md` needs a `## Deferred` heading.
+
 Run `agstd init` without the flag to turn the hooks on. Then declare the project's checks:
 
 ```toml
