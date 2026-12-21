@@ -474,9 +474,30 @@
     }
   ],
   "candidate_comparison": {
-    "final_patch_sha256": "cdcb4b2327f67d5a3d7359d3fee42ac871f910cd4c0a55ee6ea6ef19cb5f46c2",
-    "matches_last_attempt": true,
-    "post_failure_test_changes": []
+    "final_patch_sha256": "1f3227bc41c5f3dde640386210893f72bf566a318baa68acec0a75293d8be84b",
+    "matches_last_attempt": false,
+    "post_failure_test_changes": [
+      {
+        "path": "tests/fixtures/verify/154-lane-missing-evidence-for-several-specs/case.toml",
+        "reason": "Review round 1 (astra): drops a narrower ignore so the evidence object is asserted whole; strengthens the case."
+      },
+      {
+        "path": "tests/fixtures/verify/155-lane-one-missing-one-inconsistent/case.toml",
+        "reason": "Review round 1 (astra): asserts test_first_evidence {\"mode\": \"undeclared\"} instead of ignoring it; strengthens the case."
+      },
+      {
+        "path": "tests/fixtures/verify/163-reasons-tolerate-closed-stderr/case.toml",
+        "reason": "Review round 1 (astra): new case for a fix; a reason line written to a broken stderr must not lose the result or change the exit. Failed at 3cd5492 (exit 101), passes at the fix."
+      },
+      {
+        "path": "tests/fixtures/verify/163-reasons-tolerate-closed-stderr/run.sh",
+        "reason": "Review round 1 (astra): new case for a fix; a reason line written to a broken stderr must not lose the result or change the exit. Failed at 3cd5492 (exit 101), passes at the fix."
+      },
+      {
+        "path": "tests/fixtures/verify/163-reasons-tolerate-closed-stderr/setup.sh",
+        "reason": "Review round 1 (astra): new case for a fix; a reason line written to a broken stderr must not lose the result or change the exit. Failed at 3cd5492 (exit 101), passes at the fix."
+      }
+    ]
   },
   "prompts_used": [
     "lane@v0.1.0",
