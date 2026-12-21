@@ -8,6 +8,49 @@ Use this to show that every rule the repo promises really refuses a bad change. 
 - The change description: the pull request body. Where the repo has no pull requests, write it to `../<repo>-evidence/<branch>/description.md` and give the owner that path and its text in the conversation. `<repo>` is the repository directory's name; `<branch>` is the current branch.
 - Before first using a directory beside the repo, run `mkdir -p` on it. If it already holds files from other work (anything not written for this branch), stop and ask the owner.
 
+## Check and setup fields
+
+`agstd` runs each check in its own copy of the repo. That copy holds only the staged content (`agstd hook pre-commit`) or the commit (`agstd verify`). Untracked, ignored and unstaged files are not in it, so a check that needs `node_modules` or another installed folder fails until it has a `[[setup]]`: see "Checks that need installed dependencies" below.
+
+`[[checks]]`, one table per check:
+
+| Field | Meaning | Default |
+|---|---|---|
+| `name` | unique name, used in every result | required |
+| `group` | `"static"` runs in the hook and in `verify`; `"full"` runs only in `verify` | required |
+| `kind` | `"check"`, `"suite"` (tests) or `"acceptance"` (a deployed or end-to-end workflow); `static` allows only `"check"` | required |
+| `cmd` | the command as a list of arguments; no shell | required |
+| `dir` | folder to run in, relative to the top level | `"."` |
+| `host` | `any`, `linux`, `macos`, `linux-x86_64`, `linux-arm64`, `macos-arm64` or `macos-x86_64`; elsewhere the hook skips the check and `verify` marks it `pending` | `"any"` |
+| `timeout_secs` | whole seconds, at least 1 | 30 for `static`, 600 for `full` |
+| `needs` | names of the setups to run first | `[]` |
+| `workflow` | what an `acceptance` check exercises, in words; not allowed on other kinds | required for `acceptance` |
+| `outside_inputs` | a list of strings naming what the check uses from outside the repo, such as `["staging API"]`; copied into the `verify` result, not checked | `[]` |
+
+A `suite` check must also write a JSON report to the path in the environment variable `AGSTD_SUITE_REPORT`. `executed` is `passed` plus `failed`, and the top-level counts are the sum of the parts:
+
+```json
+{"schema": "agstd-json/v1", "completed": true, "selection": null, "empty_reason": null,
+ "counts": {"executed": 8, "passed": 8, "failed": 0, "skipped": 1, "todo": 0, "cancelled": 0},
+ "parts": [{"name": "unit", "completed": true,
+  "counts": {"executed": 8, "passed": 8, "failed": 0, "skipped": 1, "todo": 0, "cancelled": 0}}]}
+```
+
+`[[setup]]`, one table per install step:
+
+| Field | Meaning | Default |
+|---|---|---|
+| `name` | unique; lowercase letters, digits and `-` | required |
+| `cmds` | a list of commands, each a list of arguments; no shell | required |
+| `inputs` | globs for the tracked files the setup reads; a change to one runs it again | required |
+| `outputs` | folders the setup creates, relative to the top level and not tracked; kept between runs | required |
+| `tools` | names of programs on `PATH`; a changed program runs the setup again | `[]` |
+| `env` | environment variables for the setup and for every check that needs it; `{slot}` stands for the top level of the copy | `{}` |
+| `dir` | folder to run in, relative to the top level | `"."` |
+| `timeout_secs` | whole seconds, at least 1 | 600 |
+
+`cache_dirs` under `[paths]` lists untracked folders to keep between runs, such as a build cache.
+
 ## Checks that need installed dependencies
 
 In `agstd.toml`, give the install a `[[setup]]` table. For example:
