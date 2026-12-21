@@ -128,9 +128,9 @@ stdout_json = '''
   "loosening": null,
   "exceptions": [],
   "prompts_used": [],
-  "test_first_evidence": {}
+  "test_first_evidence": {"mode": "undeclared"}
 }
 '''
-stdout_json_ignore = ["/checks/*/duration_ms", "/result_digest", "/environment/host", "/environment/tool_versions/git", "/loosening", "/exceptions", "/prompts_used", "/test_first_evidence"]
+stdout_json_ignore = ["/checks/*/duration_ms", "/result_digest", "/environment/host", "/environment/tool_versions/git", "/loosening", "/exceptions", "/prompts_used"]
 check_result_digest = true
 changes = []

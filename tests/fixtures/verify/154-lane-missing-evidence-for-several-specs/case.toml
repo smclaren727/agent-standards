@@ -126,6 +126,6 @@ stdout_json = '''
   }
 }
 '''
-stdout_json_ignore = ["/checks/*/duration_ms", "/result_digest", "/environment/host", "/environment/tool_versions/git", "/loosening", "/exceptions", "/prompts_used", "/test_first_evidence/attempts/*/test_patch"]
+stdout_json_ignore = ["/checks/*/duration_ms", "/result_digest", "/environment/host", "/environment/tool_versions/git", "/loosening", "/exceptions", "/prompts_used"]
 check_result_digest = true
 changes = []

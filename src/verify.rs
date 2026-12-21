@@ -212,9 +212,11 @@ fn more(count: usize) -> String {
 }
 
 fn print_reasons(opts: &Options, result: &Value, reasons: lane::Reasons) {
+    let mut err = std::io::stderr().lock();
     let unrelated = result["candidate"]["base_is_ancestor"] == false;
     if unrelated {
-        eprintln!(
+        let _ = writeln!(
+            err,
             "verify: fail: base {} is not an ancestor of HEAD",
             line(opts.base.unwrap())
         );
@@ -227,13 +229,18 @@ fn print_reasons(opts: &Options, result: &Value, reasons: lane::Reasons) {
         let name = line(check["name"].as_str().unwrap());
         if let Some(error) = check["error"].as_str() {
             let rest = error.lines().skip(1).filter(|s| !s.is_empty()).count();
-            eprintln!(
+            let _ = writeln!(
+                err,
                 "verify: {status}: check {name}: {}{}",
                 line(error),
                 more(rest)
             );
         } else {
-            eprintln!("verify: fail: check {name}: exit {}", check["exit_code"]);
+            let _ = writeln!(
+                err,
+                "verify: fail: check {name}: exit {}",
+                check["exit_code"]
+            );
         }
     }
     let headers = &result["commit_headers"];
@@ -245,15 +252,17 @@ fn print_reasons(opts: &Options, result: &Value, reasons: lane::Reasons) {
     if let Some(commit) = invalid.next() {
         let sha = &commit["sha"].as_str().unwrap()[..7];
         let header = line(commit["header"].as_str().unwrap());
-        eprintln!(
+        let _ = writeln!(
+            err,
             "verify: fail: commit {sha}: not a valid header: {header}{}",
             more(invalid.count())
         );
     }
     if headers["pr_title_valid"] == false {
-        eprintln!("verify: fail: pr title: not a valid header");
+        let _ = writeln!(err, "verify: fail: pr title: not a valid header");
     } else if headers["breaking_preserved"] == false {
-        eprintln!(
+        let _ = writeln!(
+            err,
             "verify: fail: pr title: the range has a breaking change and the title has no breaking mark"
         );
     }
@@ -265,7 +274,8 @@ fn print_reasons(opts: &Options, result: &Value, reasons: lane::Reasons) {
         (version != VERSION).then_some((rev, version))
     });
     if let Some((rev, version)) = mismatches.next() {
-        eprintln!(
+        let _ = writeln!(
+            err,
             "verify: fail: prompt revision {}: {} differs from the pin {VERSION}{}",
             line(rev),
             line(version),
@@ -273,7 +283,8 @@ fn print_reasons(opts: &Options, result: &Value, reasons: lane::Reasons) {
         );
     }
     if let Some((spec, file)) = reasons.missing.first() {
-        eprintln!(
+        let _ = writeln!(
+            err,
             "verify: incomplete: lane evidence: {} is missing for {}{}",
             line(file),
             line(spec),
@@ -281,7 +292,7 @@ fn print_reasons(opts: &Options, result: &Value, reasons: lane::Reasons) {
         );
     }
     for (file, rule) in reasons.inconsistent {
-        eprintln!("verify: fail: lane evidence: {}: {rule}", line(&file));
+        let _ = writeln!(err, "verify: fail: lane evidence: {}: {rule}", line(&file));
     }
 }
 
