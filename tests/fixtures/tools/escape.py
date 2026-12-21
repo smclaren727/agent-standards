@@ -25,7 +25,9 @@ LINUX = sys.platform.startswith("linux")
 
 def daemonize(argv, env, detach):
     """Double fork into a new session; the grandchild execs argv. The starter
-    returns once the grandchild has exec'd (the pipe closes on exec)."""
+    returns once the grandchild has exec'd (the pipe closes on exec) and its
+    parent has exited. On macOS that parent first waits half a second: S8 lets
+    a grandchild escape when its parent exits before agstd lists its children."""
     r, w = os.pipe()
     if os.fork():
         os.close(w)
@@ -35,6 +37,8 @@ def daemonize(argv, env, detach):
     os.close(r)
     os.setsid()
     if os.fork():
+        if sys.platform == "darwin":
+            time.sleep(0.5)
         os._exit(0)
     pidfile.write_text(str(os.getpid()))
     null = os.open(os.devnull, os.O_RDWR)
