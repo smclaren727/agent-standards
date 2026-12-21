@@ -10,7 +10,7 @@ Use this to show that every rule the repo promises really refuses a bad change. 
 
 ## Check and setup fields
 
-`agstd` runs each check in its own copy of the repo. That copy holds only the staged content (`agstd hook pre-commit`) or the commit (`agstd verify`). Untracked, ignored and unstaged files are not in it, so a check that needs `node_modules` or another installed folder fails until it has a `[[setup]]`: see "Checks that need installed dependencies" below.
+`agstd` runs the checks one after another in a copy of the repo, not in your checkout. Before each check it resets the copy to the staged content (`agstd hook pre-commit`) or the commit (`agstd verify`), and keeps only the setup `outputs` and `cache_dirs`. Those folders are shared, not isolated: what one check changes in them, later checks and later runs can see. Your untracked, ignored and unstaged files are never in the copy, so a check that needs `node_modules` or another installed folder fails until it has a `[[setup]]`: see "Checks that need installed dependencies" below.
 
 `[[checks]]`, one table per check:
 

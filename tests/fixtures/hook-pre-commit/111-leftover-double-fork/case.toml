@@ -1,4 +1,4 @@
-description = "S8: sleep (on macOS the system /bin/sleep) left by a double fork into a new session, whose middle process exits at once, is killed and reported"
+description = "S8: sleep (on macOS the system /bin/sleep) left by a double fork into a new session, whose middle process exits (on macOS after half a second), is killed and reported"
 program = "sh"
 args = ["-c", "exec python3 ../driver.py drive doublefork"]
 exit = 0
