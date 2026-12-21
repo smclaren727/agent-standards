@@ -28,7 +28,7 @@ There is no published release yet, so build it from a checkout of this repositor
 agstd init --no-activate
 ```
 
-This writes nine files and leaves the hooks off so the files can be read first:
+This writes ten files and leaves the hooks off so the files can be read first:
 
 | File | Purpose |
 |---|---|
@@ -37,15 +37,20 @@ This writes nine files and leaves the hooks off so the files can be read first:
 | `docs/agstd.md` | The generated rules; not edited by hand |
 | `AGENTS.md` | The project's own instructions, linking to the rules |
 | `ROADMAP.md`, `BACKLOG.md`, `GLOSSARY.md` | The three root records |
-| `.githooks/pre-commit`, `.githooks/commit-msg` | The hooks |
+| `.githooks/pre-commit`, `.githooks/commit-msg`, `.githooks/pre-merge-commit` | The hooks; `pre-merge-commit` runs the same checks as `pre-commit` when `git merge` makes a commit |
 
-`init` works only when none of the nine files exist yet, or when all of them do. A repository that already has some of them, most often its own `AGENTS.md` or `BACKLOG.md`, is refused with exit 2 and nothing is written:
+A file that already exists is kept as it is and never rewritten, so `init` adopts a repository that has its own `AGENTS.md`, `BACKLOG.md` or hooks. It prints `wrote` or `kept` for each file, then a `todo:` line for each kept file that `agstd check` will refuse, with `check`'s own words:
 
 ```text
-agstd: error: 2 of 9 agstd files present; missing: .agstd-version, agstd.toml, ...
+wrote .agstd-version
+wrote agstd.toml
+kept AGENTS.md
+...
+todo: AGENTS.md: no Markdown link to docs/agstd.md
+next: stage these files, do each todo, then run agstd check --staged
 ```
 
-Until `init` can adopt such a repository, do it by hand: run `agstd init --no-activate` in an empty scratch repository, copy the missing files across, and leave the existing ones in place. Then run `agstd check`, which says what the existing files still need: `AGENTS.md` must link to `docs/agstd.md`, and `BACKLOG.md` needs a `## Deferred` heading.
+A path that is a directory or a symlink, or a hook that is not executable, is refused with exit 2 before anything is written. In a repository set up before the merge hook existed, `agstd check` warns that `.githooks/pre-merge-commit` is missing; run `agstd init` again to add it.
 
 Run `agstd init` without the flag to turn the hooks on. Then declare the project's checks:
 
@@ -71,7 +76,7 @@ A check that needs installed dependencies declares a `[[setup]]` entry, because 
 
 | Command | What it does |
 |---|---|
-| `agstd init [--no-activate]` | Writes the nine files and turns the hooks on |
+| `agstd init [--no-activate]` | Writes the missing starter files, keeps the rest, and turns the hooks on |
 | `agstd check [--staged]` | Checks the built-in rules: file sizes, records, the rules file, the config |
 | `agstd hook pre-commit` | Runs `check --staged` and every `static` check on the staged content |
 | `agstd hook commit-msg <file>` | Checks the commit header: `<type>[(scope)][!]: <description>` |
