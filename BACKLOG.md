@@ -2,6 +2,8 @@
 
 Work set aside during a build, added with the pull request that set it aside.
 
+- **The verify result does not carry its reasons.** `verify` prints why a run did not pass on stderr only (plan `docs/plans/2026-12-21-verify-reasons.md`, option A). Three causes are still absent from the JSON: which spec has no lane evidence (`{"mode": "undeclared"}` names none, and a run with several specs carries one evidence object), which lane rule an inconsistent evidence file broke, and a `--prompt-rev` version that differs from the pin. A field such as `"reasons": [{"part", "status", "message"}]` would carry them, at the cost of a schema change: every result's bytes and `result_digest` change, about 140 `verify/` fixtures and `tools/mkresult.py` move, and `--check-result` (`src/verify/saved.rs`, `valid`) must either require the field, which rejects results saved by v0.1.0, or treat it as optional. Likely needs `agstd-verify-result/v2`. Source: `docs/plans/2026-12-21-verify-reasons.md`.
+
 ## Deferred
 
 
