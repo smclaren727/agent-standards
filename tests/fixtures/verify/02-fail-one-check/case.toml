@@ -1,6 +1,9 @@
 description = "C.14 status: a failing check makes the result fail (1), coverage none; the other checks still ran."
 args = ["verify", "{{base}}"]
 exit = 1
+stderr = '''
+verify: fail: check build: exit 1
+'''
 stdout_json = '''
 {
   "schema": "agstd-verify-result/v1",

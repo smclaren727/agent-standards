@@ -1,6 +1,7 @@
 description = "Still-open R3: a hand-edited docs/agstd.md in the range fails `core` (1)."
 args = ["verify", "{{base}}"]
 exit = 1
+stderr_prefix = 'verify: fail: check core: '
 stdout_json = '''
 {
   "schema": "agstd-verify-result/v1",

@@ -1,6 +1,9 @@
 description = "C.14: a check over its timeout (1 s) is `fail` with `timed out after 1 s`; exit_code is null."
 args = ["verify", "{{base}}"]
 exit = 1
+stderr = '''
+verify: fail: check slow: timed out after 1 s
+'''
 stdout_json = '''
 {
   "schema": "agstd-verify-result/v1",

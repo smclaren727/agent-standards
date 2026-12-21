@@ -80,55 +80,122 @@ impl<'a> Evidence<'a> {
         Ok(evidence)
     }
 
-    fn consistent(&self, base: Option<&str>, version: &str) -> bool {
+    fn attempt_rule(&self) -> Option<String> {
         let Some(last) = self.attempts.last() else {
-            return false;
+            return Some("no attempts".into());
         };
-        let comparison = &self.candidate_comparison;
-        base.is_none_or(|b| self.current_base_sha == b)
-            && self.baseline_run.exit_code == 0
-            && self
-                .prompts_used
-                .iter()
-                .all(|p| super::prompt(p).is_some_and(|(_, v)| v == version))
-            && self.attempts.iter().enumerate().all(|(i, attempt)| {
-                let correction = match i {
-                    0 => attempt.correction_reason.is_none(),
-                    _ => attempt
-                        .correction_reason
-                        .is_some_and(|r| !r.trim().is_empty()),
-                };
-                correction
-                    && attempt.attempt == i as i64 + 1
-                    && digest(attempt.test_patch.as_bytes()) == attempt.test_patch_sha256
-            })
-            && last.failure_classification == "assertion_failure"
-            && last.exit_code != 0
-            && !last.failing_ids.is_empty()
-            && last
-                .failing_ids
-                .iter()
-                .all(|id| last.selected_ids.contains(id))
-            && comparison.matches_last_attempt
-                == (last.test_patch_sha256 == comparison.final_patch_sha256)
+        for (i, attempt) in self.attempts.iter().enumerate() {
+            if attempt.attempt != i as i64 + 1 {
+                return Some(format!("attempt {} is numbered {}", i + 1, attempt.attempt));
+            }
+        }
+        if self.attempts[0].correction_reason.is_some() {
+            return Some("attempt 1 has a correction_reason".into());
+        }
+        for attempt in &self.attempts[1..] {
+            if attempt
+                .correction_reason
+                .is_none_or(|r| r.trim().is_empty())
+            {
+                return Some(format!(
+                    "attempt {} has no correction_reason",
+                    attempt.attempt
+                ));
+            }
+        }
+        for attempt in &self.attempts {
+            if digest(attempt.test_patch.as_bytes()) != attempt.test_patch_sha256 {
+                return Some(format!(
+                    "attempt {}: test_patch does not match test_patch_sha256",
+                    attempt.attempt
+                ));
+            }
+        }
+        if last.failure_classification != "assertion_failure" {
+            return Some("the last attempt is not assertion_failure".into());
+        }
+        if last.exit_code == 0 {
+            return Some("the last attempt exited 0".into());
+        }
+        if last.failing_ids.is_empty() {
+            return Some("the last attempt has no failing_ids".into());
+        }
+        if last
+            .failing_ids
+            .iter()
+            .any(|id| !last.selected_ids.contains(id))
+        {
+            return Some("the last attempt has failing_ids outside selected_ids".into());
+        }
+        if self.baseline_run.exit_code != 0 {
+            return Some(format!(
+                "baseline_run exited {}",
+                self.baseline_run.exit_code
+            ));
+        }
+        None
     }
 
-    fn agrees_with_git(
+    fn local_rule(&self, base: Option<&str>, version: &str) -> Option<(u8, String)> {
+        if base.is_some_and(|b| self.current_base_sha != b) {
+            return Some((3, "current_base_sha is not the base".into()));
+        }
+        if let Some(rule) = self.attempt_rule() {
+            return Some((5, rule));
+        }
+        let comparison = &self.candidate_comparison;
+        let last = self.attempts.last().unwrap();
+        if comparison.matches_last_attempt
+            != (last.test_patch_sha256 == comparison.final_patch_sha256)
+        {
+            return Some((16, "matches_last_attempt is wrong".into()));
+        }
+        self.prompts_used
+            .iter()
+            .find(|p| super::prompt(p).unwrap().1 != version)
+            .map(|rev| {
+                (
+                    18,
+                    format!(
+                        "prompt revision {} differs from the pin {version}",
+                        super::line(rev)
+                    ),
+                )
+            })
+    }
+
+    fn git_rule(
         &self,
         root: &Path,
         head: &str,
         base: &str,
         spec: &str,
         globs: &[String],
-    ) -> Result<bool> {
+        before: u8,
+    ) -> Result<Option<String>> {
         let original = self.original_base_sha;
-        if self.spec_path != spec
-            || self.spec_sha != git::git(&["rev-parse", &format!("{head}:{spec}")])?
-            || (original != base
-                && (git::resolve(original).as_deref() != Ok(original)
-                    || git::git(&["merge-base", "--is-ancestor", original, base]).is_err()))
+        if self.spec_path != spec {
+            return Ok(Some(format!("spec_path is not {}", super::line(spec))));
+        }
+        if self.spec_sha != git::git(&["rev-parse", &format!("{head}:{spec}")])? {
+            return Ok(Some(format!(
+                "spec_sha is not the candidate's blob at {}",
+                super::line(spec)
+            )));
+        }
+        if before <= 4 {
+            return Ok(None);
+        }
+        if original != base
+            && (git::resolve(original).as_deref() != Ok(original)
+                || git::git(&["merge-base", "--is-ancestor", original, base]).is_err())
         {
-            return Ok(false);
+            return Ok(Some(
+                "original_base_sha is not an ancestor of the base".into(),
+            ));
+        }
+        if before <= 15 {
+            return Ok(None);
         }
         let paths: Vec<_> = globs.iter().map(|g| format!(":(glob){g}")).collect();
         let empty = empty_tree()?;
@@ -183,10 +250,12 @@ impl<'a> Evidence<'a> {
         }
         let comparison = &self.candidate_comparison;
         if digest(&output.stdout) != comparison.final_patch_sha256 {
-            return Ok(false);
+            return Ok(Some(
+                "final_patch_sha256 does not match the candidate's tests".into(),
+            ));
         }
-        if comparison.matches_last_attempt {
-            return Ok(true);
+        if before <= 17 || comparison.matches_last_attempt {
+            return Ok(None);
         }
         let patch = self.attempts.last().unwrap().test_patch;
         let expected = comparison
@@ -194,7 +263,10 @@ impl<'a> Evidence<'a> {
             .iter()
             .map(|c| c.path.as_bytes())
             .collect();
-        replay(root, original, head, &paths, patch, expected).map_err(|e| e.to_string())
+        let matches =
+            replay(root, original, head, &paths, patch, expected).map_err(|e| e.to_string())?;
+        Ok((!matches)
+            .then(|| "post_failure_test_changes does not list the changed test paths".into()))
     }
 }
 
@@ -296,8 +368,14 @@ pub fn consistent(value: &Value, base: Option<&str>, version: &str) -> Result<bo
             Ok(true)
         }
         Some("undeclared") => Ok(false),
-        _ => Ok(Evidence::parse(value)?.consistent(base, version)),
+        _ => Ok(Evidence::parse(value)?.local_rule(base, version).is_none()),
     }
+}
+
+#[derive(Default)]
+pub(super) struct Reasons {
+    pub(super) missing: Vec<(String, String)>,
+    pub(super) inconsistent: Vec<(String, String)>,
 }
 
 pub fn evaluate(
@@ -305,6 +383,7 @@ pub fn evaluate(
     cfg: &Config,
     head: &str,
     base: Option<&str>,
+    reasons: &mut Reasons,
 ) -> Result<(Value, &'static str)> {
     let na = |reason: &str| (json!({"mode":"not_applicable","reason":reason}), "pass");
     if cfg.off.contains_key("workflow_lane") {
@@ -331,6 +410,7 @@ pub fn evaluate(
         };
         let file = format!("docs/evidence/{stem}.json");
         if !view.exists(&file) {
+            reasons.missing.push((spec.to_owned(), file));
             result = Some((json!({"mode":"undeclared"}), "incomplete"));
             continue;
         }
@@ -345,8 +425,24 @@ pub fn evaluate(
                 &empty
             }
         };
-        let valid = evidence.consistent(Some(base), VERSION)
-            && evidence.agrees_with_git(view.root, head, base, spec, &cfg.paths["test_paths"])?;
+        let local = evidence.local_rule(Some(base), VERSION);
+        let before = local.as_ref().map_or(u8::MAX, |(n, _)| *n);
+        let git = evidence.git_rule(
+            view.root,
+            head,
+            base,
+            spec,
+            &cfg.paths["test_paths"],
+            before,
+        );
+        let rule = match local {
+            Some((_, rule)) => Some(git.ok().flatten().unwrap_or(rule)),
+            None => git?,
+        };
+        let valid = rule.is_none();
+        if let Some(rule) = rule {
+            reasons.inconsistent.push((file, rule));
+        }
         if result.is_none() || (!valid && matches!(result, Some((_, "pass")))) {
             result = Some((value, if valid { "pass" } else { "fail" }));
         }

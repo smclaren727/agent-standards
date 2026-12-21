@@ -65,7 +65,7 @@ pub(super) fn check(file: &str, opts: &Options) -> Result<i32> {
 fn matches_checkout(r: &Value, opts: &Options) -> bool {
     let mut live = json!({});
     if r["agstd_version"] != VERSION
-        || inspect(opts, &mut live, None) != Ok("pass")
+        || inspect(opts, &mut live, None, &mut lane::Reasons::default()) != Ok("pass")
         || live["candidate"] != r["candidate"]
         || live["test_first_evidence"] != r["test_first_evidence"]
     {

@@ -169,13 +169,19 @@ pub fn run(args: &[&str]) -> Result<i32> {
         "prompts_used":opts.prompts,"test_first_evidence":null
     });
     let tree = OnceCell::new();
-    let outcome = inspect(&opts, &mut result, Some(&tree));
+    let mut reasons = lane::Reasons::default();
+    let outcome = inspect(&opts, &mut result, Some(&tree), &mut reasons);
     if process::interrupted() {
         eprintln!("agstd: interrupted");
         return Ok(130);
     }
     let status = match outcome {
-        Ok(status) => status,
+        Ok(status) => {
+            if status != "pass" {
+                print_reasons(&opts, &result, reasons);
+            }
+            status
+        }
         Err((code, message)) => {
             let message = message.replace(['\n', '\r'], " ");
             eprintln!("agstd: error: {message}");
@@ -188,6 +194,95 @@ pub fn run(args: &[&str]) -> Result<i32> {
     result["result_digest"] = json!(saved::result_digest(&result)?);
     let text = serde_json::to_string_pretty(&result).unwrap();
     publish(out, &text, status, process::interrupted)
+}
+
+fn line(text: &str) -> String {
+    text.lines()
+        .next()
+        .unwrap_or_default()
+        .replace(char::is_control, " ")
+}
+
+fn more(count: usize) -> String {
+    if count == 0 {
+        String::new()
+    } else {
+        format!(" (+{count} more)")
+    }
+}
+
+fn print_reasons(opts: &Options, result: &Value, reasons: lane::Reasons) {
+    let unrelated = result["candidate"]["base_is_ancestor"] == false;
+    if unrelated {
+        eprintln!(
+            "verify: fail: base {} is not an ancestor of HEAD",
+            line(opts.base.unwrap())
+        );
+    }
+    for check in result["checks"].as_array().unwrap() {
+        let status = check["status"].as_str().unwrap();
+        if status == "pass" {
+            continue;
+        }
+        let name = line(check["name"].as_str().unwrap());
+        if let Some(error) = check["error"].as_str() {
+            let rest = error.lines().skip(1).filter(|s| !s.is_empty()).count();
+            eprintln!(
+                "verify: {status}: check {name}: {}{}",
+                line(error),
+                more(rest)
+            );
+        } else {
+            eprintln!("verify: fail: check {name}: exit {}", check["exit_code"]);
+        }
+    }
+    let headers = &result["commit_headers"];
+    let mut invalid = headers["commits"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .filter(|c| c["valid"] == false);
+    if let Some(commit) = invalid.next() {
+        let sha = &commit["sha"].as_str().unwrap()[..7];
+        let header = line(commit["header"].as_str().unwrap());
+        eprintln!(
+            "verify: fail: commit {sha}: not a valid header: {header}{}",
+            more(invalid.count())
+        );
+    }
+    if headers["pr_title_valid"] == false {
+        eprintln!("verify: fail: pr title: not a valid header");
+    } else if headers["breaking_preserved"] == false {
+        eprintln!(
+            "verify: fail: pr title: the range has a breaking change and the title has no breaking mark"
+        );
+    }
+    if unrelated {
+        return;
+    }
+    let mut mismatches = opts.prompts.iter().filter_map(|rev| {
+        let (_, version) = prompt(rev)?;
+        (version != VERSION).then_some((rev, version))
+    });
+    if let Some((rev, version)) = mismatches.next() {
+        eprintln!(
+            "verify: fail: prompt revision {}: {} differs from the pin {VERSION}{}",
+            line(rev),
+            line(version),
+            more(mismatches.count())
+        );
+    }
+    if let Some((spec, file)) = reasons.missing.first() {
+        eprintln!(
+            "verify: incomplete: lane evidence: {} is missing for {}{}",
+            line(file),
+            line(spec),
+            more(reasons.missing.len() - 1)
+        );
+    }
+    for (file, rule) in reasons.inconsistent {
+        eprintln!("verify: fail: lane evidence: {}: {rule}", line(&file));
+    }
 }
 
 fn publish(
@@ -251,6 +346,7 @@ fn inspect(
     opts: &Options,
     result: &mut Value,
     tree_slot: Option<&OnceCell<Result<Tree>>>,
+    reasons: &mut lane::Reasons,
 ) -> std::result::Result<&'static str, Stop> {
     let root = git::path(&["rev-parse", "--show-toplevel"])
         .map_err(|_| ("not_a_repo", "not a Git repository".into()))?;
@@ -313,8 +409,8 @@ fn inspect(
         result["test_first_evidence"] = json!({"mode":"not_applicable","reason":"no_spec_build"});
         return Ok("fail");
     }
-    let (evidence, lane_status) =
-        lane::evaluate(&view, &cfg, &head, base.as_deref()).map_err(|e| ("evidence", e))?;
+    let (evidence, lane_status) = lane::evaluate(&view, &cfg, &head, base.as_deref(), reasons)
+        .map_err(|e| ("evidence", e))?;
     let checks = if let Some(slot) = tree_slot {
         checks::run(&view, &cfg, &head, slot).map_err(history)?
     } else {

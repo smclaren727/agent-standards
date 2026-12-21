@@ -1,6 +1,9 @@
 description = "C.6 table via verify: a merge wrapper with no header line fails."
 args = ["verify", "{{base}}"]
 exit = 1
+stderr = '''
+verify: fail: commit {{c2:7}}: not a valid header: Merge branch 'side'
+'''
 stdout_json = '''
 {
   "schema": "agstd-verify-result/v1",

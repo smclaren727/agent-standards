@@ -1,6 +1,9 @@
 description = "R3/C.14: a check whose host this machine does not meet is pending; status pending (1), coverage partial."
 args = ["verify", "{{base}}"]
 exit = 1
+stderr = '''
+verify: pending: check far: needs host {{other_host}}, this is {{this_host}}
+'''
 stdout_json = '''
 {
   "schema": "agstd-verify-result/v1",

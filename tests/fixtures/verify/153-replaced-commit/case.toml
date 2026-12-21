@@ -1,6 +1,9 @@
 description = "R1: core rejects the original 801-line sample and the slot check reads good despite a replacement commit."
 args = ["verify", "{{base}}"]
 exit = 1
+stderr = '''
+verify: fail: check core: sample: 801 lines, limit 800
+'''
 stdout_json = '''
 {
   "schema": "agstd-verify-result/v1",

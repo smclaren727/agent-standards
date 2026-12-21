@@ -3,6 +3,7 @@ args = ["verify", "{{base0}}"]
 exit = 1
 stderr = '''
 executed 2 passed 2 failed 0
+verify: fail: lane evidence: docs/evidence/2026-12-10-greet.json: spec_sha is not the candidate's blob at docs/specs/2026-12-10-greet.md
 '''
 stdout_json = '''
 {

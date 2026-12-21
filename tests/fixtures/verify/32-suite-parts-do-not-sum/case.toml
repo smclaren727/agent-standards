@@ -1,6 +1,7 @@
 description = "Suite report: counts that are not the sum of the parts are contradictory: incomplete."
 args = ["verify", "{{base}}"]
 exit = 2
+stderr_prefix = 'verify: incomplete: check tests: '
 stdout_json = '''
 {
   "schema": "agstd-verify-result/v1",

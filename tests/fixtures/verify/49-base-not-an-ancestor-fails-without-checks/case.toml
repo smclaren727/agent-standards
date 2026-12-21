@@ -1,6 +1,9 @@
 description = "Settled: when both resolve and the base is not an ancestor, the result is a fail with no checks run."
 args = ["verify", "{{other}}"]
 exit = 1
+stderr = '''
+verify: fail: base {{other}} is not an ancestor of HEAD
+'''
 stdout_json = '''
 {
   "schema": "agstd-verify-result/v1",

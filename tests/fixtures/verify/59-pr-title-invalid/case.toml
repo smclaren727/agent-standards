@@ -1,6 +1,9 @@
 description = "M3: a title that is not a plain header fails."
 args = ["verify", "{{base}}", "--pr-title", "add a thing"]
 exit = 1
+stderr = '''
+verify: fail: pr title: not a valid header
+'''
 stdout_json = '''
 {
   "schema": "agstd-verify-result/v1",

@@ -2,6 +2,7 @@ description = "C.14: --out on a failing run still writes the file; the summary i
 args = ["verify", "{{base}}", "--out", "../out.json"]
 exit = 1
 stderr = '''
+verify: fail: check build: exit 1
 verify: fail
 '''
 check_result_digest = true

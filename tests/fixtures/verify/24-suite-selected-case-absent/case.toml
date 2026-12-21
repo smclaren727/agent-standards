@@ -1,6 +1,7 @@
 description = "T-table: a selected case absent from executed_ids is a fail."
 args = ["verify", "{{base}}"]
 exit = 1
+stderr_prefix = 'verify: fail: check tests: '
 stdout_json = '''
 {
   "schema": "agstd-verify-result/v1",

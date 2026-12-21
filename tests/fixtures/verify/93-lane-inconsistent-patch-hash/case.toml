@@ -3,6 +3,7 @@ args = ["verify", "{{base0}}"]
 exit = 1
 stderr = '''
 executed 2 passed 2 failed 0
+verify: fail: lane evidence: docs/evidence/2026-12-10-greet.json: attempt 1: test_patch does not match test_patch_sha256
 '''
 stdout_json = '''
 {

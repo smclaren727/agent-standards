@@ -1,6 +1,7 @@
 description = "T-table: a non-zero exit is a fail even with a complete report."
 args = ["verify", "{{base}}"]
 exit = 1
+stderr_prefix = 'verify: fail: check tests: '
 stdout_json = '''
 {
   "schema": "agstd-verify-result/v1",

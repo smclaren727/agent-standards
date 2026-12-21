@@ -1,6 +1,10 @@
 description = "C.14 order: a failed check and a pending one give fail (1)."
 args = ["verify", "{{base}}"]
 exit = 1
+stderr = '''
+verify: pending: check far: needs host {{other_host}}, this is {{this_host}}
+verify: fail: check build: exit 1
+'''
 stdout_json = '''
 {
   "schema": "agstd-verify-result/v1",

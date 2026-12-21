@@ -1,6 +1,7 @@
 description = "T3: a non-zero exit with no report is a fail with error `no suite report`."
 args = ["verify", "{{base}}"]
 exit = 1
+stderr_prefix = 'verify: fail: check tests: no suite report'
 stdout_json = '''
 {
   "schema": "agstd-verify-result/v1",

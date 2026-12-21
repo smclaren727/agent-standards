@@ -1,6 +1,7 @@
 description = "T-table: `completed` false is incomplete."
 args = ["verify", "{{base}}"]
 exit = 2
+stderr_prefix = 'verify: incomplete: check tests: '
 stdout_json = '''
 {
   "schema": "agstd-verify-result/v1",

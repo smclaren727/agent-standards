@@ -1,6 +1,9 @@
 description = "Settled: a fixup! commit in the range fails verify (it passes the hook)."
 args = ["verify", "{{base}}"]
 exit = 1
+stderr = '''
+verify: fail: commit {{c1:7}}: not a valid header: fixup! feat: add a
+'''
 stdout_json = '''
 {
   "schema": "agstd-verify-result/v1",

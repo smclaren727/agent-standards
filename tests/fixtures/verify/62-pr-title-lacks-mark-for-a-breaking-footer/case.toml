@@ -1,6 +1,9 @@
 description = "M2/settled: a BREAKING CHANGE footer in the range needs a breaking title."
 args = ["verify", "{{base}}", "--pr-title", "feat: drop a"]
 exit = 1
+stderr = '''
+verify: fail: pr title: the range has a breaking change and the title has no breaking mark
+'''
 stdout_json = '''
 {
   "schema": "agstd-verify-result/v1",

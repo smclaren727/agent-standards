@@ -1,6 +1,9 @@
 description = "C.14: a flag with a different baseline fails even when its skill revision matches the pin."
 args = ["verify", "{{base}}", "--prompt-rev", "lane@v0.2.0+skill:local@v0.1.0", "--prompt-rev", "comment-pass@v0.1.0"]
 exit = 1
+stderr = '''
+verify: fail: prompt revision lane@v0.2.0+skill:local@v0.1.0: v0.2.0 differs from the pin v0.1.0
+'''
 stdout_json = '''
 {
   "schema": "agstd-verify-result/v1",

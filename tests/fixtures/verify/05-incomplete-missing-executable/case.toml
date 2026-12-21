@@ -1,6 +1,9 @@
 description = "C.12 S8/C.14: an executable that is not found is incomplete (2); coverage none."
 args = ["verify", "{{base}}"]
 exit = 2
+stderr = '''
+verify: incomplete: check tool: agstd-fixture-no-such-tool: not found
+'''
 stdout_json = '''
 {
   "schema": "agstd-verify-result/v1",

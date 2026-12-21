@@ -1,6 +1,10 @@
 description = "Settled 4: two failing checks and a passing one after them are all reported."
 args = ["verify", "{{base}}"]
 exit = 1
+stderr = '''
+verify: fail: check a: exit 1
+verify: fail: check b: exit 2
+'''
 stdout_json = '''
 {
   "schema": "agstd-verify-result/v1",

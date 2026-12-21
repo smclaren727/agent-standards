@@ -1,6 +1,9 @@
 description = "R1/C.5: the check rules fail on the candidate: `core` fails, status fail (1)."
 args = ["verify", "{{base}}"]
 exit = 1
+stderr = '''
+verify: fail: check core: src/big.txt: 801 lines, limit 800
+'''
 stdout_json = '''
 {
   "schema": "agstd-verify-result/v1",

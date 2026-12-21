@@ -1,6 +1,9 @@
 description = "Settled: with no suite and no no_tests_reason the result is incomplete (2), even with an acceptance check passing."
 args = ["verify", "{{base}}"]
 exit = 2
+stderr = '''
+verify: incomplete: check suite_presence: no suite check and no tests_policy.no_tests_reason
+'''
 stdout_json = '''
 {
   "schema": "agstd-verify-result/v1",

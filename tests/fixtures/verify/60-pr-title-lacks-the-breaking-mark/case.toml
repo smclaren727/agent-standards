@@ -1,6 +1,9 @@
 description = "Settled: a breaking mark in the range that the title lacks fails; breaking_preserved false."
 args = ["verify", "{{base}}", "--pr-title", "feat: drop a"]
 exit = 1
+stderr = '''
+verify: fail: pr title: the range has a breaking change and the title has no breaking mark
+'''
 stdout_json = '''
 {
   "schema": "agstd-verify-result/v1",

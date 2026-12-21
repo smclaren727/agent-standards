@@ -1,6 +1,7 @@
 description = "T-table: zero executed with any skipped is a fail, whatever empty_reason says."
 args = ["verify", "{{base}}"]
 exit = 1
+stderr_prefix = 'verify: fail: check tests: '
 stdout_json = '''
 {
   "schema": "agstd-verify-result/v1",

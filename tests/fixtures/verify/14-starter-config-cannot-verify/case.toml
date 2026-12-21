@@ -1,6 +1,10 @@
 description = "Settled: the starter config has both reasons empty; verify exits 2 (incomplete) and shows what is missing."
 args = ["verify", "{{base}}"]
 exit = 2
+stderr = '''
+verify: incomplete: check suite_presence: no suite check and no tests_policy.no_tests_reason
+verify: incomplete: check acceptance_presence: no acceptance check and no tests_policy.no_acceptance_reason
+'''
 stdout_json = '''
 {
   "schema": "agstd-verify-result/v1",

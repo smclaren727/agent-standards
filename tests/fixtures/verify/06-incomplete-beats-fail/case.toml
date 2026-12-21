@@ -1,6 +1,10 @@
 description = "Global order: incomplete (2) wins over fail (1) and pending."
 args = ["verify", "{{base}}"]
 exit = 2
+stderr = '''
+verify: fail: check build: exit 1
+verify: incomplete: check tool: agstd-fixture-no-such-tool: not found
+'''
 stdout_json = '''
 {
   "schema": "agstd-verify-result/v1",

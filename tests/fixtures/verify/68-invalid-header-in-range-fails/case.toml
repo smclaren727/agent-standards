@@ -1,6 +1,9 @@
 description = "Settled: every header in the range is validated; `wip` fails."
 args = ["verify", "{{base}}"]
 exit = 1
+stderr = '''
+verify: fail: commit {{c1:7}}: not a valid header: wip
+'''
 stdout_json = '''
 {
   "schema": "agstd-verify-result/v1",

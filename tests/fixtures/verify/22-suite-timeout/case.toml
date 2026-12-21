@@ -1,6 +1,7 @@
 description = "T-table: a timeout is a fail (error `timed out after 1 s`)."
 args = ["verify", "{{base}}"]
 exit = 1
+stderr_prefix = 'verify: fail: check tests: timed out after 1 s'
 stdout_json = '''
 {
   "schema": "agstd-verify-result/v1",

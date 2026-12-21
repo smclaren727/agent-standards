@@ -1,0 +1,58 @@
+description = "verify-reasons AC 7 (Behaviour 1 and 3): the base is not an ancestor and the range has an invalid header: the base line, then the header line, and no check or lane line."
+args = ["verify", "{{other}}"]
+exit = 1
+stderr = '''
+verify: fail: base {{other}} is not an ancestor of HEAD
+verify: fail: commit {{c1:7}}: not a valid header: wip
+'''
+stdout_json = '''
+{
+  "schema": "agstd-verify-result/v1",
+  "agstd_version": "v0.1.0",
+  "status": "fail",
+  "coverage_claim": "none",
+  "error": null,
+  "candidate": {
+    "kind": "branch_head",
+    "sha": "{{head}}",
+    "tree": "{{tree}}",
+    "base_sha": "{{other}}",
+    "base_is_ancestor": false,
+    "merge_base_sha": "{{base}}",
+    "range_commits": 1,
+    "pr_title": null,
+    "config_digest": "{{cfgdig}}"
+  },
+  "environment": {
+    "hooks": {
+      "proves_hooks_ran": false
+    },
+    "outside_inputs": [],
+    "tool_versions": {}
+  },
+  "checks": [],
+  "commit_headers": {
+    "valid": true,
+    "commits": [
+      {
+        "sha": "{{c1}}",
+        "header": "feat: add a",
+        "valid": true,
+        "breaking": false
+      }
+    ],
+    "pr_title_valid": null,
+    "breaking_preserved": null
+  },
+  "loosening": null,
+  "exceptions": [],
+  "prompts_used": [],
+  "test_first_evidence": {
+    "mode": "not_applicable",
+    "reason": "no_spec_build"
+  }
+}
+'''
+stdout_json_ignore = ["/checks/*/duration_ms", "/result_digest", "/environment/host", "/environment/tool_versions/git", "/loosening", "/exceptions", "/prompts_used", "/candidate/range_commits", "/commit_headers"]
+check_result_digest = true
+changes = []
