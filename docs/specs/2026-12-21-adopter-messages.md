@@ -3,6 +3,7 @@
 Status: Approved
 Created: 2026-12-21
 Approved: 2026-12-21 by the owner: "Approve the spec"
+Amended: 2026-12-21, the suggested command in item 4 is `git add :/<path>`, which names the same file from any folder. Approved 2026-12-21 by the owner: "Approve the change"
 
 This spec amends C.2 to C.5 and C.9 of `docs/specs/2026-12-19-agstd-step1.md` where they give the messages below; everything else there stands. It comes from `docs/plans/2026-12-21-adopter-messages.md` (answered by the owner on 2026-12-21: "Accept all").
 
@@ -57,9 +58,9 @@ It comes after the `exception:` and `disabled:` lines and before every other `wa
 
 | Today | When the file is on disk |
 |---|---|
-| `agstd: error: <path> is missing` | `agstd: error: <path> is not tracked; run git add <path>` |
-| `fail: <path>: missing` | `fail: <path>: not tracked; run git add <path>` |
-| `warn: .githooks/pre-merge-commit: missing; agstd init writes it` | `warn: .githooks/pre-merge-commit: not tracked; run git add .githooks/pre-merge-commit` |
+| `agstd: error: <path> is missing` | `agstd: error: <path> is not tracked; run git add :/<path>` |
+| `fail: <path>: missing` | `fail: <path>: not tracked; run git add :/<path>` |
+| `warn: .githooks/pre-merge-commit: missing; agstd init writes it` | `warn: .githooks/pre-merge-commit: not tracked; run git add :/.githooks/pre-merge-commit` |
 
 Exit codes, order and the failure count do not change.
 
