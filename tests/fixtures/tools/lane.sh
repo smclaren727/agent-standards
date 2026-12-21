@@ -59,12 +59,14 @@ no_acceptance_reason = "Fixture has no acceptance."
     mkdir -p tests
     printf 'Caf\351\n1\n2\n3\n4\nold\n' > tests/header.txt
   fi
+  if [ -n "${FX_BASE_HOOK:-}" ]; then "$FX_BASE_HOOK"; fi
   git add -A
   fx_commit base0 2026-12-02T09:00:00+00:00 'chore: configure the toy'
   mkdir -p "$ev"
   git rev-parse HEAD > "$ev/base0"
   git switch -q -c feature
   case $variant in
+    bare) fx_finish_lane; return ;;
     nospec)
       printf '#!/bin/sh\necho "hello, world"\n' > src/greet.sh
       git add src/greet.sh
@@ -121,6 +123,12 @@ no_acceptance_reason = "Fixture has no acceptance."
     fx_commit ev 2026-12-05T09:00:00+00:00 'docs(evidence): record the test-first run'
   fi
   fx_finish_lane
+}
+
+fx_assert_renames() {
+  local want=$1 got
+  got=$(git diff-tree -r --name-status -M "$(cat "$FIXTURE_ROOT/ev/base0")" HEAD -- ':(top)docs/specs/' | grep -c '^R' || true)
+  [ "$got" = "$want" ] || { echo "expected $want renames, git reports $got" >&2; exit 1; }
 }
 
 fx_finish_lane() {
