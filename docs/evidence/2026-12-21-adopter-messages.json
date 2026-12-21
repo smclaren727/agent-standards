@@ -2,7 +2,7 @@
   "schema": "agstd-lane-evidence/v1",
   "mode": "parallel",
   "spec_path": "docs/specs/2026-12-21-adopter-messages.md",
-  "spec_sha": "b73d2138b94e5434a47cee61011bf3c3dd94a3b1",
+  "spec_sha": "ced2bc5439027cf9cda25a814878a0dbd9c04292",
   "original_base_sha": "5dd5221a6200a9bc4f1f98c77a5b24b1be1b92b9",
   "current_base_sha": "5dd5221a6200a9bc4f1f98c77a5b24b1be1b92b9",
   "baseline_run": {
@@ -279,9 +279,58 @@
     }
   ],
   "candidate_comparison": {
-    "final_patch_sha256": "057cb8f5b0c28d51ac20adeec49acad9e6624aae66f83d8cb0a92d5f21ca0022",
-    "matches_last_attempt": true,
-    "post_failure_test_changes": []
+    "final_patch_sha256": "f6f9bf5188098d42e419d7e9dcafc350a8f3ce4a2fc573731666a82032d5bdba",
+    "matches_last_attempt": false,
+    "post_failure_test_changes": [
+      {
+        "path": "tests/fixtures/check/01-after-init-nothing-staged/case.toml",
+        "reason": "The owner amended the spec after review: the suggested command is `git add :/<path>`. Only that text changed."
+      },
+      {
+        "path": "tests/fixtures/check/02-after-init-pin-config-staged/case.toml",
+        "reason": "The owner amended the spec after review: the suggested command is `git add :/<path>`. Only that text changed."
+      },
+      {
+        "path": "tests/fixtures/check/111-merge-hook-staged-missing-warns/case.toml",
+        "reason": "The owner amended the spec after review: the suggested command is `git add :/<path>`. Only that text changed."
+      },
+      {
+        "path": "tests/fixtures/check/125-pin-not-tracked-by-what-is-on-disk/case.toml",
+        "reason": "The owner amended the spec after review: the suggested command is `git add :/<path>`. Only that text changed."
+      },
+      {
+        "path": "tests/fixtures/check/126-config-not-tracked/case.toml",
+        "reason": "The owner amended the spec after review: the suggested command is `git add :/<path>`. Only that text changed."
+      },
+      {
+        "path": "tests/fixtures/check/127-records-not-tracked/case.toml",
+        "reason": "The owner amended the spec after review: the suggested command is `git add :/<path>`. Only that text changed."
+      },
+      {
+        "path": "tests/fixtures/check/128-merge-hook-not-tracked/case.toml",
+        "reason": "The owner amended the spec after review: the suggested command is `git add :/<path>`. Only that text changed."
+      },
+      {
+        "path": "tests/fixtures/check/130-suggested-command-works-from-a-subfolder/case.toml",
+        "reason": "New case, written by the orchestrator after review: runs the suggested command from a subfolder."
+      },
+      {
+        "path": "tests/fixtures/check/130-suggested-command-works-from-a-subfolder/run.sh",
+        "reason": "New case, written by the orchestrator after review: runs the suggested command from a subfolder."
+      },
+      {
+        "path": "tests/fixtures/check/130-suggested-command-works-from-a-subfolder/setup.sh",
+        "reason": "New case, written by the orchestrator after review: runs the suggested command from a subfolder."
+      },
+      {
+        "path": "tests/fixtures/commit-msg/13-after-init-nothing-staged/case.toml",
+        "reason": "The owner amended the spec after review: the suggested command is `git add :/<path>`. Only that text changed."
+      },
+      {
+        "path": "tests/fixtures/hook-pre-commit/09-pin-missing-from-index/case.toml",
+        "reason": "The owner amended the spec after review: the suggested command is `git add :/<path>`. Only that text changed."
+      }
+    ]
   },
   "prompts_used": [
     "lane@v0.1.0",
