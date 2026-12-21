@@ -1,0 +1,7 @@
+description = "init-adopt: folders are checked in write order: docs (file) is reported before a .githooks that is also a file."
+args = ["init"]
+exit = 2
+stderr = '''
+agstd: error: docs is not a directory
+'''
+changes = []

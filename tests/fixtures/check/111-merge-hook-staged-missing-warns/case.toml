@@ -1,0 +1,8 @@
+description = "init-adopt AC20 (check side): check --staged warns while the merge hook is not in the index."
+args = ["check", "--staged"]
+exit = 0
+stdout = '''
+warn: .githooks/pre-merge-commit: missing; agstd init writes it
+check: ok
+'''
+changes = []

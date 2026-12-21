@@ -1,0 +1,7 @@
+description = "init-adopt AC17: the same with --no-activate."
+args = ["init", "--no-activate"]
+exit = 2
+stderr = '''
+agstd: error: .githooks/pre-commit is not executable
+'''
+changes = []

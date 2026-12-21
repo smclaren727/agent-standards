@@ -1,0 +1,7 @@
+description = "init-adopt: a directory at .githooks/pre-merge-commit is exit 2 with is a directory."
+args = ["init"]
+exit = 2
+stderr = '''
+agstd: error: .githooks/pre-merge-commit is a directory
+'''
+changes = []

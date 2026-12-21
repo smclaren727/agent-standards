@@ -1,0 +1,12 @@
+description = "init-adopt AC10: hooks active, the starter tree with pre-merge-commit committed, a static check test ! -e bad, branch side adds bad: git merge --no-ff exits 1, HEAD unmoved, the output shows run no-bad: fail and hook: 1 failed."
+program = "sh"
+args = ["../run.sh"]
+exit = 0
+stdout = '''
+merge exit 1
+head unmoved
+run no-bad: fail, exit 1 (unconfined)
+hook: 1 failed
+Not committing merge; use 'git commit' to complete the merge.
+'''
+changes = [":index", ":objects", "bad"]

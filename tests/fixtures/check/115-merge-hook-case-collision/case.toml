@@ -1,0 +1,8 @@
+description = "init-adopt AC19: a path differing only in case from .githooks/pre-merge-commit fails (the reserved list holds ten files)."
+args = ["check", "--staged"]
+exit = 1
+stdout = '''
+fail: .githooks/Pre-Merge-Commit: differs only in case from .githooks/pre-merge-commit
+check: 1 failed
+'''
+changes = []

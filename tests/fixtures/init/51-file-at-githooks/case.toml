@@ -1,0 +1,7 @@
+description = "init-adopt AC16: a regular file .githooks: exit 2, nothing written."
+args = ["init"]
+exit = 2
+stderr = '''
+agstd: error: .githooks is not a directory
+'''
+changes = []

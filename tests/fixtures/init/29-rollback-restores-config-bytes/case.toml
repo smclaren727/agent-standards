@@ -2,9 +2,9 @@ description = "C.1 forced failure: rollback restores the repository config file'
 args = ["init"]
 exit = 2
 stderr = '''
-agstd: error: forced failure after write 10; rolled back
+agstd: error: forced failure after write 11; rolled back
 '''
 changes = []
 
 [env]
-AGSTD_TEST_FAIL_AFTER_WRITE = "10"
+AGSTD_TEST_FAIL_AFTER_WRITE = "11"

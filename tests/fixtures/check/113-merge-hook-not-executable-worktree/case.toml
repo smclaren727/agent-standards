@@ -1,0 +1,8 @@
+description = "init-adopt AC19: without --staged the mode is read from the working tree."
+args = ["check"]
+exit = 1
+stdout = '''
+fail: .githooks/pre-merge-commit: not executable
+check: 1 failed
+'''
+changes = []

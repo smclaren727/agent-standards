@@ -1,0 +1,41 @@
+description = "init-adopt AC4: one present, an AGENTS.md that links docs/agstd.md: nine wrote, one kept, no todo line, plain next line, activated."
+args = ["init"]
+exit = 0
+stdout = '''
+wrote .agstd-version
+wrote agstd.toml
+kept AGENTS.md
+wrote docs/agstd.md
+wrote BACKLOG.md
+wrote ROADMAP.md
+wrote GLOSSARY.md
+wrote .githooks/pre-commit
+wrote .githooks/commit-msg
+wrote .githooks/pre-merge-commit
+activated core.hooksPath = .githooks
+next: stage these files, then run agstd check --staged
+'''
+changes = [".agstd-version", ".githooks/commit-msg", ".githooks/pre-commit", ".githooks/pre-merge-commit", ":git-config", "BACKLOG.md", "GLOSSARY.md", "ROADMAP.md", "agstd.toml", "docs/agstd.md"]
+
+[files]
+".agstd-version" = "@pack/starter/tree/.agstd-version"
+"agstd.toml" = "@pack/starter/tree/agstd.toml"
+"docs/agstd.md" = "@pack/starter/tree/docs/agstd.md"
+"BACKLOG.md" = "@pack/starter/tree/BACKLOG.md"
+"ROADMAP.md" = "@pack/starter/tree/ROADMAP.md"
+"GLOSSARY.md" = "@pack/starter/tree/GLOSSARY.md"
+".githooks/pre-commit" = "@pack/starter/tree/.githooks/pre-commit"
+".githooks/commit-msg" = "@pack/starter/tree/.githooks/commit-msg"
+".githooks/pre-merge-commit" = "@pack/starter/tree/.githooks/pre-merge-commit"
+"AGENTS.md" = "agents.md"
+
+[modes]
+".agstd-version" = "644"
+"agstd.toml" = "644"
+"docs/agstd.md" = "644"
+"BACKLOG.md" = "644"
+"ROADMAP.md" = "644"
+"GLOSSARY.md" = "644"
+".githooks/pre-commit" = "755"
+".githooks/commit-msg" = "755"
+".githooks/pre-merge-commit" = "755"

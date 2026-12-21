@@ -1,0 +1,5 @@
+before=$(git rev-parse HEAD)
+out=$(git merge --no-verify --no-ff -m "Merge branch 'side'" -m "feat: bring in side" side 2>&1)
+echo "merge exit $?"
+after=$(git rev-parse HEAD)
+if [ "$before" = "$after" ]; then echo "head unmoved"; else echo "head moved"; fi

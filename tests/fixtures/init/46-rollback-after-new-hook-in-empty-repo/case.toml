@@ -1,0 +1,10 @@
+description = "init-adopt AC15/C.1: in an empty repository the new hook is write 10: N=10 rolls everything back."
+args = ["init"]
+exit = 2
+stderr = '''
+agstd: error: forced failure after write 10; rolled back
+'''
+changes = []
+
+[env]
+AGSTD_TEST_FAIL_AFTER_WRITE = "10"

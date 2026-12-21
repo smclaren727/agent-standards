@@ -1,0 +1,7 @@
+description = "init-adopt AC17: AGENTS.md and a 0644 pre-commit present, other files missing: exit 2, not executable, nothing written."
+args = ["init"]
+exit = 2
+stderr = '''
+agstd: error: .githooks/pre-commit is not executable
+'''
+changes = []

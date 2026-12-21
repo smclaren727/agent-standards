@@ -1,0 +1,12 @@
+description = "init-adopt AC10 end to end: a repo adopted with two hooks; agstd init writes the merge hook, it is committed (hooks skipped for that commit), then the same merge is refused. At the base init writes no merge hook, so the merge is made."
+program = "sh"
+args = ["../run.sh"]
+exit = 0
+stdout = '''
+merge exit 1
+head unmoved
+run no-bad: fail, exit 1 (unconfined)
+hook: 1 failed
+Not committing merge; use 'git commit' to complete the merge.
+'''
+changes = [".githooks/pre-merge-commit", ":index", ":objects", ":refs", "bad"]

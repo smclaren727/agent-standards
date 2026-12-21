@@ -1,0 +1,7 @@
+description = "init-adopt AC16: docs is a symlink: exit 2, nothing written."
+args = ["init"]
+exit = 2
+stderr = '''
+agstd: error: docs is a symlink
+'''
+changes = []

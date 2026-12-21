@@ -1,0 +1,10 @@
+description = "init-adopt AC11: the same repo with a check that passes (the branch adds ok.txt): the merge exits 0 and the commit has two parents."
+program = "sh"
+args = ["../run.sh"]
+exit = 0
+stdout = '''
+merge exit 0
+parents 3
+Merge branch 'side'
+'''
+changes = [":index", ":objects", ":refs", "ok.txt"]

@@ -7,7 +7,7 @@ use std::{
 };
 
 macro_rules! starter{($($p:literal),*)=>{[$(($p,include_bytes!(concat!("../tests/fixtures/starter/tree/",$p)) as &[u8])),*]}}
-pub const STARTER: [(&str, &[u8]); 9] = starter!(
+pub const STARTER: [(&str, &[u8]); 10] = starter!(
     ".agstd-version",
     "agstd.toml",
     "AGENTS.md",
@@ -16,7 +16,8 @@ pub const STARTER: [(&str, &[u8]); 9] = starter!(
     "ROADMAP.md",
     "GLOSSARY.md",
     ".githooks/pre-commit",
-    ".githooks/commit-msg"
+    ".githooks/commit-msg",
+    ".githooks/pre-merge-commit"
 );
 
 fn executable(path: &Path) -> bool {
@@ -69,35 +70,80 @@ fn activation(root: &Path) -> Result<bool> {
     }
     Ok(true)
 }
-pub fn init(root: &Path, activate: bool) -> Result<i32> {
-    let missing: Vec<_> = STARTER
-        .iter()
-        .map(|x| x.0)
-        .filter(|p| root.join(p).symlink_metadata().is_err())
-        .collect();
-    if !missing.is_empty() && missing.len() != 9 {
-        return Err(format!(
-            "{} of 9 agstd files present; missing: {}",
-            9 - missing.len(),
-            missing.join(", ")
-        ));
+fn present(root: &Path, path: &str) -> Result<bool> {
+    if let Some((dir, _)) = path.rsplit_once('/')
+        && !present_dir(root, dir)?
+    {
+        return Ok(false);
     }
-    if missing.is_empty() {
-        for (p, _) in &STARTER[7..] {
-            if !executable(&root.join(p)) {
-                return Err(format!("{p} is not executable"));
-            }
+    match root.join(path).symlink_metadata() {
+        Ok(m) if m.is_symlink() => Err(format!("{path} is a symlink")),
+        Ok(m) if m.is_dir() => Err(format!("{path} is a directory")),
+        Ok(m) if !m.is_file() => Err(format!("{path} is not a regular file")),
+        Ok(_) => Ok(true),
+        Err(e) if e.kind() == io::ErrorKind::NotFound => Ok(false),
+        Err(e) => Err(format!("cannot read {path}: {e}")),
+    }
+}
+fn present_dir(root: &Path, dir: &str) -> Result<bool> {
+    match root.join(dir).symlink_metadata() {
+        Ok(m) if m.is_symlink() => Err(format!("{dir} is a symlink")),
+        Ok(m) if !m.is_dir() => Err(format!("{dir} is not a directory")),
+        Ok(_) => Ok(true),
+        Err(e) if e.kind() == io::ErrorKind::NotFound => Ok(false),
+        Err(e) => Err(format!("cannot read {dir}: {e}")),
+    }
+}
+fn todo(root: &Path, path: &str) -> Result<Option<String>> {
+    let command = match path {
+        "AGENTS.md" | "BACKLOG.md" => None,
+        ".githooks/commit-msg" => Some("agstd hook commit-msg"),
+        ".githooks/pre-commit" | ".githooks/pre-merge-commit" => Some("agstd hook pre-commit"),
+        _ => return Ok(None),
+    };
+    let data = fs::read(root.join(path)).map_err(|e| format!("cannot read {path}: {e}"))?;
+    if let Some(cmd) = command {
+        Ok((!data.windows(cmd.len()).any(|w| w == cmd.as_bytes()))
+            .then(|| format!("{path}: does not run {cmd}")))
+    } else {
+        Ok(crate::check::record_error(
+            path,
+            &String::from_utf8_lossy(&data),
+        ))
+    }
+}
+pub fn init(root: &Path, activate: bool) -> Result<i32> {
+    let mut kept = Vec::new();
+    for (path, _) in STARTER {
+        if present(root, path)? {
+            kept.push(path);
+        }
+    }
+    for path in &kept {
+        if path.starts_with(".githooks/") && !executable(&root.join(path)) {
+            return Err(format!("{path} is not executable"));
+        }
+    }
+    let mut todos = Vec::new();
+    for path in &kept {
+        if let Some(message) = todo(root, path)? {
+            todos.push(format!("todo: {message}"));
         }
     }
     let activate = activate && activation(root)?;
     let mut tx = Transaction::with_failure_point();
-    if missing.is_empty() {
-        tx.lines
-            .push("all nine files present; none rewritten".into())
-    } else {
+    let writing = kept.len() != STARTER.len();
+    if writing {
         for (p, data) in STARTER {
-            tx.write(root, p, data, true)?;
+            if kept.contains(&p) {
+                tx.lines.push(format!("kept {p}"));
+            } else {
+                tx.write(root, p, data, true)?;
+            }
         }
+    } else {
+        tx.lines
+            .push("all agstd files present; none rewritten".into());
     }
     if activate {
         let config =
@@ -115,6 +161,17 @@ pub fn init(root: &Path, activate: bool) -> Result<i32> {
         git::git(&["config", "--local", "core.hooksPath", ".githooks"])?;
         tx.undo.push(undo);
         tx.record("activated core.hooksPath = .githooks".into())?;
+    }
+    let advice = if todos.is_empty() {
+        ""
+    } else {
+        " do each todo,"
+    };
+    tx.lines.extend(todos);
+    if writing {
+        tx.lines.push(format!(
+            "next: stage these files,{advice} then run agstd check --staged"
+        ));
     }
     tx.finish()
 }

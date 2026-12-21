@@ -1,7 +1,7 @@
-description = "C.4: all nine present and already active: nothing changes."
+description = "C.4: all ten present and already active: nothing changes."
 args = ["init"]
 exit = 0
 stdout = '''
-all nine files present; none rewritten
+all agstd files present; none rewritten
 '''
 changes = []

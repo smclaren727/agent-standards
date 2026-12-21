@@ -1,0 +1,10 @@
+description = "init-adopt: the merge-hook warning is placed among the warn lines by path."
+args = ["check", "--staged"]
+exit = 0
+stdout = '''
+warn: .githooks/pre-merge-commit: missing; agstd init writes it
+warn: TODO.md: likely duplicate of a root record
+warn: concepts.md: likely duplicate of a root record
+check: ok
+'''
+changes = []

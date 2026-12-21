@@ -134,6 +134,24 @@ fn size(
         errors.push(format!("{path}: {} bytes, limit {max}", bytes))
     }
 }
+pub(crate) fn record_error(path: &str, text: &str) -> Option<String> {
+    match path {
+        "AGENTS.md"
+            if !links(text, true)
+                .iter()
+                .any(|p| p.split('#').next() == Some(RULES)) =>
+        {
+            Some(format!("{path}: no Markdown link to docs/agstd.md"))
+        }
+        "BACKLOG.md"
+            if !outside(text.lines())
+                .any(|l| pattern!(r"^##[ \t]+Deferred[ \t]*(#+[ \t]*)?$").is_match(l)) =>
+        {
+            Some(format!("{path}: no '## Deferred' heading"))
+        }
+        _ => None,
+    }
+}
 pub fn diagnostics(view: &View, cfg: &Config) -> Result<(Vec<String>, Vec<String>)> {
     let mut output = Vec::new();
     for e in &cfg.exceptions {
@@ -167,7 +185,11 @@ pub fn diagnostics(view: &View, cfg: &Config) -> Result<(Vec<String>, Vec<String
         let display = key.to_string_lossy();
         let path = display.as_ref();
         let Some(entry) = view.files.get(key) else {
-            errors.push(format!("{path}: missing"));
+            if path == ".githooks/pre-merge-commit" {
+                output.push(format!("warn: {path}: missing; agstd init writes it"));
+            } else {
+                errors.push(format!("{path}: missing"));
+            }
             continue;
         };
         for name in reserved.into_iter().chain(["ARCHITECTURE.md"]) {
@@ -215,26 +237,16 @@ pub fn diagnostics(view: &View, cfg: &Config) -> Result<(Vec<String>, Vec<String
                 Default::default()
             };
             match path {
-                ".githooks/pre-commit" | ".githooks/commit-msg" if !entry.executable => {
+                _ if reserved.contains(&path)
+                    && path.starts_with(".githooks/")
+                    && !entry.executable =>
+                {
                     errors.push(format!("{path}: not executable"))
                 }
                 RULES if data != cfg.rules().as_bytes() => errors.push(format!(
                     "{path}: differs from the generated rules; run agstd upgrade --sync-rules"
                 )),
-                "AGENTS.md"
-                    if !links(&text, true)
-                        .iter()
-                        .any(|p| p.split('#').next() == Some(RULES)) =>
-                {
-                    errors.push(format!("{path}: no Markdown link to docs/agstd.md"))
-                }
-                "BACKLOG.md"
-                    if !outside(text.lines())
-                        .any(|l| pattern!(r"^##[ \t]+Deferred[ \t]*(#+[ \t]*)?$").is_match(l)) =>
-                {
-                    errors.push(format!("{path}: no '## Deferred' heading"))
-                }
-                _ => {}
+                _ => errors.extend(record_error(path, &text)),
             }
             size(cfg, key, facts, &text, data.len(), &mut errors);
             if duplicate && !redirect(&text) {

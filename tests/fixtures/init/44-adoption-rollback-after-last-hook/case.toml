@@ -1,0 +1,10 @@
+description = "init-adopt AC14: as 43 with N=9, the last file (pre-merge-commit): the whole run undone, the project's pre-push and the existing .githooks folder stay."
+args = ["init"]
+exit = 2
+stderr = '''
+agstd: error: forced failure after write 9; rolled back
+'''
+changes = []
+
+[env]
+AGSTD_TEST_FAIL_AFTER_WRITE = "9"

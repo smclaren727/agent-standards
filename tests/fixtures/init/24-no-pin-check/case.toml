@@ -2,7 +2,7 @@ description = "C.4: init runs no pin check."
 args = ["init"]
 exit = 0
 stdout = '''
-all nine files present; none rewritten
+all agstd files present; none rewritten
 activated core.hooksPath = .githooks
 '''
 changes = [":git-config"]

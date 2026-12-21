@@ -1,7 +1,18 @@
-description = "I3: seven of nine present is exit 2 and nothing is written."
+description = "init-adopt AC5 (init/07 shape): eight of ten present, committed: init writes ROADMAP.md and GLOSSARY.md, keeps the eight, no todo."
 args = ["init"]
-exit = 2
-stderr = '''
-agstd: error: 7 of 9 agstd files present; missing: ROADMAP.md, GLOSSARY.md
+exit = 0
+stdout = '''
+kept .agstd-version
+kept agstd.toml
+kept AGENTS.md
+kept docs/agstd.md
+kept BACKLOG.md
+wrote ROADMAP.md
+wrote GLOSSARY.md
+kept .githooks/pre-commit
+kept .githooks/commit-msg
+kept .githooks/pre-merge-commit
+activated core.hooksPath = .githooks
+next: stage these files, then run agstd check --staged
 '''
-changes = []
+changes = ["GLOSSARY.md", "ROADMAP.md", ":git-config"]

@@ -42,6 +42,14 @@ stdout_json = '''
     },
     {
       "category": "rule_change",
+      "path": ".githooks/pre-merge-commit",
+      "old_path": null,
+      "change": "added",
+      "effect": "unknown",
+      "summary": "hook added"
+    },
+    {
+      "category": "rule_change",
       "path": "agstd.toml",
       "old_path": null,
       "change": "added",

@@ -1,4 +1,4 @@
-description = "First commit: the branch has no commit yet; the hook still runs; the slot's HEAD is unborn on the parent's branch and `git diff --cached` lists everything staged (11 paths)."
+description = "First commit: the branch has no commit yet; the hook still runs; the slot's HEAD is unborn on the parent's branch and `git diff --cached` lists everything staged (12 paths)."
 args = ["hook", "pre-commit"]
 exit = 0
 stdout = '''
@@ -9,6 +9,6 @@ hook: ok
 stderr = '''
 BRANCH main
 HEAD none
-STAGED 11
+STAGED 12
 '''
 changes = []

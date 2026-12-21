@@ -1,7 +1,7 @@
-description = "C.4: a directory at a starter path counts as present."
+description = "init-adopt AC16: a directory at a starter path is a precondition failure, nothing written."
 args = ["init"]
 exit = 2
 stderr = '''
-agstd: error: 1 of 9 agstd files present; missing: .agstd-version, agstd.toml, docs/agstd.md, BACKLOG.md, ROADMAP.md, GLOSSARY.md, .githooks/pre-commit, .githooks/commit-msg
+agstd: error: AGENTS.md is a directory
 '''
 changes = []

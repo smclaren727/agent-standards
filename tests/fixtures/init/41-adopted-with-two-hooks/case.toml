@@ -1,0 +1,23 @@
+description = "init-adopt AC8: a repo adopted with two hooks (nine present, committed, hooks active): nine kept, wrote .githooks/pre-merge-commit, next line; no activation line."
+args = ["init"]
+exit = 0
+stdout = '''
+kept .agstd-version
+kept agstd.toml
+kept AGENTS.md
+kept docs/agstd.md
+kept BACKLOG.md
+kept ROADMAP.md
+kept GLOSSARY.md
+kept .githooks/pre-commit
+kept .githooks/commit-msg
+wrote .githooks/pre-merge-commit
+next: stage these files, then run agstd check --staged
+'''
+changes = [".githooks/pre-merge-commit"]
+
+[files]
+".githooks/pre-merge-commit" = "@pack/starter/tree/.githooks/pre-merge-commit"
+
+[modes]
+".githooks/pre-merge-commit" = "755"

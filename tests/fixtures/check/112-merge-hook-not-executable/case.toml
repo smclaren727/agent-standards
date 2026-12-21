@@ -1,0 +1,8 @@
+description = "init-adopt AC19: a tracked .githooks/pre-merge-commit without the execute bit fails."
+args = ["check", "--staged"]
+exit = 1
+stdout = '''
+fail: .githooks/pre-merge-commit: not executable
+check: 1 failed
+'''
+changes = []

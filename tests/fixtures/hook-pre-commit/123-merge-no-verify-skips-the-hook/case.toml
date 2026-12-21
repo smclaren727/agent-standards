@@ -1,0 +1,9 @@
+description = "init-adopt (failure cases): git merge --no-verify skips pre-merge-commit: the merge that a failing check would refuse is made."
+program = "sh"
+args = ["../run.sh"]
+exit = 0
+stdout = '''
+merge exit 0
+head moved
+'''
+changes = [":index", ":objects", ":refs", "bad"]

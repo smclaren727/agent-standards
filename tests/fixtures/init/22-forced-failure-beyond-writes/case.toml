@@ -1,4 +1,4 @@
-description = "C.1: N above the number of writes has no effect."
+description = "C.1 and init-adopt AC15: N above the number of writes (11 in an empty repo) has no effect."
 args = ["init"]
 exit = 0
 stdout = '''
@@ -11,12 +11,14 @@ wrote ROADMAP.md
 wrote GLOSSARY.md
 wrote .githooks/pre-commit
 wrote .githooks/commit-msg
+wrote .githooks/pre-merge-commit
 activated core.hooksPath = .githooks
+next: stage these files, then run agstd check --staged
 '''
-changes = [".agstd-version", ".githooks/commit-msg", ".githooks/pre-commit", ":git-config", "AGENTS.md", "BACKLOG.md", "GLOSSARY.md", "ROADMAP.md", "agstd.toml", "docs/agstd.md"]
+changes = [".agstd-version", ".githooks/commit-msg", ".githooks/pre-merge-commit", ".githooks/pre-commit", ":git-config", "AGENTS.md", "BACKLOG.md", "GLOSSARY.md", "ROADMAP.md", "agstd.toml", "docs/agstd.md"]
 
 [env]
-AGSTD_TEST_FAIL_AFTER_WRITE = "11"
+AGSTD_TEST_FAIL_AFTER_WRITE = "12"
 
 [files]
 ".agstd-version" = "@pack/starter/tree/.agstd-version"
@@ -28,3 +30,4 @@ AGSTD_TEST_FAIL_AFTER_WRITE = "11"
 "GLOSSARY.md" = "@pack/starter/tree/GLOSSARY.md"
 ".githooks/pre-commit" = "@pack/starter/tree/.githooks/pre-commit"
 ".githooks/commit-msg" = "@pack/starter/tree/.githooks/commit-msg"
+".githooks/pre-merge-commit" = "@pack/starter/tree/.githooks/pre-merge-commit"

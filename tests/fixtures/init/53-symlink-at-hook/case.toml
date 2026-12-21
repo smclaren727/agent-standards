@@ -1,0 +1,7 @@
+description = "init-adopt: a symlink at .githooks/pre-commit (the path itself) is exit 2 with is a symlink."
+args = ["init"]
+exit = 2
+stderr = '''
+agstd: error: .githooks/pre-commit is a symlink
+'''
+changes = []

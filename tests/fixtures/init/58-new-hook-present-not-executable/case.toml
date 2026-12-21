@@ -1,0 +1,7 @@
+description = "init-adopt precondition 3: a present 0644 pre-merge-commit is not executable, nothing else present."
+args = ["init"]
+exit = 2
+stderr = '''
+agstd: error: .githooks/pre-merge-commit is not executable
+'''
+changes = []

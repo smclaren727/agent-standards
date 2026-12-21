@@ -1,0 +1,7 @@
+description = "init-adopt AC16: a symlink at AGENTS.md: exit 2, nothing written."
+args = ["init"]
+exit = 2
+stderr = '''
+agstd: error: AGENTS.md is a symlink
+'''
+changes = []

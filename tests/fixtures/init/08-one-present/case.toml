@@ -1,7 +1,22 @@
-description = "I3: the project's own AGENTS.md alone is a partial set."
+description = "init-adopt AC2/AC4 shape: the project's own AGENTS.md alone is kept and gets a todo; the other nine are written."
 args = ["init"]
-exit = 2
-stderr = '''
-agstd: error: 1 of 9 agstd files present; missing: .agstd-version, agstd.toml, docs/agstd.md, BACKLOG.md, ROADMAP.md, GLOSSARY.md, .githooks/pre-commit, .githooks/commit-msg
+exit = 0
+stdout = '''
+wrote .agstd-version
+wrote agstd.toml
+kept AGENTS.md
+wrote docs/agstd.md
+wrote BACKLOG.md
+wrote ROADMAP.md
+wrote GLOSSARY.md
+wrote .githooks/pre-commit
+wrote .githooks/commit-msg
+wrote .githooks/pre-merge-commit
+activated core.hooksPath = .githooks
+todo: AGENTS.md: no Markdown link to docs/agstd.md
+next: stage these files, do each todo, then run agstd check --staged
 '''
-changes = []
+changes = [".agstd-version", ".githooks/commit-msg", ".githooks/pre-commit", ".githooks/pre-merge-commit", "BACKLOG.md", "GLOSSARY.md", "ROADMAP.md", "agstd.toml", "docs/agstd.md", ":git-config"]
+
+[files]
+"AGENTS.md" = "agents.md"

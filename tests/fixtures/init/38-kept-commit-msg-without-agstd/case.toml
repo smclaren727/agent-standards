@@ -1,0 +1,24 @@
+description = "init-adopt AC7: a kept commit-msg that lacks agstd hook commit-msg gets the todo line."
+args = ["init", "--no-activate"]
+exit = 0
+stdout = '''
+kept .agstd-version
+kept agstd.toml
+kept AGENTS.md
+kept docs/agstd.md
+kept BACKLOG.md
+wrote ROADMAP.md
+kept GLOSSARY.md
+kept .githooks/pre-commit
+kept .githooks/commit-msg
+kept .githooks/pre-merge-commit
+todo: .githooks/commit-msg: does not run agstd hook commit-msg
+next: stage these files, do each todo, then run agstd check --staged
+'''
+changes = ["ROADMAP.md"]
+
+[files]
+"ROADMAP.md" = "@pack/starter/tree/ROADMAP.md"
+
+[modes]
+"ROADMAP.md" = "644"

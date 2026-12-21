@@ -1,0 +1,11 @@
+description = "init-adopt AC12: a merge refused by a check rule: the branch adds docs/plans/notes.md with workflow_lane on: Git exits 1, HEAD unmoved, fail: docs/plans/notes.md: not named YYYY-MM-DD-topic.md."
+program = "sh"
+args = ["../run.sh"]
+exit = 0
+stdout = '''
+merge exit 1
+head unmoved
+fail: docs/plans/notes.md: not named YYYY-MM-DD-topic.md
+Not committing merge; use 'git commit' to complete the merge.
+'''
+changes = [":index", ":objects", "docs/plans/notes.md"]

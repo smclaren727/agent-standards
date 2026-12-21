@@ -1,0 +1,7 @@
+description = "init-adopt AC18: a directory at AGENTS.md and a non-executable pre-commit: the kind check comes first."
+args = ["init"]
+exit = 2
+stderr = '''
+agstd: error: AGENTS.md is a directory
+'''
+changes = []

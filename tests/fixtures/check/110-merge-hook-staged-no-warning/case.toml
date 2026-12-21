@@ -1,0 +1,7 @@
+description = "init-adopt AC8: after the merge hook is staged, check --staged prints no warning."
+args = ["check", "--staged"]
+exit = 0
+stdout = '''
+check: ok
+'''
+changes = []

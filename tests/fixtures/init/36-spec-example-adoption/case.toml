@@ -1,0 +1,41 @@
+description = "init-adopt, the spec's second example: own AGENTS.md (no link), BACKLOG.md (with ## Deferred) and a pre-commit that runs only a linter, --no-activate: three kept, seven written, two todo lines in write order."
+args = ["init", "--no-activate"]
+exit = 0
+stdout = '''
+wrote .agstd-version
+wrote agstd.toml
+kept AGENTS.md
+wrote docs/agstd.md
+kept BACKLOG.md
+wrote ROADMAP.md
+wrote GLOSSARY.md
+kept .githooks/pre-commit
+wrote .githooks/commit-msg
+wrote .githooks/pre-merge-commit
+todo: AGENTS.md: no Markdown link to docs/agstd.md
+todo: .githooks/pre-commit: does not run agstd hook pre-commit
+next: stage these files, do each todo, then run agstd check --staged
+'''
+changes = [".agstd-version", ".githooks/commit-msg", ".githooks/pre-merge-commit", "GLOSSARY.md", "ROADMAP.md", "agstd.toml", "docs/agstd.md"]
+
+[files]
+".agstd-version" = "@pack/starter/tree/.agstd-version"
+"agstd.toml" = "@pack/starter/tree/agstd.toml"
+"docs/agstd.md" = "@pack/starter/tree/docs/agstd.md"
+"ROADMAP.md" = "@pack/starter/tree/ROADMAP.md"
+"GLOSSARY.md" = "@pack/starter/tree/GLOSSARY.md"
+".githooks/commit-msg" = "@pack/starter/tree/.githooks/commit-msg"
+".githooks/pre-merge-commit" = "@pack/starter/tree/.githooks/pre-merge-commit"
+"AGENTS.md" = "agents.md"
+"BACKLOG.md" = "backlog.md"
+".githooks/pre-commit" = "pre-commit"
+
+[modes]
+".agstd-version" = "644"
+"agstd.toml" = "644"
+"docs/agstd.md" = "644"
+"ROADMAP.md" = "644"
+"GLOSSARY.md" = "644"
+".githooks/commit-msg" = "755"
+".githooks/pre-merge-commit" = "755"
+".githooks/pre-commit" = "755"

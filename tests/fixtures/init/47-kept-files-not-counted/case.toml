@@ -1,0 +1,10 @@
+description = "init-adopt: a kept file is not a write and is not counted: with .agstd-version and agstd.toml present, write 1 is AGENTS.md, so N=1 rolls back after AGENTS.md and the kept files stay."
+args = ["init"]
+exit = 2
+stderr = '''
+agstd: error: forced failure after write 1; rolled back
+'''
+changes = []
+
+[env]
+AGSTD_TEST_FAIL_AFTER_WRITE = "1"

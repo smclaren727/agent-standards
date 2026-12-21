@@ -12,8 +12,10 @@ wrote ROADMAP.md
 wrote GLOSSARY.md
 wrote .githooks/pre-commit
 wrote .githooks/commit-msg
+wrote .githooks/pre-merge-commit
+next: stage these files, then run agstd check --staged
 '''
-changes = ["../wt/.agstd-version", "../wt/.githooks/commit-msg", "../wt/.githooks/pre-commit", "../wt/AGENTS.md", "../wt/BACKLOG.md", "../wt/GLOSSARY.md", "../wt/ROADMAP.md", "../wt/agstd.toml", "../wt/docs/agstd.md"]
+changes = ["../wt/.agstd-version", "../wt/.githooks/commit-msg", "../wt/.githooks/pre-merge-commit", "../wt/.githooks/pre-commit", "../wt/AGENTS.md", "../wt/BACKLOG.md", "../wt/GLOSSARY.md", "../wt/ROADMAP.md", "../wt/agstd.toml", "../wt/docs/agstd.md"]
 
 [files]
 "../wt/.agstd-version" = "@pack/starter/tree/.agstd-version"
@@ -25,3 +27,4 @@ changes = ["../wt/.agstd-version", "../wt/.githooks/commit-msg", "../wt/.githook
 "../wt/GLOSSARY.md" = "@pack/starter/tree/GLOSSARY.md"
 "../wt/.githooks/pre-commit" = "@pack/starter/tree/.githooks/pre-commit"
 "../wt/.githooks/commit-msg" = "@pack/starter/tree/.githooks/commit-msg"
+"../wt/.githooks/pre-merge-commit" = "@pack/starter/tree/.githooks/pre-merge-commit"

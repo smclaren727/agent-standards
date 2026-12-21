@@ -1,0 +1,10 @@
+description = "init-adopt AC14: .githooks with the project's pre-push, AGENTS.md present, N=10 is the setting (nine files written first): exit 2, rolled back, the written hooks removed, .githooks and pre-push kept, config bytes restored."
+args = ["init"]
+exit = 2
+stderr = '''
+agstd: error: forced failure after write 10; rolled back
+'''
+changes = []
+
+[env]
+AGSTD_TEST_FAIL_AFTER_WRITE = "10"

@@ -1,0 +1,7 @@
+description = "init-adopt: a present merge hook with other contents passes; its contents are never compared."
+args = ["check", "--staged"]
+exit = 0
+stdout = '''
+check: ok
+'''
+changes = []

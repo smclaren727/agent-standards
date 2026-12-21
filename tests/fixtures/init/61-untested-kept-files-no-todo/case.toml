@@ -1,0 +1,36 @@
+description = "init-adopt: a kept AGENTS.md over 8,192 bytes with a link, a kept .agstd-version naming another version, an invalid agstd.toml and a docs/agstd.md that differs: no todo lines; init does not test them."
+args = ["init", "--no-activate"]
+exit = 0
+stdout = '''
+kept .agstd-version
+kept agstd.toml
+kept AGENTS.md
+kept docs/agstd.md
+wrote BACKLOG.md
+wrote ROADMAP.md
+wrote GLOSSARY.md
+wrote .githooks/pre-commit
+wrote .githooks/commit-msg
+wrote .githooks/pre-merge-commit
+next: stage these files, then run agstd check --staged
+'''
+changes = [".githooks/commit-msg", ".githooks/pre-commit", ".githooks/pre-merge-commit", "BACKLOG.md", "GLOSSARY.md", "ROADMAP.md"]
+
+[files]
+"BACKLOG.md" = "@pack/starter/tree/BACKLOG.md"
+"ROADMAP.md" = "@pack/starter/tree/ROADMAP.md"
+"GLOSSARY.md" = "@pack/starter/tree/GLOSSARY.md"
+".githooks/pre-commit" = "@pack/starter/tree/.githooks/pre-commit"
+".githooks/commit-msg" = "@pack/starter/tree/.githooks/commit-msg"
+".githooks/pre-merge-commit" = "@pack/starter/tree/.githooks/pre-merge-commit"
+"agstd.toml" = "toml"
+"docs/agstd.md" = "rules"
+".agstd-version" = "version"
+
+[modes]
+"BACKLOG.md" = "644"
+"ROADMAP.md" = "644"
+"GLOSSARY.md" = "644"
+".githooks/pre-commit" = "755"
+".githooks/commit-msg" = "755"
+".githooks/pre-merge-commit" = "755"

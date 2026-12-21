@@ -4,7 +4,7 @@ Cases for the nine step 1 commands, made from real Git commits by scripts. No ob
 
 ## Layout
 
-- `starter/tree/`: the exact nine files `agstd init` writes.
+- `starter/tree/`: the starter files `agstd init` writes.
 - `rules/`: the generated `docs/agstd.md` for each module combination, plus raised and lowered limits.
 - `tools/lib.sh`: helpers every setup sources.
 - `hook-pre-commit/` and `verify/`: the cases for `agstd hook pre-commit` and `agstd verify` (C.12 to C.14). They run offline with only `sh`, `git` and `python3`.

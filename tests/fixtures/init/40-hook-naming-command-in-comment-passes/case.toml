@@ -1,0 +1,23 @@
+description = "init-adopt: the hook test is a byte substring test; a kept pre-merge-commit that names agstd hook pre-commit only in a comment gets no todo."
+args = ["init", "--no-activate"]
+exit = 0
+stdout = '''
+kept .agstd-version
+kept agstd.toml
+kept AGENTS.md
+kept docs/agstd.md
+kept BACKLOG.md
+wrote ROADMAP.md
+kept GLOSSARY.md
+kept .githooks/pre-commit
+kept .githooks/commit-msg
+kept .githooks/pre-merge-commit
+next: stage these files, then run agstd check --staged
+'''
+changes = ["ROADMAP.md"]
+
+[files]
+"ROADMAP.md" = "@pack/starter/tree/ROADMAP.md"
+
+[modes]
+"ROADMAP.md" = "644"
