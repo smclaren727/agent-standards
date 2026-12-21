@@ -1,0 +1,10 @@
+description = "adopter-messages AC3: hook pre-commit prints the warning among check lines, does not count it, and exits 0."
+args = ["hook", "pre-commit"]
+exit = 0
+stdout = '''
+warn: paths.test_paths matches no tracked file; agstd loosening will not list test changes
+check: ok
+run lint: pass (unconfined)
+hook: ok
+'''
+changes = []

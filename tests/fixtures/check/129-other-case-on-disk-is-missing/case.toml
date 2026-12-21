@@ -1,0 +1,21 @@
+description = "adopter-messages AC8: with only agents.md present, AGENTS.md is missing on every filesystem; the same for another case of a record, the merge hook or a directory in the path."
+program = "sh"
+args = ["../run.sh"]
+exit = 0
+stdout = '''
+$ agstd check
+exit 1
+out: warn: .githooks/pre-merge-commit: missing; agstd init writes it
+out: fail: AGENTS.md: missing
+out: fail: ROADMAP.md: missing
+out: fail: docs/agstd.md: missing
+out: check: 3 failed
+$ agstd check --staged
+exit 1
+out: warn: .githooks/pre-merge-commit: missing; agstd init writes it
+out: fail: AGENTS.md: missing
+out: fail: ROADMAP.md: missing
+out: fail: docs/agstd.md: missing
+out: check: 3 failed
+'''
+changes = []

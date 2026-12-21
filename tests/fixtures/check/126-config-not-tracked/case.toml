@@ -1,0 +1,18 @@
+description = "adopter-messages item 4: agstd.toml on disk but not in the index is not tracked for check, check --staged and hook pre-commit; hook commit-msg does not read it."
+program = "sh"
+args = ["../run.sh"]
+exit = 0
+stdout = '''
+$ agstd check
+exit 2
+err: agstd: error: agstd.toml is not tracked; run git add agstd.toml
+$ agstd check --staged
+exit 2
+err: agstd: error: agstd.toml is not tracked; run git add agstd.toml
+$ agstd hook pre-commit
+exit 2
+err: agstd: error: agstd.toml is not tracked; run git add agstd.toml
+$ agstd hook commit-msg ../msg
+exit 0
+'''
+changes = []

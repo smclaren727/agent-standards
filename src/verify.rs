@@ -152,7 +152,7 @@ fn output_path(name: &str) -> Result<PathBuf> {
 }
 
 pub fn run(args: &[&str]) -> Result<i32> {
-    let opts = parse(args).ok_or("invalid verify arguments")?;
+    let opts = parse(args).ok_or("invalid verify arguments; run agstd --help")?;
     if let Some(file) = opts.saved {
         return saved::check(file, &opts);
     }

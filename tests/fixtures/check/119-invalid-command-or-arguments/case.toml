@@ -1,0 +1,48 @@
+description = "adopter-messages AC2: each invalid command or arguments message ends with the pointer to --help and exits 2; help with something else after or before it is not help."
+program = "sh"
+args = ["../run.sh"]
+exit = 0
+stdout = '''
+$ agstd 
+exit 2
+err: agstd: error: invalid command or arguments; run agstd --help
+$ agstd bogus
+exit 2
+err: agstd: error: invalid command or arguments; run agstd --help
+$ agstd check --bogus
+exit 2
+err: agstd: error: invalid command or arguments; run agstd --help
+$ agstd check --help extra
+exit 2
+err: agstd: error: invalid command or arguments; run agstd --help
+$ agstd check --staged --help
+exit 2
+err: agstd: error: invalid command or arguments; run agstd --help
+$ agstd init --help extra
+exit 2
+err: agstd: error: invalid command or arguments; run agstd --help
+$ agstd upgrade -h extra
+exit 2
+err: agstd: error: invalid command or arguments; run agstd --help
+$ agstd hook --help extra
+exit 2
+err: agstd: error: invalid command or arguments; run agstd --help
+$ agstd hook pre-commit --help
+exit 2
+err: agstd: error: invalid command or arguments; run agstd --help
+$ agstd hook commit-msg --help
+exit 2
+err: agstd: error: invalid command or arguments; run agstd --help
+$ agstd help check
+exit 2
+err: agstd: error: invalid command or arguments; run agstd --help
+$ agstd --help extra
+exit 2
+err: agstd: error: invalid command or arguments; run agstd --help
+$ agstd -h extra
+exit 2
+err: agstd: error: invalid command or arguments; run agstd --help
+non-UTF-8 argument: exit 2
+err: agstd: error: invalid command or arguments; run agstd --help
+'''
+changes = []

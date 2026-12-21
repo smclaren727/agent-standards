@@ -1,0 +1,27 @@
+description = "adopter-messages AC1: every help form prints the exact text and exits 0 outside a Git repository, writing nothing."
+program = "sh"
+args = ["../run.sh"]
+cwd = "plain"
+exit = 0
+stdout = '''
+agstd --help: exit 0, stdout same, stderr empty
+agstd -h: exit 0, stdout same, stderr empty
+agstd help: exit 0, stdout same, stderr empty
+agstd init --help: exit 0, stdout same, stderr empty
+agstd init -h: exit 0, stdout same, stderr empty
+agstd check --help: exit 0, stdout same, stderr empty
+agstd check -h: exit 0, stdout same, stderr empty
+agstd hook --help: exit 0, stdout same, stderr empty
+agstd hook -h: exit 0, stdout same, stderr empty
+agstd verify --help: exit 0, stdout same, stderr empty
+agstd verify -h: exit 0, stdout same, stderr empty
+agstd loosening --help: exit 0, stdout same, stderr empty
+agstd loosening -h: exit 0, stdout same, stderr empty
+agstd changelog --help: exit 0, stdout same, stderr empty
+agstd changelog -h: exit 0, stdout same, stderr empty
+agstd docs --help: exit 0, stdout same, stderr empty
+agstd docs -h: exit 0, stdout same, stderr empty
+agstd upgrade --help: exit 0, stdout same, stderr empty
+agstd upgrade -h: exit 0, stdout same, stderr empty
+'''
+changes = []

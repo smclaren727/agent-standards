@@ -172,6 +172,18 @@ pub fn diagnostics(view: &View, cfg: &Config) -> Result<(Vec<String>, Vec<String
             ))
         }
     }
+    if !cfg.paths["test_paths"].is_empty()
+        && cfg
+            .checks
+            .values()
+            .any(|check| field(check, "kind") == "suite")
+        && !view
+            .files
+            .keys()
+            .any(|path| cfg.matches("test_paths", path))
+    {
+        output.push("warn: paths.test_paths matches no tracked file; agstd loosening will not list test changes".into());
+    }
     let mut paths: std::collections::BTreeSet<_> = view
         .files
         .keys()
@@ -186,9 +198,10 @@ pub fn diagnostics(view: &View, cfg: &Config) -> Result<(Vec<String>, Vec<String
         let path = display.as_ref();
         let Some(entry) = view.files.get(key) else {
             if path == ".githooks/pre-merge-commit" {
-                output.push(format!("warn: {path}: missing; agstd init writes it"));
+                let reason = view.missing(key, "missing; agstd init writes it");
+                output.push(format!("warn: {path}: {reason}"));
             } else {
-                errors.push(format!("{path}: missing"));
+                errors.push(format!("{path}: {}", view.missing(key, "missing")));
             }
             continue;
         };

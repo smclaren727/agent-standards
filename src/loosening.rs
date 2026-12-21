@@ -199,7 +199,7 @@ fn tool(name: &str) -> bool {
 pub fn run(args: &[&str], id: &str, head: &View, cfg: &Config) -> Result<i32> {
     let name = match args {
         [s] | [s, "--json"] | ["--json", s] if *s == "--root" || !s.starts_with('-') => *s,
-        _ => return Err("invalid loosening arguments".into()),
+        _ => return Err("invalid loosening arguments; run agstd --help".into()),
     };
     let base = if name == "--root" {
         None

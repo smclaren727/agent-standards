@@ -125,6 +125,7 @@ pub struct View<'a> {
     pub root: &'a Path,
     pub files: BTreeMap<OsString, Entry>,
     pub(crate) staged: bool,
+    index: bool,
     disk: bool,
     batch: RefCell<Option<Batch>>,
 }
@@ -140,6 +141,7 @@ impl<'a> View<'a> {
     pub fn tree(root: &'a Path, id: &str) -> Result<Self> {
         let mut view = Self::parse(root, &bytes(&["ls-tree", "-rz", "--full-tree", id])?, false)?;
         view.staged = false;
+        view.index = false;
         Ok(view)
     }
     pub(crate) fn parse(root: &'a Path, list: &[u8], work: bool) -> Result<Self> {
@@ -193,9 +195,17 @@ impl<'a> View<'a> {
             root,
             files,
             staged: !work,
+            index: true,
             disk: false,
             batch: RefCell::new(None),
         })
+    }
+    pub fn missing(&self, path: &OsStr, fallback: &str) -> String {
+        if self.index && !self.disk && exact_file(self.root, path) {
+            format!("not tracked; run git add {}", path.to_string_lossy())
+        } else {
+            fallback.into()
+        }
     }
     pub fn exists(&self, path: &str) -> bool {
         if self.disk {
@@ -243,7 +253,7 @@ impl<'a> View<'a> {
         } else {
             self.files.get(path)
         }
-        .ok_or_else(|| format!("{display} is missing"))?;
+        .ok_or_else(|| format!("{display} is {}", self.missing(path, "missing")))?;
         if entry.link {
             return Err(format!("{display} is a symlink"));
         }
@@ -271,6 +281,21 @@ impl<'a> View<'a> {
         }
         Ok(tag.into())
     }
+}
+fn exact_file(root: &Path, path: &OsStr) -> bool {
+    if !matches!(disk_entry(root, path), Ok(Some(_))) {
+        return false;
+    }
+    let mut parent = root.to_owned();
+    for name in Path::new(path) {
+        if !fs::read_dir(&parent).is_ok_and(|mut entries| {
+            entries.any(|entry| entry.is_ok_and(|e| e.file_name() == name))
+        }) {
+            return false;
+        }
+        parent.push(name);
+    }
+    true
 }
 fn disk_entry(root: &Path, path: &OsStr) -> Result<Option<Entry>> {
     Ok(disk_metadata(root, path)?

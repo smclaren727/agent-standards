@@ -1,0 +1,44 @@
+description = "adopter-messages AC6: reserved files on disk but not tracked (a file, a symlink, a non-executable hook, one under docs/) get the not-tracked fail: line alone; absent from both, or a directory, is missing; from a subdirectory too."
+program = "sh"
+args = ["../run.sh"]
+exit = 0
+stdout = '''
+$ agstd check
+exit 1
+out: fail: .githooks/pre-commit: not tracked; run git add .githooks/pre-commit
+out: fail: AGENTS.md: not tracked; run git add AGENTS.md
+out: fail: BACKLOG.md: missing
+out: fail: GLOSSARY.md: missing
+out: fail: ROADMAP.md: not tracked; run git add ROADMAP.md
+out: fail: docs/agstd.md: not tracked; run git add docs/agstd.md
+out: check: 6 failed
+$ agstd check --staged
+exit 1
+out: fail: .githooks/pre-commit: not tracked; run git add .githooks/pre-commit
+out: fail: AGENTS.md: not tracked; run git add AGENTS.md
+out: fail: BACKLOG.md: missing
+out: fail: GLOSSARY.md: missing
+out: fail: ROADMAP.md: not tracked; run git add ROADMAP.md
+out: fail: docs/agstd.md: not tracked; run git add docs/agstd.md
+out: check: 6 failed
+$ agstd hook pre-commit
+exit 1
+out: fail: .githooks/pre-commit: not tracked; run git add .githooks/pre-commit
+out: fail: AGENTS.md: not tracked; run git add AGENTS.md
+out: fail: BACKLOG.md: missing
+out: fail: GLOSSARY.md: missing
+out: fail: ROADMAP.md: not tracked; run git add ROADMAP.md
+out: fail: docs/agstd.md: not tracked; run git add docs/agstd.md
+out: check: 6 failed
+out: hook: 6 failed
+$ agstd check
+exit 1
+out: fail: .githooks/pre-commit: not tracked; run git add .githooks/pre-commit
+out: fail: AGENTS.md: not tracked; run git add AGENTS.md
+out: fail: BACKLOG.md: missing
+out: fail: GLOSSARY.md: missing
+out: fail: ROADMAP.md: not tracked; run git add ROADMAP.md
+out: fail: docs/agstd.md: not tracked; run git add docs/agstd.md
+out: check: 6 failed
+'''
+changes = []

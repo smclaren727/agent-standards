@@ -1,0 +1,16 @@
+description = "adopter-messages AC2: invalid loosening arguments ends with the pointer to --help and exits 2."
+program = "sh"
+args = ["../run.sh"]
+exit = 0
+stdout = '''
+$ agstd loosening
+exit 2
+err: agstd: error: invalid loosening arguments; run agstd --help
+$ agstd loosening -h extra
+exit 2
+err: agstd: error: invalid loosening arguments; run agstd --help
+$ agstd loosening --root --help
+exit 2
+err: agstd: error: invalid loosening arguments; run agstd --help
+'''
+changes = []

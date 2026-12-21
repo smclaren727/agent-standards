@@ -1,0 +1,56 @@
+description = "adopter-messages AC5, failure cases: a regular file or symlink at the path is not tracked; a directory, another special file, nothing, or a name in another case is still missing."
+program = "sh"
+args = ["../run.sh"]
+exit = 0
+stdout = '''
+# file
+$ agstd check --staged
+exit 2
+err: agstd: error: .agstd-version is not tracked; run git add .agstd-version
+$ agstd hook commit-msg ../msg
+exit 2
+err: agstd: error: .agstd-version is not tracked; run git add .agstd-version
+# symlink
+$ agstd check --staged
+exit 2
+err: agstd: error: .agstd-version is not tracked; run git add .agstd-version
+$ agstd hook commit-msg ../msg
+exit 2
+err: agstd: error: .agstd-version is not tracked; run git add .agstd-version
+# dangling symlink
+$ agstd check --staged
+exit 2
+err: agstd: error: .agstd-version is not tracked; run git add .agstd-version
+$ agstd hook commit-msg ../msg
+exit 2
+err: agstd: error: .agstd-version is not tracked; run git add .agstd-version
+# directory
+$ agstd check --staged
+exit 2
+err: agstd: error: .agstd-version is missing
+$ agstd hook commit-msg ../msg
+exit 2
+err: agstd: error: .agstd-version is missing
+# fifo
+$ agstd check --staged
+exit 2
+err: agstd: error: .agstd-version is missing
+$ agstd hook commit-msg ../msg
+exit 2
+err: agstd: error: .agstd-version is missing
+# absent
+$ agstd check --staged
+exit 2
+err: agstd: error: .agstd-version is missing
+$ agstd hook commit-msg ../msg
+exit 2
+err: agstd: error: .agstd-version is missing
+# other case
+$ agstd check --staged
+exit 2
+err: agstd: error: .agstd-version is missing
+$ agstd hook commit-msg ../msg
+exit 2
+err: agstd: error: .agstd-version is missing
+'''
+changes = []

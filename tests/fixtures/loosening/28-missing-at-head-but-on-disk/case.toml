@@ -1,0 +1,13 @@
+description = "adopter-messages failure cases: loosening reads a commit; a pin or config on disk but not in HEAD is still missing."
+program = "sh"
+args = ["../run.sh"]
+exit = 0
+stdout = '''
+$ agstd loosening --root
+exit 2
+err: agstd: error: .agstd-version is missing
+$ agstd loosening --root
+exit 2
+err: agstd: error: agstd.toml is missing
+'''
+changes = []

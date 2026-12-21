@@ -1,0 +1,29 @@
+description = "adopter-messages failure cases: verify reads a commit; a pin on disk but not in HEAD is still missing."
+args = ["verify", "--root"]
+exit = 2
+stderr = '''
+agstd: error: .agstd-version is missing
+'''
+stdout_json = '''
+{
+  "schema": "agstd-verify-result/v1",
+  "agstd_version": "v0.1.0",
+  "status": "incomplete",
+  "coverage_claim": "none",
+  "error": {
+    "code": "pin",
+    "message": ".agstd-version is missing"
+  },
+  "candidate": null,
+  "environment": null,
+  "checks": [],
+  "commit_headers": null,
+  "loosening": null,
+  "exceptions": [],
+  "prompts_used": [],
+  "test_first_evidence": null
+}
+'''
+stdout_json_ignore = ["/checks/*/duration_ms", "/result_digest", "/environment", "/exceptions", "/prompts_used", "/test_first_evidence", "/candidate", "/commit_headers", "/loosening"]
+check_result_digest = true
+changes = []

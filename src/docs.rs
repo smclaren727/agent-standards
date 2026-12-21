@@ -33,7 +33,7 @@ pub fn run(args: &[&str]) -> Result<i32> {
                 .ok_or_else(|| format!("unknown topic '{topic}'; run agstd docs --list"))?;
             print!("agstd-prompt: {topic} @ {VERSION}\n\n{body}")
         }
-        _ => return Err("invalid docs arguments".into()),
+        _ => return Err("invalid docs arguments; run agstd --help".into()),
     }
     Ok(0)
 }

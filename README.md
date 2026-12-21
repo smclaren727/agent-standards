@@ -4,6 +4,8 @@
 
 Version 0.1.0. It runs on macOS and Linux and needs Git. It has been used only on its own repository so far.
 
+Run `agstd --help` to list all commands and options.
+
 ## What it does
 
 - **Checks the exact content being committed.** A check sees the staged or committed files and nothing else, never the working checkout. An unstaged edit cannot make a commit pass or fail.

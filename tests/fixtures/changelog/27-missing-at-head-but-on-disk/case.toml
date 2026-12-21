@@ -1,0 +1,7 @@
+description = "adopter-messages failure cases: changelog reads a commit; a pin on disk but not in HEAD is still missing."
+args = ["changelog"]
+exit = 2
+stderr = '''
+agstd: error: .agstd-version is missing
+'''
+changes = []

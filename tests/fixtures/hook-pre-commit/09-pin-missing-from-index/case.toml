@@ -2,6 +2,6 @@ description = "C.13 H2: the pin is read from the index; removed from the index i
 args = ["hook", "pre-commit"]
 exit = 2
 stderr = '''
-agstd: error: .agstd-version is missing
+agstd: error: .agstd-version is not tracked; run git add .agstd-version
 '''
 changes = []

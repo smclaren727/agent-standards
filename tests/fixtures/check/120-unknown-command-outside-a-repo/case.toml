@@ -1,0 +1,8 @@
+description = "adopter-messages AC2: an unknown command outside a Git repository still says not a Git repository."
+args = ["bogus"]
+cwd = "plain"
+exit = 2
+stderr = '''
+agstd: error: not a Git repository
+'''
+changes = []

@@ -1,0 +1,27 @@
+description = "adopter-messages AC4: no warning when a pattern matches, with test_paths = [], or with no suite check."
+program = "sh"
+args = ["../run.sh"]
+exit = 0
+stdout = '''
+# ["Tests/**"]
+$ agstd check
+exit 0
+out: check: ok
+# []
+$ agstd check
+exit 0
+out: check: ok
+# ["nothing/**", "Tests/**"]
+$ agstd check
+exit 0
+out: check: ok
+# no suite check
+$ agstd check
+exit 0
+out: check: ok
+# no checks
+$ agstd check
+exit 0
+out: check: ok
+'''
+changes = []

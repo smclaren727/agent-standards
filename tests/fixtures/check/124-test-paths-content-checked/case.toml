@@ -1,0 +1,14 @@
+description = "adopter-messages AC3: only tracked paths of the content being checked count, and only test_paths: an untracked match and a golden_paths match do not stop the warning, and check without --staged does not count a test deleted from the working tree."
+program = "sh"
+args = ["../run.sh"]
+exit = 0
+stdout = '''
+$ agstd check
+exit 0
+out: warn: paths.test_paths matches no tracked file; agstd loosening will not list test changes
+out: check: ok
+$ agstd check --staged
+exit 0
+out: check: ok
+'''
+changes = []

@@ -36,7 +36,7 @@ fn main() {
         .iter()
         .map(|a| {
             a.to_str()
-                .ok_or_else(|| "invalid command or arguments".to_owned())
+                .ok_or_else(|| "invalid command or arguments; run agstd --help".to_owned())
         })
         .collect::<Result<Vec<_>>>()
         .and_then(|args| run(&args))
@@ -49,6 +49,14 @@ fn main() {
 
 fn run(args: &[&str]) -> Result<i32> {
     match args {
+        ["--help" | "-h" | "help"]
+        | [
+            "init" | "check" | "hook" | "verify" | "loosening" | "changelog" | "docs" | "upgrade",
+            "--help" | "-h",
+        ] => {
+            print!("{}", include_str!("help.txt"));
+            return Ok(0);
+        }
         ["--version"] => {
             println!("agstd {VERSION}");
             return Ok(0);
@@ -92,6 +100,6 @@ fn run(args: &[&str]) -> Result<i32> {
                 changelog::run(rest, root, &cfg)
             }
         }
-        _ => Err("invalid command or arguments".into()),
+        _ => Err("invalid command or arguments; run agstd --help".into()),
     }
 }

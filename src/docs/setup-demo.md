@@ -39,7 +39,7 @@ Add one demonstration row for setup reuse. Run `agstd hook pre-commit` with a st
    | Size, `AGENTS.md` | pad `AGENTS.md` to 8,193 bytes | exit 1, `fail: AGENTS.md: 8193 bytes, limit 8192` |
    | Link to rules | replace the link in `AGENTS.md` with a bare path | exit 1, `fail: AGENTS.md: no Markdown link to docs/agstd.md` |
    | Exceptions | add a complete `[[exceptions]]` entry (`rule`, `scope`, `date`, `source`, `instead`) with `rule = "limits.none"` | exit 2, `agstd.toml: exception 'limits.none': unknown rule` |
-   | Records | `git rm --cached GLOSSARY.md` (no `git add` after it) | exit 1, `fail: GLOSSARY.md: missing` |
+   | Records | `git rm --cached GLOSSARY.md` (no `git add` after it) | exit 1, `fail: GLOSSARY.md: not tracked; run git add GLOSSARY.md` |
    | Deferred | delete the `## Deferred` line | exit 1, `fail: BACKLOG.md: no '## Deferred' heading` |
    | Rules file | change one word of `docs/agstd.md` | exit 1, `fail: docs/agstd.md: differs from the generated rules; run agstd upgrade --sync-rules` |
    | Map size (`arch_map` on) | make `ARCHITECTURE.md` 201 lines | exit 1, `fail: ARCHITECTURE.md: 201 lines, limit 200` |

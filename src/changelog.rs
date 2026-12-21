@@ -178,7 +178,7 @@ pub fn run(args: &[&str], root: &Path, cfg: &Config) -> Result<i32> {
             s if month.is_none() && pattern!(r"^[0-9]{4}-(0[1-9]|1[0-2])$").is_match(s) => {
                 month = Some(s)
             }
-            _ => return Err("invalid changelog arguments".into()),
+            _ => return Err("invalid changelog arguments; run agstd --help".into()),
         }
     }
     let branch = format!("refs/heads/{}", cfg.trunk);

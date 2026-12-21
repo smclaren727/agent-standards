@@ -1,0 +1,63 @@
+description = "adopter-messages AC7: the merge hook on disk but not tracked gives the not-tracked warn: line and exit 0; a directory or nothing at its path keeps the missing line."
+program = "sh"
+args = ["../run.sh"]
+exit = 0
+stdout = '''
+# file
+$ agstd check
+exit 0
+out: warn: .githooks/pre-merge-commit: not tracked; run git add .githooks/pre-merge-commit
+out: check: ok
+$ agstd check --staged
+exit 0
+out: warn: .githooks/pre-merge-commit: not tracked; run git add .githooks/pre-merge-commit
+out: check: ok
+$ agstd hook pre-commit
+exit 0
+out: warn: .githooks/pre-merge-commit: not tracked; run git add .githooks/pre-merge-commit
+out: check: ok
+out: hook: ok
+# symlink
+$ agstd check
+exit 0
+out: warn: .githooks/pre-merge-commit: not tracked; run git add .githooks/pre-merge-commit
+out: check: ok
+$ agstd check --staged
+exit 0
+out: warn: .githooks/pre-merge-commit: not tracked; run git add .githooks/pre-merge-commit
+out: check: ok
+$ agstd hook pre-commit
+exit 0
+out: warn: .githooks/pre-merge-commit: not tracked; run git add .githooks/pre-merge-commit
+out: check: ok
+out: hook: ok
+# directory
+$ agstd check
+exit 0
+out: warn: .githooks/pre-merge-commit: missing; agstd init writes it
+out: check: ok
+$ agstd check --staged
+exit 0
+out: warn: .githooks/pre-merge-commit: missing; agstd init writes it
+out: check: ok
+$ agstd hook pre-commit
+exit 0
+out: warn: .githooks/pre-merge-commit: missing; agstd init writes it
+out: check: ok
+out: hook: ok
+# absent
+$ agstd check
+exit 0
+out: warn: .githooks/pre-merge-commit: missing; agstd init writes it
+out: check: ok
+$ agstd check --staged
+exit 0
+out: warn: .githooks/pre-merge-commit: missing; agstd init writes it
+out: check: ok
+$ agstd hook pre-commit
+exit 0
+out: warn: .githooks/pre-merge-commit: missing; agstd init writes it
+out: check: ok
+out: hook: ok
+'''
+changes = []

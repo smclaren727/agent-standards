@@ -1,0 +1,19 @@
+description = "adopter-messages AC5: with the files agstd init writes and nothing staged, check, check --staged, hook pre-commit and hook commit-msg exit 2 with the not-tracked pin message."
+program = "sh"
+args = ["../run.sh"]
+exit = 0
+stdout = '''
+$ agstd check
+exit 2
+err: agstd: error: .agstd-version is not tracked; run git add .agstd-version
+$ agstd check --staged
+exit 2
+err: agstd: error: .agstd-version is not tracked; run git add .agstd-version
+$ agstd hook pre-commit
+exit 2
+err: agstd: error: .agstd-version is not tracked; run git add .agstd-version
+$ agstd hook commit-msg ../msg
+exit 2
+err: agstd: error: .agstd-version is not tracked; run git add .agstd-version
+'''
+changes = []
