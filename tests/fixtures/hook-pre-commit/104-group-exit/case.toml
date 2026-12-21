@@ -1,0 +1,7 @@
+description = "S8: group cleanup never reports background sleeps as escaped daemons"
+program = "sh"
+args = ["-c", "for i in 1 2 3 4 5; do agstd hook pre-commit >/dev/null || exit 1; done"]
+exit = 0
+stdout = ""
+stderr = ""
+changes = []

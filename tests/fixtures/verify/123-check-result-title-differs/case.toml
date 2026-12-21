@@ -1,0 +1,6 @@
+description = "Settled: the result's pr_title differs from the title given now: exit 1."
+args = ["verify", "--check-result", "../result.json", "{{base}}", "--pr-title", "feat: other"]
+cwd = "clone2"
+exit = 1
+stdout_prefix = "check-result: "
+changes = []

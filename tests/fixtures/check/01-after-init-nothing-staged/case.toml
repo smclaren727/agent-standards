@@ -1,0 +1,7 @@
+description = "C.4/C.5: after init, nothing staged: the pin is absent from the index, exit 2."
+args = ["check", "--staged"]
+exit = 2
+stderr = '''
+agstd: error: .agstd-version is missing
+'''
+changes = []

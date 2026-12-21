@@ -1,0 +1,7 @@
+description = "C.4: an executable hook in .git/hooks would be disabled; exit 2."
+args = ["init"]
+exit = 2
+stderr = '''
+agstd: error: active hook .git/hooks/pre-push would be disabled; use --no-activate
+'''
+changes = []

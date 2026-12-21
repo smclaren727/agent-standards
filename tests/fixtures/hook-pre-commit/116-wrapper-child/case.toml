@@ -1,0 +1,7 @@
+description = "S8: spare the wrapper job; on Linux the skipped sweep is reported"
+program = "sh"
+args = ["-c", "exec python3 ../driver.py drive wrapper"]
+exit = 0
+stdout = "check: ok\nrun lint: pass (unconfined)\nhook: ok\nexit 0\nwrapper safe\n"
+stderr = ""
+changes = []

@@ -1,0 +1,7 @@
+description = "B6: a collapsed reference link passes."
+args = ["check", "--staged"]
+exit = 0
+stdout = '''
+check: ok
+'''
+changes = []

@@ -1,0 +1,7 @@
+description = "C.2: agstd.toml: exception 'paths.size_exempt': date '2026-02-30' is not a valid date."
+args = ["check", "--staged"]
+exit = 2
+stderr = '''
+agstd: error: agstd.toml: exception 'paths.size_exempt': date '2026-02-30' is not a valid date
+'''
+changes = []

@@ -1,0 +1,8 @@
+description = "C.5 rule 7: an unclosed fence runs to the end."
+args = ["check", "--staged"]
+exit = 1
+stdout = '''
+fail: BACKLOG.md: no '## Deferred' heading
+check: 1 failed
+'''
+changes = []

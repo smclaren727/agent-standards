@@ -1,0 +1,103 @@
+description = "C.14: in a depth-2 clone, the base is the boundary commit and the range holds only the tip, so it does not touch a truncated commit: pass."
+args = ["verify", "{{c1}}"]
+exit = 0
+stdout_json = '''
+{
+  "schema": "agstd-verify-result/v1",
+  "agstd_version": "v0.1.0",
+  "status": "pass",
+  "coverage_claim": "full",
+  "error": null,
+  "candidate": {
+    "kind": "branch_head",
+    "sha": "{{head}}",
+    "tree": "{{tree}}",
+    "base_sha": "{{c1}}",
+    "base_is_ancestor": true,
+    "merge_base_sha": "{{c1}}",
+    "range_commits": 1,
+    "pr_title": null,
+    "config_digest": "{{cfgdig}}"
+  },
+  "environment": {
+    "hooks": {
+      "proves_hooks_ran": false
+    },
+    "outside_inputs": [],
+    "tool_versions": {}
+  },
+  "checks": [
+    {
+      "name": "core",
+      "group": "static",
+      "kind": "check",
+      "host": "any",
+      "status": "pass",
+      "exit_code": 0,
+      "duration_ms": 0,
+      "confinement": "unconfined",
+      "suite_report": null,
+      "error": null
+    },
+    {
+      "name": "build",
+      "group": "full",
+      "kind": "check",
+      "host": "any",
+      "status": "pass",
+      "exit_code": 0,
+      "duration_ms": 0,
+      "confinement": "unconfined",
+      "suite_report": null,
+      "error": null
+    },
+    {
+      "name": "suite_presence",
+      "group": "static",
+      "kind": "check",
+      "host": "any",
+      "status": "pass",
+      "exit_code": null,
+      "duration_ms": 0,
+      "confinement": null,
+      "suite_report": null,
+      "error": null
+    },
+    {
+      "name": "acceptance_presence",
+      "group": "static",
+      "kind": "check",
+      "host": "any",
+      "status": "pass",
+      "exit_code": null,
+      "duration_ms": 0,
+      "confinement": null,
+      "suite_report": null,
+      "error": null
+    }
+  ],
+  "commit_headers": {
+    "valid": true,
+    "commits": [
+      {
+        "sha": "{{c2}}",
+        "header": "feat: add b",
+        "valid": true,
+        "breaking": false
+      }
+    ],
+    "pr_title_valid": null,
+    "breaking_preserved": null
+  },
+  "loosening": null,
+  "exceptions": [],
+  "prompts_used": [],
+  "test_first_evidence": {
+    "mode": "not_applicable",
+    "reason": "no_spec_build"
+  }
+}
+'''
+stdout_json_ignore = ["/checks/*/duration_ms", "/result_digest", "/environment/host", "/environment/tool_versions/git", "/loosening", "/exceptions", "/prompts_used"]
+check_result_digest = true
+changes = []

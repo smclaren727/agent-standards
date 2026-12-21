@@ -1,0 +1,7 @@
+description = "S6: report a busy slot once and resume after release"
+program = "sh"
+args = ["-c", 'exec python3 ../signals.py "$@"', "sh", "release", "hook"]
+exit = 0
+stdout = "check: ok\nrun quiet: pass (unconfined)\nhook: ok\n"
+stderr = "slot busy: waiting for LOCK\n"
+changes = []

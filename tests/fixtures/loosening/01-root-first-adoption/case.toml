@@ -1,0 +1,14 @@
+description = "C.7: --root compares with the empty tree; first adoption computes normally."
+args = ["loosening", "--root"]
+exit = 0
+stdout = '''
+loosening (7 items):
+- [policy_doc_change] added AGENTS.md (effect=unknown): policy document added
+- [rule_change] added .agstd-version (effect=known): pin v0.1.0
+- [rule_change] added .githooks/commit-msg (effect=unknown): hook added
+- [rule_change] added .githooks/pre-commit (effect=unknown): hook added
+- [rule_change] added agstd.toml (effect=known): adopted agstd.toml
+- [rule_change] added docs/agstd.md (effect=known): rules file added
+- [test_change] added tests/a_test.rs (effect=unknown): test file added
+'''
+changes = []

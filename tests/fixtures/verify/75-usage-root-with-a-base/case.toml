@@ -1,0 +1,5 @@
+description = "Settled: --root is exclusive with a base: usage error."
+args = ["verify", "--root", "{{base}}"]
+exit = 2
+stderr_prefix = "agstd: error: "
+changes = []

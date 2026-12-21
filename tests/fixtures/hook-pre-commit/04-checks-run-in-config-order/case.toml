@@ -1,0 +1,16 @@
+description = "C.13: static checks run and are reported in config order."
+args = ["hook", "pre-commit"]
+exit = 0
+stdout = '''
+check: ok
+run c: pass (unconfined)
+run a: pass (unconfined)
+run b: pass (unconfined)
+hook: ok
+'''
+stderr = '''
+c
+a
+b
+'''
+changes = []

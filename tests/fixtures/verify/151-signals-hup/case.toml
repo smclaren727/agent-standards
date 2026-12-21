@@ -1,0 +1,7 @@
+description = "R5: SIGHUP kills the grandchild and leaves no result or temp"
+program = "sh"
+args = ["-c", 'exec python3 ../signals.py "$@"', "sh", "hup", "verify"]
+exit = 130
+stdout = ""
+stderr = "agstd: interrupted\n"
+changes = []

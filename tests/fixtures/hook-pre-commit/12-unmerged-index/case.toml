@@ -1,0 +1,7 @@
+description = "C.1/C.13: unmerged index entries are a 2 before the pin and config."
+args = ["hook", "pre-commit"]
+exit = 2
+stderr = '''
+agstd: error: unmerged index entries: src/work.txt
+'''
+changes = []

@@ -1,0 +1,7 @@
+description = "S8: report and kill a detached process after PR_SET_DUMPABLE(0) on Linux or PT_DENY_ATTACH on macOS"
+program = "sh"
+args = ["-c", "exec python3 ../driver.py drive nondumpable"]
+exit = 0
+stdout = "check: ok\nrun lint: pass (unconfined)\nhook: ok\nexit 0\nreported\ngone\n"
+stderr = ""
+changes = []

@@ -1,0 +1,20 @@
+description = "S2: a pre-v2 stamp with matching outputs reruns once, then stays warm."
+program = "sh"
+args = ["../run.sh"]
+exit = 0
+stdout = '''
+check: ok
+run show: pass (unconfined)
+hook: ok
+check: ok
+run show: pass (unconfined)
+hook: ok
+check: ok
+run show: pass (unconfined)
+hook: ok
+'''
+stderr = '''
+setup deps: ran (first run)
+setup deps: ran (identity changed)
+'''
+changes = []

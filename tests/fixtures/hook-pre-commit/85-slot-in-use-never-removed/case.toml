@@ -1,0 +1,20 @@
+description = "S11: a slot whose lock another process holds is never removed, even when its checkout is gone; once released, the next run removes it."
+program = "sh"
+args = ["../run.sh"]
+exit = 0
+stdout = '''
+check: ok
+run quiet: pass (unconfined)
+hook: ok
+exit 0
+held slot kept
+check: ok
+run quiet: pass (unconfined)
+hook: ok
+exit 0
+released slot removed
+'''
+stderr = '''
+slot removed: R/busy (checkout gone)
+'''
+changes = []

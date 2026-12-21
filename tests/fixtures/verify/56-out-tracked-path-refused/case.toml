@@ -1,0 +1,5 @@
+description = "C.14: a --out path that is tracked is a usage error (2) before any check runs; no result, nothing written."
+args = ["verify", "{{base}}", "--out", "docs/result.json"]
+exit = 2
+stderr_prefix = "agstd: error: "
+changes = []

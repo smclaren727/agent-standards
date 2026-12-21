@@ -1,0 +1,7 @@
+description = "C.10: --sync-rules with nothing to write."
+args = ["upgrade", "--sync-rules"]
+exit = 0
+stdout = '''
+nothing to write
+'''
+changes = []

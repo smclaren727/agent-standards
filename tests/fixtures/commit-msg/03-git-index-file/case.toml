@@ -1,0 +1,7 @@
+description = "C.6: with GIT_INDEX_FILE set, the pin comes from that index."
+args = ["hook", "commit-msg", "../msg"]
+exit = 0
+changes = []
+
+[env]
+GIT_INDEX_FILE = "../alt.idx"

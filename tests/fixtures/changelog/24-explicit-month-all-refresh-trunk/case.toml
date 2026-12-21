@@ -1,0 +1,7 @@
+description = "C.8: an explicit month on a trunk with no substantive commit at all is the 'in <month>' message."
+args = ["changelog", "2026-12", "--trunk", "refresh-only"]
+exit = 2
+stderr = '''
+agstd: error: no substantive commit on 'refresh-only' in 2026-12
+'''
+changes = []

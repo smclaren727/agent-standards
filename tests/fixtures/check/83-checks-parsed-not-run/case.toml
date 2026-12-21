@@ -1,0 +1,7 @@
+description = "Scope: [[checks]] is parsed and nothing in it runs."
+args = ["check", "--staged"]
+exit = 0
+stdout = '''
+check: ok
+'''
+changes = []

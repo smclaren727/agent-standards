@@ -1,0 +1,8 @@
+description = "C.9: an unknown topic is exit 2."
+args = ["docs", "nope"]
+cwd = "plain"
+exit = 2
+stderr = '''
+agstd: error: unknown topic 'nope'; run agstd docs --list
+'''
+changes = []

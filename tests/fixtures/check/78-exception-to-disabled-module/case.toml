@@ -1,0 +1,7 @@
+description = "Settled: an exception to a disabled module is exit 2."
+args = ["check", "--staged"]
+exit = 2
+stderr = '''
+agstd: error: agstd.toml: exception 'comments.build_data': module 'comments' is disabled
+'''
+changes = []

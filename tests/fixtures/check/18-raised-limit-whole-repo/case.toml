@@ -1,0 +1,8 @@
+description = "Settled: a scope of ** raises the limit everywhere."
+args = ["check", "--staged"]
+exit = 0
+stdout = '''
+exception: limits.max_file_lines for ** since 2026-12-01: Generated files are reviewed by diff.
+check: ok
+'''
+changes = []

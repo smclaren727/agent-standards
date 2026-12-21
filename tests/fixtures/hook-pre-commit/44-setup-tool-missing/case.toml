@@ -1,0 +1,9 @@
+description = "C.12 S2: a declared tool that is not on PATH is incomplete before the setup runs: nothing on stderr."
+args = ["hook", "pre-commit"]
+exit = 2
+stdout = '''
+check: ok
+run lint: incomplete: setup 'deps': tool 'agstd-fixture-no-such-tool' not found
+hook: 1 failed
+'''
+changes = []

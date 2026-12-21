@@ -1,0 +1,7 @@
+description = "C.10: upgrade reads only the pin, config, rules file and named sources; a missing pin is reported even with other tracked paths dangling or deleted (a mode-000 file would break the harness walk, so those stand in)."
+args = ["upgrade"]
+exit = 2
+stderr = '''
+agstd: error: .agstd-version is missing
+'''
+changes = []

@@ -1,0 +1,4 @@
+description = "B8: the config is not read; an invalid one does not matter."
+args = ["hook", "commit-msg", "../msg"]
+exit = 0
+changes = []

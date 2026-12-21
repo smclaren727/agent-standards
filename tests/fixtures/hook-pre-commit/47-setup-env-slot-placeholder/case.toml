@@ -1,0 +1,13 @@
+description = "C.12 S1/S8: `{slot}` in a setup env value expands to the slot's top level, for the setup and for checks that need it."
+args = ["hook", "pre-commit"]
+exit = 0
+stdout = '''
+check: ok
+run lint: pass (unconfined)
+hook: ok
+'''
+stderr = '''
+setup deps: ran (first run)
+slot-ok
+'''
+changes = []

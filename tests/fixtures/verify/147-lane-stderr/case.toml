@@ -1,0 +1,28 @@
+description = "C.14: Git comparison errors retain bounded single-line stderr."
+env = { PATH = "shim:{{path}}", REAL_GIT = "{{realgit}}" }
+args = ["verify", "{{base0}}"]
+exit = 2
+stderr_prefix = "agstd: error: "
+stdout_json = '''
+{
+  "schema": "agstd-verify-result/v1",
+  "agstd_version": "v0.1.0",
+  "status": "incomplete",
+  "coverage_claim": "none",
+  "error": {
+    "code": "evidence",
+    "message": "cannot compare candidate tests: unknown option 00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "candidate": null,
+  "environment": null,
+  "checks": [],
+  "commit_headers": null,
+  "loosening": null,
+  "exceptions": [],
+  "prompts_used": [],
+  "test_first_evidence": null
+}
+'''
+stdout_json_ignore = ["/checks/*/duration_ms", "/result_digest", "/environment", "/exceptions", "/prompts_used", "/test_first_evidence", "/candidate", "/commit_headers", "/loosening", "/checks"]
+check_result_digest = true
+changes = []

@@ -1,0 +1,16 @@
+description = "C.5: staged checks leave a linked facts directory untouched"
+program = "sh"
+args = ["-ec", '''
+cache="$HOME/.cache/agstd"
+if test "$(uname)" = Darwin; then cache="$HOME/Library/Caches/agstd"; fi
+mkdir target
+rmdir "$cache/facts"
+ln -s "$PWD/target" "$cache/facts"
+agstd check --staged
+rmdir target
+unlink "$cache/facts"
+mkdir "$cache/facts"
+''']
+exit = 0
+stdout = "check: ok\n"
+changes = []

@@ -1,0 +1,16 @@
+description = "C.1: N above the number of writes has no effect."
+args = ["upgrade"]
+exit = 0
+stdout = '''
+upgraded v0.0.9 -> v0.1.0
+wrote docs/agstd.md
+wrote .agstd-version
+'''
+changes = [".agstd-version", "docs/agstd.md"]
+
+[env]
+AGSTD_TEST_FAIL_AFTER_WRITE = "3"
+
+[files]
+"docs/agstd.md" = "@pack/rules/comments-arch_map-workflow_lane.md"
+".agstd-version" = "@pack/starter/tree/.agstd-version"

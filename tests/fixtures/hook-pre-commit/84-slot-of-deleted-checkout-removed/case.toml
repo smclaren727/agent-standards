@@ -1,0 +1,15 @@
+description = "S11: a slot whose recorded checkout was deleted is removed by the next run elsewhere, read-only directories included; the run records its own path in its lock."
+program = "sh"
+args = ["../run.sh"]
+exit = 0
+stdout = '''
+check: ok
+run quiet: pass (unconfined)
+hook: ok
+exit 0
+own slot: R/repo
+'''
+stderr = '''
+slot removed: R/gone (checkout gone)
+'''
+changes = []

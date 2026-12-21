@@ -1,0 +1,9 @@
+description = "C.12 S7: a `cache_dirs` entry with a tracked path in the candidate is incomplete, for a check with no needs too."
+args = ["hook", "pre-commit"]
+exit = 2
+stdout = '''
+check: ok
+run lint: incomplete: .cache is tracked in the candidate
+hook: 1 failed
+'''
+changes = []

@@ -1,0 +1,7 @@
+description = "Surface 9: a downgrade validates the config under this binary first; an unknown key writes nothing."
+args = ["upgrade"]
+exit = 2
+stderr = '''
+agstd: error: agstd.toml: unknown key 'future'
+'''
+changes = []

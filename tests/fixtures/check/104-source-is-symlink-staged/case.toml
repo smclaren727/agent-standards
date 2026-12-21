@@ -1,0 +1,8 @@
+description = "C.5 view: a symlink named directly as an exception source is an entry and exists (staged view)."
+args = ["check", "--staged"]
+exit = 0
+stdout = '''
+exception: comments.build_data for src/** since 2026-12-01: Moved with the code later.
+check: ok
+'''
+changes = []

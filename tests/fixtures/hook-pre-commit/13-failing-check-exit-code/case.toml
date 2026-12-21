@@ -1,0 +1,12 @@
+description = "C.13 H1: a check that exits 3 is `fail, exit 3`, exit 1; its output is on stderr; no note (nothing unstaged)."
+args = ["hook", "pre-commit"]
+exit = 1
+stdout = '''
+check: ok
+run lint: fail, exit 3 (unconfined)
+hook: 1 failed
+'''
+stderr = '''
+lint failed
+'''
+changes = []

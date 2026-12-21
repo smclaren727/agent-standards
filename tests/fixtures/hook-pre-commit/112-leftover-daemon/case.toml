@@ -1,0 +1,7 @@
+description = "S8: a full daemon (double fork, new session, chdir /, every inherited descriptor closed) running sleep (on macOS the system /bin/sleep) is killed and reported"
+program = "sh"
+args = ["-c", "exec python3 ../driver.py drive daemon"]
+exit = 0
+stdout = "check: ok\nrun lint: pass (unconfined)\nhook: ok\nexit 0\nreported\ngone\n"
+stderr = ""
+changes = []

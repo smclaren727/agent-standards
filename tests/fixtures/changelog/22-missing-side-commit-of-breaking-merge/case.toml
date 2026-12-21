@@ -1,0 +1,7 @@
+description = "C.8: a missing side commit makes the history incomplete whatever the merge header says (here feat!: merge); nothing is written."
+args = ["changelog", "2026-12", "--write"]
+exit = 2
+stderr = '''
+agstd: error: history of 'main' is incomplete
+'''
+changes = []

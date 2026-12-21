@@ -1,0 +1,10 @@
+description = "C.12 S7: Git stderr is printable and bounded."
+program = "sh"
+args = ["../run.sh"]
+exit = 2
+stdout = '''
+check: ok
+run lint: incomplete: slot does not match the candidate: SLOT: bounded
+hook: 1 failed
+'''
+changes = []

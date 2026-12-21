@@ -1,0 +1,24 @@
+description = "Leak probe P4: a staged lockfile change the parent never installed; the next run reruns the setup (`identity changed`) and the check sees the new version."
+program = "sh"
+args = ["../run.sh"]
+exit = 0
+stdout = '''
+check: ok
+run show: pass (unconfined)
+hook: ok
+exit 0
+check: ok
+run show: pass (unconfined)
+hook: ok
+exit 0
+parent lock: 1
+'''
+stderr = '''
+setup deps: ran (first run)
+dep: dep v1
+lock: 1
+setup deps: ran (identity changed)
+dep: dep v1
+lock: 2
+'''
+changes = ["lock.txt", ":index", ":objects"]

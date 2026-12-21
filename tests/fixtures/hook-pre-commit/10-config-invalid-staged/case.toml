@@ -1,0 +1,7 @@
+description = "C.13 H2: the config is read from the index; an unknown staged key is a 2 and nothing runs."
+args = ["hook", "pre-commit"]
+exit = 2
+stderr = '''
+agstd: error: agstd.toml: unknown key 'bogus'
+'''
+changes = []

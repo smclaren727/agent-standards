@@ -1,0 +1,19 @@
+description = "S11: a slot unused for more than 14 days is removed though its checkout exists; one used 13 days ago stays; an empty lock from before S11 is judged by age only and named by its key."
+program = "sh"
+args = ["../run.sh"]
+exit = 0
+stdout = '''
+check: ok
+run quiet: pass (unconfined)
+hook: ok
+exit 0
+old removed
+recent kept
+empty old removed
+empty recent kept
+'''
+stderr = '''
+slot removed: 0123456789abcdef (unused 14 days)
+slot removed: R/old (unused 14 days)
+'''
+changes = []

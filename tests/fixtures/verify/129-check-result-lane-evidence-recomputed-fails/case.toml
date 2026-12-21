@@ -1,0 +1,6 @@
+description = "C.14: a well formed full-pass result carrying evidence whose spec_sha is wrong: recomputation disagrees, exit 1."
+args = ["verify", "--check-result", "../result.json", "{{base0}}"]
+cwd = "clone2"
+exit = 1
+stdout_prefix = "check-result: "
+changes = []

@@ -1,0 +1,15 @@
+description = "C.13 H2: with GIT_INDEX_FILE set the hook reads that index; the repo's own index holds an 801-line file, the given one does not."
+args = ["hook", "pre-commit"]
+exit = 0
+stdout = '''
+check: ok
+run lint: pass (unconfined)
+hook: ok
+'''
+stderr = '''
+lint ok
+'''
+changes = []
+
+[env]
+GIT_INDEX_FILE = "../alt.idx"

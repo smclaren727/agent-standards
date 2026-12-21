@@ -1,0 +1,23 @@
+description = "Leak probe P3: the developer edits the parent's own installed copy between runs; the slot is unaffected and nothing reruns."
+program = "sh"
+args = ["../run.sh"]
+exit = 0
+stdout = '''
+check: ok
+run show: pass (unconfined)
+hook: ok
+exit 0
+check: ok
+run show: pass (unconfined)
+hook: ok
+exit 0
+edited
+'''
+stderr = '''
+setup deps: ran (first run)
+dep: staged-v2
+lock: 1
+dep: staged-v2
+lock: 1
+'''
+changes = ["installed/dep.txt"]

@@ -1,0 +1,14 @@
+description = "First commit: the branch has no commit yet; the hook still runs; the slot's HEAD is unborn on the parent's branch and `git diff --cached` lists everything staged (11 paths)."
+args = ["hook", "pre-commit"]
+exit = 0
+stdout = '''
+check: ok
+run view: pass (unconfined)
+hook: ok
+'''
+stderr = '''
+BRANCH main
+HEAD none
+STAGED 11
+'''
+changes = []

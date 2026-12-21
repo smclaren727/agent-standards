@@ -1,0 +1,29 @@
+description = "C.14: the pin is read from the candidate commit; a committed pin of another version is code pin."
+args = ["verify", "{{base}}"]
+exit = 2
+stderr = '''
+agstd: error: .agstd-version pins v0.2.0 but this is agstd v0.1.0
+'''
+stdout_json = '''
+{
+  "schema": "agstd-verify-result/v1",
+  "agstd_version": "v0.1.0",
+  "status": "incomplete",
+  "coverage_claim": "none",
+  "error": {
+    "code": "pin",
+    "message": ".agstd-version pins v0.2.0 but this is agstd v0.1.0"
+  },
+  "candidate": null,
+  "environment": null,
+  "checks": [],
+  "commit_headers": null,
+  "loosening": null,
+  "exceptions": [],
+  "prompts_used": [],
+  "test_first_evidence": null
+}
+'''
+stdout_json_ignore = ["/checks/*/duration_ms", "/result_digest", "/environment", "/exceptions", "/prompts_used", "/test_first_evidence", "/candidate", "/commit_headers", "/loosening", "/error/message"]
+check_result_digest = true
+changes = []

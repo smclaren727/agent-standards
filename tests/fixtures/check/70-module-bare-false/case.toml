@@ -1,0 +1,7 @@
+description = "C.2: agstd.toml: modules.arch_map = false; switch a module off with a table."
+args = ["check", "--staged"]
+exit = 2
+stderr = '''
+agstd: error: agstd.toml: modules.arch_map = false; switch a module off with a table
+'''
+changes = []

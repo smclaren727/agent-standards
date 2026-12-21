@@ -1,0 +1,8 @@
+description = "Surface 2 symlinks: a symlink at AGENTS.md fails, with no further rule on it."
+args = ["check", "--staged"]
+exit = 1
+stdout = '''
+fail: AGENTS.md: is a symlink
+check: 1 failed
+'''
+changes = []

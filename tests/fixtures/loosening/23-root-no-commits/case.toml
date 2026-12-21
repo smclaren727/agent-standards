@@ -1,0 +1,7 @@
+description = "C.1 no commits: loosening --root on a repository with no commits is exit 2, HEAD has no commits."
+args = ["loosening", "--root"]
+exit = 2
+stderr = '''
+agstd: error: HEAD has no commits
+'''
+changes = []

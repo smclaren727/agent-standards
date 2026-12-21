@@ -1,0 +1,8 @@
+description = "Surface 2 map: with arch_map on, 201 lines fail."
+args = ["check", "--staged"]
+exit = 1
+stdout = '''
+fail: ARCHITECTURE.md: 201 lines, limit 200
+check: 1 failed
+'''
+changes = []

@@ -1,0 +1,7 @@
+description = "C.2: agstd.toml: exception 'comments.everything': unknown rule."
+args = ["check", "--staged"]
+exit = 2
+stderr = '''
+agstd: error: agstd.toml: exception 'comments.everything': unknown rule
+'''
+changes = []

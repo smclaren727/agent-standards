@@ -1,0 +1,7 @@
+description = "C.5 view: the same deletion, unstaged, is not seen with --staged."
+args = ["check", "--staged"]
+exit = 0
+stdout = '''
+check: ok
+'''
+changes = []

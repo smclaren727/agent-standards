@@ -1,0 +1,8 @@
+description = "Surface 2: a link inside a fenced block fails."
+args = ["check", "--staged"]
+exit = 1
+stdout = '''
+fail: AGENTS.md: no Markdown link to docs/agstd.md
+check: 1 failed
+'''
+changes = []

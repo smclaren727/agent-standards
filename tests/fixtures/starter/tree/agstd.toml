@@ -1,0 +1,5 @@
+trunk = "main"
+
+[tests_policy]
+no_tests_reason = ""
+no_acceptance_reason = ""

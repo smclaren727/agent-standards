@@ -1,0 +1,10 @@
+description = "H4: a plain `git commit` through the real hooks passes; Git exit 0, HEAD moves."
+program = "git"
+args = ["commit", "-q", "-m", "feat: add a"]
+exit = 0
+stderr_prefix = '''
+check: ok
+run lint: pass (unconfined)
+hook: ok
+'''
+changes = [":index", ":objects", ":refs"]

@@ -1,0 +1,7 @@
+description = "C.2: agstd.toml: unknown key 'checks[0].shell'."
+args = ["check", "--staged"]
+exit = 2
+stderr = '''
+agstd: error: agstd.toml: unknown key 'checks[0].shell'
+'''
+changes = []

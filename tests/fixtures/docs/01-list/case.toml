@@ -1,0 +1,20 @@
+description = "C.9: --list prints the thirteen topics in order, outside any repo."
+args = ["docs", "--list"]
+cwd = "plain"
+exit = 0
+stdout = '''
+rules
+records
+setup-demo
+comment-pass
+arch-map
+planning
+plan-to-spec
+lane
+brief-builder
+brief-tester
+hardening
+design
+traps
+'''
+changes = []

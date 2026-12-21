@@ -1,0 +1,18 @@
+description = "S11: only same-device and legacy missing checkouts are gone. A different device keeps the slot until it ages out."
+program = "sh"
+args = ["../run.sh"]
+exit = 0
+stdout = '''
+check: ok
+run quiet: pass (unconfined)
+hook: ok
+0000000000000002
+0000000000000002.lock
+0000000000000002.stamps
+'''
+stderr = '''
+slot removed: R/gone/checkout (checkout gone)
+slot removed: R/legacy/checkout (checkout gone)
+slot removed: R/expired/checkout (unused 14 days)
+'''
+changes = []

@@ -1,0 +1,7 @@
+description = "C.1 paths are bytes: an unrelated index entry whose name is not valid UTF-8 does not stop check."
+args = ["check", "--staged"]
+exit = 0
+stdout = '''
+check: ok
+'''
+changes = []

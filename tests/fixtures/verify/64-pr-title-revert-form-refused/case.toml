@@ -1,0 +1,103 @@
+description = "M3: a title must be a plain header; Git's Revert wrapper is not."
+args = ["verify", "{{base}}", "--pr-title", "Revert \"feat: add a\""]
+exit = 1
+stdout_json = '''
+{
+  "schema": "agstd-verify-result/v1",
+  "agstd_version": "v0.1.0",
+  "status": "fail",
+  "coverage_claim": "none",
+  "error": null,
+  "candidate": {
+    "kind": "branch_head",
+    "sha": "{{head}}",
+    "tree": "{{tree}}",
+    "base_sha": "{{base}}",
+    "base_is_ancestor": true,
+    "merge_base_sha": "{{base}}",
+    "range_commits": 1,
+    "pr_title": "Revert \"feat: add a\"",
+    "config_digest": "{{cfgdig}}"
+  },
+  "environment": {
+    "hooks": {
+      "proves_hooks_ran": false
+    },
+    "outside_inputs": [],
+    "tool_versions": {}
+  },
+  "checks": [
+    {
+      "name": "core",
+      "group": "static",
+      "kind": "check",
+      "host": "any",
+      "status": "pass",
+      "exit_code": 0,
+      "duration_ms": 0,
+      "confinement": "unconfined",
+      "suite_report": null,
+      "error": null
+    },
+    {
+      "name": "build",
+      "group": "full",
+      "kind": "check",
+      "host": "any",
+      "status": "pass",
+      "exit_code": 0,
+      "duration_ms": 0,
+      "confinement": "unconfined",
+      "suite_report": null,
+      "error": null
+    },
+    {
+      "name": "suite_presence",
+      "group": "static",
+      "kind": "check",
+      "host": "any",
+      "status": "pass",
+      "exit_code": null,
+      "duration_ms": 0,
+      "confinement": null,
+      "suite_report": null,
+      "error": null
+    },
+    {
+      "name": "acceptance_presence",
+      "group": "static",
+      "kind": "check",
+      "host": "any",
+      "status": "pass",
+      "exit_code": null,
+      "duration_ms": 0,
+      "confinement": null,
+      "suite_report": null,
+      "error": null
+    }
+  ],
+  "commit_headers": {
+    "valid": false,
+    "commits": [
+      {
+        "sha": "{{c1}}",
+        "header": "feat: add a",
+        "valid": true,
+        "breaking": false
+      }
+    ],
+    "pr_title_valid": false,
+    "breaking_preserved": true
+  },
+  "loosening": null,
+  "exceptions": [],
+  "prompts_used": [],
+  "test_first_evidence": {
+    "mode": "not_applicable",
+    "reason": "no_spec_build"
+  }
+}
+'''
+stdout_json_ignore = ["/checks/*/duration_ms", "/result_digest", "/environment/host", "/environment/tool_versions/git", "/loosening", "/exceptions", "/prompts_used", "/commit_headers/breaking_preserved"]
+check_result_digest = true
+changes = []

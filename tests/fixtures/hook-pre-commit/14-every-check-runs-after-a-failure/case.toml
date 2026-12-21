@@ -1,0 +1,14 @@
+description = "Settled 4/C.13: a failing check does not stop the next one."
+args = ["hook", "pre-commit"]
+exit = 1
+stdout = '''
+check: ok
+run a: fail, exit 1 (unconfined)
+run b: pass (unconfined)
+hook: 1 failed
+'''
+stderr = '''
+a
+b
+'''
+changes = []

@@ -1,0 +1,7 @@
+description = "C.8: refresh-only commits are skipped for the default month; identical bytes are left untouched."
+args = ["changelog", "--write"]
+exit = 0
+stdout = '''
+unchanged docs/changelog/2026-12.md
+'''
+changes = []

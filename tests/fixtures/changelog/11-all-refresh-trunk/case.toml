@@ -1,0 +1,7 @@
+description = "H1: a trunk with only refresh commits is exit 2."
+args = ["changelog", "--trunk", "refresh-only"]
+exit = 2
+stderr = '''
+agstd: error: no substantive commit on 'refresh-only'
+'''
+changes = []

@@ -1,0 +1,7 @@
+description = "C.6: no pin in the index is exit 2."
+args = ["hook", "commit-msg", "../msg"]
+exit = 2
+stderr = '''
+agstd: error: .agstd-version is missing
+'''
+changes = []

@@ -1,0 +1,7 @@
+description = "C.12: `inputs` is required: `missing key 'setup[0].inputs'`."
+args = ["hook", "pre-commit"]
+exit = 2
+stderr = '''
+agstd: error: agstd.toml: missing key 'setup[0].inputs'
+'''
+changes = []

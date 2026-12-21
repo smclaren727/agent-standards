@@ -1,0 +1,19 @@
+description = "C.1: docs runs no pin check, even in a repo with a wrong pin."
+args = ["docs", "--list"]
+exit = 0
+stdout = '''
+rules
+records
+setup-demo
+comment-pass
+arch-map
+planning
+plan-to-spec
+lane
+brief-builder
+brief-tester
+hardening
+design
+traps
+'''
+changes = []

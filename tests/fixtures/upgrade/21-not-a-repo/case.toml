@@ -1,0 +1,8 @@
+description = "C.1: outside a work tree."
+args = ["upgrade"]
+cwd = "plain"
+exit = 2
+stderr = '''
+agstd: error: not a Git repository
+'''
+changes = []

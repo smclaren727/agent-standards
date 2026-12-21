@@ -1,0 +1,7 @@
+description = "C.4: all nine present with --no-activate: nothing changes."
+args = ["init", "--no-activate"]
+exit = 0
+stdout = '''
+all nine files present; none rewritten
+'''
+changes = []

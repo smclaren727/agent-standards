@@ -1,0 +1,7 @@
+description = "B4: unmerged entries are exit 2 without --staged too."
+args = ["check"]
+exit = 2
+stderr = '''
+agstd: error: unmerged index entries: ROADMAP.md
+'''
+changes = []

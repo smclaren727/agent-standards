@@ -1,0 +1,8 @@
+description = "C.5 view: in the working-tree view executable means the owner execute bit; mode 0655 is not executable."
+args = ["check"]
+exit = 1
+stdout = '''
+fail: .githooks/commit-msg: not executable
+check: 1 failed
+'''
+changes = []

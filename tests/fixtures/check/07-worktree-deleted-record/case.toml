@@ -1,0 +1,8 @@
+description = "C.5 view: a tracked record deleted from the working tree is absent without --staged."
+args = ["check"]
+exit = 1
+stdout = '''
+fail: ROADMAP.md: missing
+check: 1 failed
+'''
+changes = []

@@ -1,0 +1,7 @@
+description = "S6: SIGINT exits while the lock is held without running checks"
+program = "sh"
+args = ["-c", 'exec python3 ../signals.py "$@"', "sh", "interrupt", "hook"]
+exit = 130
+stdout = ""
+stderr = "slot busy: waiting for LOCK\n"
+changes = []

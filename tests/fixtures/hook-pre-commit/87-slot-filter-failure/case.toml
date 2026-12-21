@@ -1,0 +1,10 @@
+description = "C.12 S7: a required smudge filter fails and the hook names the slot and joins Git stderr lines."
+program = "sh"
+args = ["../run.sh"]
+exit = 2
+stdout = '''
+check: ok
+run lint: incomplete: slot does not match the candidate: SLOT: unavailable; offline; ...
+hook: 1 failed
+'''
+changes = []

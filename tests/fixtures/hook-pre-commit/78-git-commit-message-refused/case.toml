@@ -1,0 +1,11 @@
+description = "H4: the pre-commit hook passes, then the real commit-msg hook refuses `wip`; Git exit 1, HEAD unmoved."
+program = "git"
+args = ["commit", "-q", "-m", "wip"]
+exit = 1
+stderr_prefix = '''
+check: ok
+run lint: pass (unconfined)
+hook: ok
+fail: commit header is not '<type>[(scope)][!]: <description>': wip
+'''
+changes = []

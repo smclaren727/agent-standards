@@ -1,0 +1,12 @@
+description = "C.12 S8: a check's stdin is /dev/null."
+args = ["hook", "pre-commit"]
+exit = 0
+stdout = '''
+check: ok
+run in: pass (unconfined)
+hook: ok
+'''
+stderr = '''
+empty-stdin
+'''
+changes = []

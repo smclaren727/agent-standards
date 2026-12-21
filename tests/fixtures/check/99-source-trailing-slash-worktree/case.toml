@@ -1,0 +1,7 @@
+description = "C.5 view: a trailing / on a non-directory source does not exist (worktree view)."
+args = ["check"]
+exit = 2
+stderr = '''
+agstd: error: agstd.toml: exception 'comments.build_data': source 'AGENTS.md/' does not exist
+'''
+changes = []

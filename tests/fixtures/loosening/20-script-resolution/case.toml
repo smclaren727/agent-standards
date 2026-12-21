@@ -1,0 +1,9 @@
+description = "C.7: tokens with a slash or a script extension resolve from dir; other tokens do not."
+args = ["loosening", "base"]
+exit = 0
+stdout = '''
+loosening (2 items):
+- [script_change] modified scripts/check.sh (effect=unknown): check script modified
+- [script_change] modified tools/run (effect=unknown): check script modified
+'''
+changes = []

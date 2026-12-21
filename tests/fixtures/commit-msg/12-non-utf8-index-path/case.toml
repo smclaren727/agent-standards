@@ -1,0 +1,4 @@
+description = "C.1 paths are bytes: an unrelated index entry with a non-UTF-8 name does not stop the hook."
+args = ["hook", "commit-msg", "../msg"]
+exit = 0
+changes = []

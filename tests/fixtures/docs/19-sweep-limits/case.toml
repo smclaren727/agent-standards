@@ -1,0 +1,7 @@
+description = "S8: setup-demo documents the last group exclusion, the Linux subreaper and namespace check, the macOS kqueue record and what still escapes"
+program = "sh"
+args = ["-c", "agstd docs setup-demo | grep -F 'the process group of the command just ended' | grep -F '/proc/self/status' | grep -F 'NStgid:' | grep -F 'subreaper' | grep -F 'kqueue' | grep -F '/bin/sleep' >/dev/null"]
+exit = 0
+stdout = ""
+stderr = ""
+changes = []

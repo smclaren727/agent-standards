@@ -1,0 +1,6 @@
+description = "Settled: a well formed, coherent result that is a fail (not a full pass): exit 1."
+args = ["verify", "--check-result", "../result.json", "{{base}}"]
+cwd = "clone2"
+exit = 1
+stdout_prefix = "check-result: "
+changes = []

@@ -1,0 +1,16 @@
+description = "C.13 H3: checks whose host this machine meets (concrete, family, any) run."
+args = ["hook", "pre-commit"]
+exit = 0
+stdout = '''
+check: ok
+run conc: pass (unconfined)
+run fam: pass (unconfined)
+run any: pass (unconfined)
+hook: ok
+'''
+stderr = '''
+conc
+fam
+any
+'''
+changes = []

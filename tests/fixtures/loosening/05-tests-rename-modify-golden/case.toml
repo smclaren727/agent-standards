@@ -1,0 +1,10 @@
+description = "C.7: renames carry old_path; golden_paths count as tests; other source changes are left out."
+args = ["loosening", "base"]
+exit = 0
+stdout = '''
+loosening (3 items):
+- [test_change] modified golden/out.txt (effect=unknown): test file modified
+- [test_change] renamed tests/a_test.py -> tests/b_test.py (effect=unknown): test file renamed
+- [test_change] added tests/c_test.py (effect=unknown): test file added
+'''
+changes = []

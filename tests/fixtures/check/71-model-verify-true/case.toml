@@ -1,0 +1,7 @@
+description = "C.2: agstd.toml: modules.model_verify = true is not supported in v0."
+args = ["check", "--staged"]
+exit = 2
+stderr = '''
+agstd: error: agstd.toml: modules.model_verify = true is not supported in v0
+'''
+changes = []

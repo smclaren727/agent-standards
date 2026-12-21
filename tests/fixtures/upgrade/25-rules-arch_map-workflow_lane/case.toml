@@ -1,0 +1,10 @@
+description = "C.3 generation: modules on = ['arch_map', 'workflow_lane']."
+args = ["upgrade", "--sync-rules"]
+exit = 0
+stdout = '''
+wrote docs/agstd.md
+'''
+changes = ["docs/agstd.md"]
+
+[files]
+"docs/agstd.md" = "@pack/rules/arch_map-workflow_lane.md"

@@ -1,0 +1,7 @@
+description = "C.1: no config at HEAD is exit 2."
+args = ["loosening", "base"]
+exit = 2
+stderr = '''
+agstd: error: agstd.toml is missing
+'''
+changes = []

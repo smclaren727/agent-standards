@@ -1,0 +1,425 @@
+setup = "setup.sh"
+
+[[rows]]
+name = "feat"
+message = "feat: add x\n"
+hook_exit = 0
+verify_exit = 0
+changelog = "Changes"
+
+[[rows]]
+name = "fix-scope"
+message = "fix(parser): handle y\n"
+hook_exit = 0
+verify_exit = 0
+changelog = "Changes"
+
+[[rows]]
+name = "scope-chars"
+message = "feat(a.b_c/d-E9): x\n"
+hook_exit = 0
+verify_exit = 0
+changelog = "Changes"
+
+[[rows]]
+name = "bang"
+message = "feat!: drop z\n"
+hook_exit = 0
+verify_exit = 0
+changelog = "Breaking"
+
+[[rows]]
+name = "scope-bang"
+message = "refactor(core)!: rename\n"
+hook_exit = 0
+verify_exit = 0
+changelog = "Breaking"
+
+[[rows]]
+name = "footer-space"
+message = "feat: x\n\nBREAKING CHANGE: removes y\n"
+hook_exit = 0
+verify_exit = 0
+changelog = "Breaking"
+
+[[rows]]
+name = "footer-hyphen"
+message = "fix: x\n\nBREAKING-CHANGE: y\n"
+hook_exit = 0
+verify_exit = 0
+changelog = "Breaking"
+
+[[rows]]
+name = "footer-mid-body"
+message = "feat: x\n\nSome text.\nBREAKING CHANGE: real\nMore text.\n"
+hook_exit = 0
+verify_exit = 0
+changelog = "Breaking"
+
+[[rows]]
+name = "footer-in-fence"
+message = "feat: x\n\n```\nBREAKING CHANGE: example\n```\n"
+hook_exit = 0
+verify_exit = 0
+changelog = "Changes"
+
+[[rows]]
+name = "footer-in-tilde-fence"
+message = "feat: x\n\n~~~~\nBREAKING CHANGE: example\n~~~~\n"
+hook_exit = 0
+verify_exit = 0
+changelog = "Changes"
+
+[[rows]]
+name = "footer-in-quote"
+message = "feat: x\n\n> BREAKING CHANGE: quoted\n"
+hook_exit = 0
+verify_exit = 0
+changelog = "Changes"
+
+[[rows]]
+name = "footer-indented"
+message = "feat: x\n\n  BREAKING CHANGE: indented\n"
+hook_exit = 0
+verify_exit = 0
+changelog = "Changes"
+
+[[rows]]
+name = "footer-lowercase"
+message = "feat: x\n\nbreaking change: y\n"
+hook_exit = 0
+verify_exit = 0
+changelog = "Changes"
+
+[[rows]]
+name = "footer-no-description"
+message = "feat: x\n\nBREAKING CHANGE: \n"
+hook_exit = 0
+verify_exit = 0
+changelog = "Changes"
+
+[[rows]]
+name = "footer-in-header-paragraph"
+message = "feat: x\nBREAKING CHANGE: no blank line\n"
+hook_exit = 0
+verify_exit = 0
+changelog = "Changes"
+
+[[rows]]
+name = "docs"
+message = "docs: x\n"
+hook_exit = 0
+verify_exit = 0
+changelog = "Folded"
+
+[[rows]]
+name = "style"
+message = "style: x\n"
+hook_exit = 0
+verify_exit = 0
+changelog = "Folded"
+
+[[rows]]
+name = "refactor"
+message = "refactor: x\n"
+hook_exit = 0
+verify_exit = 0
+changelog = "Folded"
+
+[[rows]]
+name = "test"
+message = "test: x\n"
+hook_exit = 0
+verify_exit = 0
+changelog = "Folded"
+
+[[rows]]
+name = "build"
+message = "build: x\n"
+hook_exit = 0
+verify_exit = 0
+changelog = "Folded"
+
+[[rows]]
+name = "ci"
+message = "ci: x\n"
+hook_exit = 0
+verify_exit = 0
+changelog = "Folded"
+
+[[rows]]
+name = "chore"
+message = "chore: x\n"
+hook_exit = 0
+verify_exit = 0
+changelog = "Folded"
+
+[[rows]]
+name = "perf"
+message = "perf: x\n"
+hook_exit = 0
+verify_exit = 0
+changelog = "Changes"
+
+[[rows]]
+name = "revert-type"
+message = "revert: undo x\n"
+hook_exit = 0
+verify_exit = 0
+changelog = "Changes"
+
+[[rows]]
+name = "git-revert"
+message = "Revert \"feat: add x\"\n\nThis reverts commit 0123456789abcdef0123456789abcdef01234567.\n"
+hook_exit = 0
+verify_exit = 0
+changelog = "Changes"
+
+[[rows]]
+name = "git-revert-breaking"
+message = "Revert \"feat: add x\"\n\nBREAKING CHANGE: x is gone again\n"
+hook_exit = 0
+verify_exit = 0
+changelog = "Breaking"
+
+[[rows]]
+name = "revert-unquoted"
+message = "Revert feat: x\n"
+hook_exit = 1
+hook_stderr = "fail: commit header is not '<type>[(scope)][!]: <description>': Revert feat: x\n"
+verify_exit = 1
+changelog = "Other"
+
+[[rows]]
+name = "unknown-type"
+message = "feature: x\n"
+hook_exit = 1
+hook_stderr = "fail: commit header is not '<type>[(scope)][!]: <description>': feature: x\n"
+verify_exit = 1
+changelog = "Other"
+
+[[rows]]
+name = "no-space"
+message = "feat:x\n"
+hook_exit = 1
+hook_stderr = "fail: commit header is not '<type>[(scope)][!]: <description>': feat:x\n"
+verify_exit = 1
+changelog = "Other"
+
+[[rows]]
+name = "two-spaces"
+message = "feat:  x\n"
+hook_exit = 1
+hook_stderr = "fail: commit header is not '<type>[(scope)][!]: <description>': feat:  x\n"
+verify_exit = 1
+changelog = "Other"
+
+[[rows]]
+name = "tab"
+message = "feat:\tx\n"
+hook_exit = 1
+hook_stderr = "fail: commit header is not '<type>[(scope)][!]: <description>': feat:\tx\n"
+verify_exit = 1
+changelog = "Other"
+
+[[rows]]
+name = "upper-type"
+message = "Feat: x\n"
+hook_exit = 1
+hook_stderr = "fail: commit header is not '<type>[(scope)][!]: <description>': Feat: x\n"
+verify_exit = 1
+changelog = "Other"
+
+[[rows]]
+name = "empty-scope"
+message = "feat(): x\n"
+hook_exit = 1
+hook_stderr = "fail: commit header is not '<type>[(scope)][!]: <description>': feat(): x\n"
+verify_exit = 1
+changelog = "Other"
+
+[[rows]]
+name = "space-in-scope"
+message = "feat(a b): x\n"
+hook_exit = 1
+hook_stderr = "fail: commit header is not '<type>[(scope)][!]: <description>': feat(a b): x\n"
+verify_exit = 1
+changelog = "Other"
+
+[[rows]]
+name = "trailing-space-ok"
+message = "feat: x  \n"
+hook_exit = 0
+verify_exit = 0
+changelog = "Changes"
+
+[[rows]]
+name = "wip"
+message = "WIP\n"
+hook_exit = 1
+hook_stderr = "fail: commit header is not '<type>[(scope)][!]: <description>': WIP\n"
+verify_exit = 1
+changelog = "Other"
+
+[[rows]]
+name = "empty"
+message = ""
+hook_exit = 1
+hook_stderr = "fail: commit message is empty\n"
+verify_exit = 1
+changelog = "Other"
+
+[[rows]]
+name = "blank-lines-only"
+message = "\n\n  \n"
+hook_exit = 1
+hook_stderr = "fail: commit message is empty\n"
+verify_exit = 1
+changelog = "Other"
+
+[[rows]]
+name = "only-comments"
+message = "# comment\n# more\n"
+hook_exit = 1
+hook_stderr = "fail: commit message is empty\n"
+verify_exit = 1
+changelog = "Other"
+
+[[rows]]
+name = "comment-before-header"
+message = "# note\nfeat: x\n"
+hook_exit = 1
+hook_stderr = "fail: commit message reads differently with its # lines kept; put the header before any # line\n"
+verify_exit = 1
+changelog = "Other"
+
+[[rows]]
+name = "leading-blank-lines"
+message = "\n\nfeat: x\n"
+hook_exit = 0
+verify_exit = 0
+changelog = "Changes"
+
+[[rows]]
+name = "scissors"
+message = "feat: x\n\nbody\n# ------------------------ >8 ------------------------\n# Do not modify or remove the line above.\ndiff --git a/x b/x\n"
+hook_exit = 0
+verify_exit = 0
+changelog = "Changes"
+
+[[rows]]
+name = "crlf"
+message = "feat: x\r\n\r\nbody\r\n"
+hook_exit = 0
+verify_exit = 0
+changelog = "Changes"
+
+[[rows]]
+name = "crlf-footer"
+message = "fix: x\r\n\r\nBREAKING CHANGE: y\r\n"
+hook_exit = 0
+verify_exit = 0
+changelog = "Breaking"
+
+[[rows]]
+name = "hosted-merge"
+message = "Merge pull request #12 from org/feat-x\n\nfeat(api): add endpoint\n"
+hook_exit = 0
+verify_exit = 0
+changelog = "Changes"
+
+[[rows]]
+name = "merge-branch-breaking"
+message = "Merge branch 'x'\n\nfeat!: drop\n"
+hook_exit = 0
+verify_exit = 0
+changelog = "Breaking"
+
+[[rows]]
+name = "merge-branch-no-body"
+message = "Merge branch 'x'\n"
+hook_exit = 1
+hook_stderr = "fail: merge commit has no Conventional Commit header on its first body line: Merge branch 'x'\n"
+verify_exit = 1
+changelog = "Other"
+
+[[rows]]
+name = "merge-branch-prose-body"
+message = "Merge branch 'x' into main\n\nsome text\n"
+hook_exit = 1
+hook_stderr = "fail: merge commit has no Conventional Commit header on its first body line: Merge branch 'x' into main\n"
+verify_exit = 1
+changelog = "Other"
+
+[[rows]]
+name = "merge-revert-body"
+message = "Merge branch 'r'\n\nRevert \"feat: x\"\n"
+hook_exit = 0
+verify_exit = 0
+changelog = "Changes"
+
+[[rows]]
+name = "merge-tag"
+message = "Merge tag 'v1'\n\nchore: bump\n"
+hook_exit = 0
+verify_exit = 0
+changelog = "Folded"
+
+[[rows]]
+name = "merge-remote-tracking"
+message = "Merge remote-tracking branch 'origin/x'\n\nfix: y\n"
+hook_exit = 0
+verify_exit = 0
+changelog = "Changes"
+
+[[rows]]
+name = "merge-comment-first-body-line"
+message = "Merge branch 'x'\n\n# Conflicts:\n#\tsrc/a.txt\nfeat: x\n"
+hook_exit = 1
+hook_stderr = "fail: commit message reads differently with its # lines kept; put the header before any # line\n"
+verify_exit = 1
+changelog = "Other"
+
+[[rows]]
+name = "merge-other-wording"
+message = "Merge stuff\n"
+hook_exit = 1
+hook_stderr = "fail: commit header is not '<type>[(scope)][!]: <description>': Merge stuff\n"
+verify_exit = 1
+changelog = "Other"
+
+[[rows]]
+name = "fixup"
+message = "fixup! feat: x\n"
+hook_exit = 0
+verify_exit = 1
+changelog = "Other"
+
+[[rows]]
+name = "squash"
+message = "squash! feat: x\n"
+hook_exit = 0
+verify_exit = 1
+changelog = "Other"
+
+[[rows]]
+name = "amend"
+message = "amend! feat: x\n\nfeat: better x\n"
+hook_exit = 0
+verify_exit = 1
+changelog = "Other"
+
+[[rows]]
+name = "editor-commit-header-first"
+message = "feat: add x\n\n# Please enter the commit message for your changes. Lines starting\n# with '#' will be ignored, and an empty message aborts the commit.\n#\n# On branch main\n# Changes to be committed:\n#\tmodified:   a.txt\n#\n"
+hook_exit = 0
+verify_exit = 0
+changelog = "Changes"
+
+[[rows]]
+name = "editor-merge-title-below-comments"
+message = "Merge branch 'x'\n\n# Conflicts:\n#\tc.txt\nfeat: merge x\n#\n# It looks like you may be committing a merge.\n# If this is not correct, please run\n#\tgit update-ref -d MERGE_HEAD\n# and try again.\n\n\n# Please enter a commit message to explain why this merge is necessary,\n# especially if it merges an updated upstream into a topic branch.\n#\n# Lines starting with '#' will be ignored, and an empty message aborts\n# the commit.\n"
+hook_exit = 1
+hook_stderr = "fail: commit message reads differently with its # lines kept; put the header before any # line\n"
+verify_exit = 1
+changelog = "Other"

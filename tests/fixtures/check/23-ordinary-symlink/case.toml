@@ -1,0 +1,7 @@
+description = "Surface 2 symlinks: an ordinary tracked symlink is not counted, even to a long file."
+args = ["check", "--staged"]
+exit = 0
+stdout = '''
+check: ok
+'''
+changes = []

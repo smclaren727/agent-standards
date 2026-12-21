@@ -1,0 +1,65 @@
+description = "Surface 4 table: every row of commit-msg/table.toml as a single-commit range; the exit code is the row's verify_exit."
+program = "sh"
+args = ["../run.sh"]
+exit = 0
+stdout = '''
+feat 0
+fix-scope 0
+scope-chars 0
+bang 0
+scope-bang 0
+footer-space 0
+footer-hyphen 0
+footer-mid-body 0
+footer-in-fence 0
+footer-in-tilde-fence 0
+footer-in-quote 0
+footer-indented 0
+footer-lowercase 0
+footer-no-description 0
+footer-in-header-paragraph 0
+docs 0
+style 0
+refactor 0
+test 0
+build 0
+ci 0
+chore 0
+perf 0
+revert-type 0
+git-revert 0
+git-revert-breaking 0
+revert-unquoted 1
+unknown-type 1
+no-space 1
+two-spaces 1
+tab 1
+upper-type 1
+empty-scope 1
+space-in-scope 1
+trailing-space-ok 0
+wip 1
+empty 1
+blank-lines-only 1
+only-comments 1
+comment-before-header 1
+leading-blank-lines 0
+scissors 0
+crlf 0
+crlf-footer 0
+hosted-merge 0
+merge-branch-breaking 0
+merge-branch-no-body 1
+merge-branch-prose-body 1
+merge-revert-body 0
+merge-tag 0
+merge-remote-tracking 0
+merge-comment-first-body-line 1
+merge-other-wording 1
+fixup 1
+squash 1
+amend 1
+editor-commit-header-first 0
+editor-merge-title-below-comments 1
+'''
+changes = []

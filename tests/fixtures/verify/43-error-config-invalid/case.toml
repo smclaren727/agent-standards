@@ -1,0 +1,29 @@
+description = "C.14: the config is read from the candidate commit; an unknown key is code config."
+args = ["verify", "{{base}}"]
+exit = 2
+stderr = '''
+agstd: error: agstd.toml: unknown key 'bogus'
+'''
+stdout_json = '''
+{
+  "schema": "agstd-verify-result/v1",
+  "agstd_version": "v0.1.0",
+  "status": "incomplete",
+  "coverage_claim": "none",
+  "error": {
+    "code": "config",
+    "message": "agstd.toml: unknown key 'bogus'"
+  },
+  "candidate": null,
+  "environment": null,
+  "checks": [],
+  "commit_headers": null,
+  "loosening": null,
+  "exceptions": [],
+  "prompts_used": [],
+  "test_first_evidence": null
+}
+'''
+stdout_json_ignore = ["/checks/*/duration_ms", "/result_digest", "/environment", "/exceptions", "/prompts_used", "/test_first_evidence", "/candidate", "/commit_headers", "/loosening", "/error/message"]
+check_result_digest = true
+changes = []

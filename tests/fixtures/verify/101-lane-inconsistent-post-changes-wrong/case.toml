@@ -1,0 +1,128 @@
+description = "L5: a tampered copy of the real evidence file where post_failure_test_changes does not name exactly the paths that differ: the result fails (1); the candidate's checks still ran."
+args = ["verify", "{{base0}}"]
+exit = 1
+stderr = '''
+executed 2 passed 2 failed 0
+'''
+stdout_json = '''
+{
+  "schema": "agstd-verify-result/v1",
+  "agstd_version": "v0.1.0",
+  "status": "fail",
+  "coverage_claim": "none",
+  "error": null,
+  "candidate": {
+    "kind": "branch_head",
+    "sha": "{{head}}",
+    "tree": "{{tree}}",
+    "base_sha": "{{base0}}",
+    "base_is_ancestor": true,
+    "merge_base_sha": "{{base0}}",
+    "range_commits": 3,
+    "pr_title": null,
+    "config_digest": "{{cfgdig}}"
+  },
+  "environment": {
+    "hooks": {
+      "proves_hooks_ran": false
+    },
+    "outside_inputs": [],
+    "tool_versions": {}
+  },
+  "checks": [
+    {
+      "name": "core",
+      "group": "static",
+      "kind": "check",
+      "host": "any",
+      "status": "pass",
+      "exit_code": 0,
+      "duration_ms": 0,
+      "confinement": "unconfined",
+      "suite_report": null,
+      "error": null
+    },
+    {
+      "name": "tests",
+      "group": "full",
+      "kind": "suite",
+      "host": "any",
+      "status": "pass",
+      "exit_code": 0,
+      "duration_ms": 0,
+      "confinement": "unconfined",
+      "suite_report": {
+        "schema": "agstd-json/v1",
+        "completed": true,
+        "selection": null,
+        "counts": {
+          "executed": 2,
+          "passed": 2,
+          "failed": 0,
+          "skipped": 0,
+          "todo": 0,
+          "cancelled": 0
+        },
+        "empty_reason": null
+      },
+      "error": null
+    },
+    {
+      "name": "suite_presence",
+      "group": "static",
+      "kind": "check",
+      "host": "any",
+      "status": "pass",
+      "exit_code": null,
+      "duration_ms": 0,
+      "confinement": null,
+      "suite_report": null,
+      "error": null
+    },
+    {
+      "name": "acceptance_presence",
+      "group": "static",
+      "kind": "check",
+      "host": "any",
+      "status": "pass",
+      "exit_code": null,
+      "duration_ms": 0,
+      "confinement": null,
+      "suite_report": null,
+      "error": null
+    }
+  ],
+  "commit_headers": {
+    "valid": true,
+    "commits": [
+      {
+        "sha": "{{spec}}",
+        "header": "docs(spec): greeting",
+        "valid": true,
+        "breaking": false
+      },
+      {
+        "sha": "{{feat}}",
+        "header": "feat: greet the world",
+        "valid": true,
+        "breaking": false
+      },
+      {
+        "sha": "{{ev}}",
+        "header": "docs(evidence): record the test-first run",
+        "valid": true,
+        "breaking": false
+      }
+    ],
+    "pr_title_valid": null,
+    "breaking_preserved": null
+  },
+  "loosening": null,
+  "exceptions": [],
+  "prompts_used": [],
+  "test_first_evidence": {}
+}
+'''
+stdout_json_ignore = ["/checks/*/duration_ms", "/result_digest", "/environment/host", "/environment/tool_versions/git", "/loosening", "/exceptions", "/prompts_used", "/test_first_evidence"]
+check_result_digest = true
+changes = []

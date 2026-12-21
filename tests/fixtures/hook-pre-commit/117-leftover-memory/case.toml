@@ -1,0 +1,7 @@
+description = "S8: report a detached leftover holding 256 MiB of touched memory exactly once on Linux; an ordinary detached process on macOS"
+program = "sh"
+args = ["-c", "exec python3 ../driver.py drive memory"]
+exit = 0
+stdout = "check: ok\nrun lint: pass (unconfined)\nhook: ok\nexit 0\nreported\ngone\n"
+stderr = ""
+changes = []

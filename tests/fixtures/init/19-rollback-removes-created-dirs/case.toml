@@ -1,0 +1,10 @@
+description = "C.1 forced failure: docs/ created at write 4 is removed again."
+args = ["init"]
+exit = 2
+stderr = '''
+agstd: error: forced failure after write 5; rolled back
+'''
+changes = []
+
+[env]
+AGSTD_TEST_FAIL_AFTER_WRITE = "5"

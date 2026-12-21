@@ -1,0 +1,8 @@
+description = "M1: with an editor, the hook gets Git's comment lines and scissors block and strips them."
+program = "git"
+args = ["commit", "-q", "-v", "-e", "-m", "fix: y"]
+exit = 0
+changes = [":index", ":objects", ":refs"]
+
+[env]
+GIT_EDITOR = "true"

@@ -1,0 +1,9 @@
+description = "C.13 H1.1: an exception is listed first; a raised limit with its exception passes (800 < 850 <= 1000)."
+args = ["hook", "pre-commit"]
+exit = 0
+stdout = '''
+exception: limits.max_file_lines for generated/** since 2026-12-02: Generated files are not split.
+check: ok
+hook: ok
+'''
+changes = []

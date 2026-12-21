@@ -1,0 +1,7 @@
+description = "S11: interrupt during cleanup preserves the hook exit"
+program = "sh"
+args = ["-c", 'exec python3 ../signals.py "$@"', "sh", "cleanup", "hook"]
+exit = 0
+stdout = "check: ok\nrun quiet: pass (unconfined)\nhook: ok\n"
+stderr = ""
+changes = []

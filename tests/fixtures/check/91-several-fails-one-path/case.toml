@@ -1,0 +1,10 @@
+description = "C.5 output: fails on one path follow rule order (link, lines, bytes)."
+args = ["check", "--staged"]
+exit = 1
+stdout = '''
+fail: AGENTS.md: no Markdown link to docs/agstd.md
+fail: AGENTS.md: 1000 lines, limit 800
+fail: AGENTS.md: 8893 bytes, limit 8192
+check: 3 failed
+'''
+changes = []

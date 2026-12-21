@@ -1,0 +1,27 @@
+description = "C.4: with --no-activate the files are written in the linked worktree."
+args = ["init", "--no-activate"]
+cwd = "wt"
+exit = 0
+stdout = '''
+wrote .agstd-version
+wrote agstd.toml
+wrote AGENTS.md
+wrote docs/agstd.md
+wrote BACKLOG.md
+wrote ROADMAP.md
+wrote GLOSSARY.md
+wrote .githooks/pre-commit
+wrote .githooks/commit-msg
+'''
+changes = ["../wt/.agstd-version", "../wt/.githooks/commit-msg", "../wt/.githooks/pre-commit", "../wt/AGENTS.md", "../wt/BACKLOG.md", "../wt/GLOSSARY.md", "../wt/ROADMAP.md", "../wt/agstd.toml", "../wt/docs/agstd.md"]
+
+[files]
+"../wt/.agstd-version" = "@pack/starter/tree/.agstd-version"
+"../wt/agstd.toml" = "@pack/starter/tree/agstd.toml"
+"../wt/AGENTS.md" = "@pack/starter/tree/AGENTS.md"
+"../wt/docs/agstd.md" = "@pack/starter/tree/docs/agstd.md"
+"../wt/BACKLOG.md" = "@pack/starter/tree/BACKLOG.md"
+"../wt/ROADMAP.md" = "@pack/starter/tree/ROADMAP.md"
+"../wt/GLOSSARY.md" = "@pack/starter/tree/GLOSSARY.md"
+"../wt/.githooks/pre-commit" = "@pack/starter/tree/.githooks/pre-commit"
+"../wt/.githooks/commit-msg" = "@pack/starter/tree/.githooks/commit-msg"

@@ -1,0 +1,7 @@
+description = "S8: a python process the check started in its own session is killed and reported"
+program = "sh"
+args = ["-c", "exec python3 ../driver.py drive python-self"]
+exit = 0
+stdout = "check: ok\nrun lint: pass (unconfined)\nhook: ok\nexit 0\nreported\ngone\n"
+stderr = ""
+changes = []

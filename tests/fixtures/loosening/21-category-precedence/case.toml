@@ -1,0 +1,8 @@
+description = "C.7: one item per path; a test path wins over a tool config name."
+args = ["loosening", "base"]
+exit = 0
+stdout = '''
+loosening (1 item):
+- [test_change] modified tests/pyproject.toml (effect=unknown): test file modified
+'''
+changes = []

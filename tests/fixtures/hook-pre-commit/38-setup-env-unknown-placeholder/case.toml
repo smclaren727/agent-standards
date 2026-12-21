@@ -1,0 +1,7 @@
+description = "C.12: `{` in a setup env value other than `{slot}` is an error."
+args = ["hook", "pre-commit"]
+exit = 2
+stderr = '''
+agstd: error: agstd.toml: setup 'deps': env 'A' has an unknown placeholder
+'''
+changes = []

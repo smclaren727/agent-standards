@@ -1,0 +1,21 @@
+description = "Linked worktree: the main checkout and a linked worktree, run in turn, each see only their own staged path."
+program = "sh"
+args = ["../run.sh"]
+exit = 0
+stdout = '''
+check: ok
+run show: pass (unconfined)
+hook: ok
+exit 0
+check: ok
+run show: pass (unconfined)
+hook: ok
+exit 0
+'''
+stderr = '''
+BRANCH main
+STAGED main.txt
+BRANCH feature
+STAGED wt.txt
+'''
+changes = []

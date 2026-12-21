@@ -1,0 +1,8 @@
+description = "C.7: a reformatted config with the same meaning."
+args = ["loosening", "base"]
+exit = 0
+stdout = '''
+loosening (1 item):
+- [rule_change] modified agstd.toml (effect=known): no semantic change
+'''
+changes = []

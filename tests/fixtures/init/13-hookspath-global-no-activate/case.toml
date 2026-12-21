@@ -1,0 +1,26 @@
+description = "I5: --no-activate is the way out."
+args = ["init", "--no-activate"]
+exit = 0
+stdout = '''
+wrote .agstd-version
+wrote agstd.toml
+wrote AGENTS.md
+wrote docs/agstd.md
+wrote BACKLOG.md
+wrote ROADMAP.md
+wrote GLOSSARY.md
+wrote .githooks/pre-commit
+wrote .githooks/commit-msg
+'''
+changes = [".agstd-version", ".githooks/commit-msg", ".githooks/pre-commit", "AGENTS.md", "BACKLOG.md", "GLOSSARY.md", "ROADMAP.md", "agstd.toml", "docs/agstd.md"]
+
+[files]
+".agstd-version" = "@pack/starter/tree/.agstd-version"
+"agstd.toml" = "@pack/starter/tree/agstd.toml"
+"AGENTS.md" = "@pack/starter/tree/AGENTS.md"
+"docs/agstd.md" = "@pack/starter/tree/docs/agstd.md"
+"BACKLOG.md" = "@pack/starter/tree/BACKLOG.md"
+"ROADMAP.md" = "@pack/starter/tree/ROADMAP.md"
+"GLOSSARY.md" = "@pack/starter/tree/GLOSSARY.md"
+".githooks/pre-commit" = "@pack/starter/tree/.githooks/pre-commit"
+".githooks/commit-msg" = "@pack/starter/tree/.githooks/commit-msg"

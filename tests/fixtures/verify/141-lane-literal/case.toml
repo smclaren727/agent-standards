@@ -1,0 +1,200 @@
+description = "C.14: Literal pathspec mode preserves the lane hash."
+env = { GIT_LITERAL_PATHSPECS = "1" }
+args = ["verify", "{{base0}}", "--prompt-rev", "lane@v0.1.0"]
+exit = 0
+stderr = '''
+executed 2 passed 2 failed 0
+'''
+stdout_json = '''
+{
+  "schema": "agstd-verify-result/v1",
+  "agstd_version": "v0.1.0",
+  "status": "pass",
+  "coverage_claim": "full",
+  "error": null,
+  "candidate": {
+    "kind": "branch_head",
+    "sha": "{{head}}",
+    "tree": "{{tree}}",
+    "base_sha": "{{base0}}",
+    "base_is_ancestor": true,
+    "merge_base_sha": "{{base0}}",
+    "range_commits": 3,
+    "pr_title": null,
+    "config_digest": "{{cfgdig}}"
+  },
+  "environment": {
+    "hooks": {
+      "proves_hooks_ran": false
+    },
+    "outside_inputs": [],
+    "tool_versions": {}
+  },
+  "checks": [
+    {
+      "name": "core",
+      "group": "static",
+      "kind": "check",
+      "host": "any",
+      "status": "pass",
+      "exit_code": 0,
+      "duration_ms": 0,
+      "confinement": "unconfined",
+      "suite_report": null,
+      "error": null
+    },
+    {
+      "name": "tests",
+      "group": "full",
+      "kind": "suite",
+      "host": "any",
+      "status": "pass",
+      "exit_code": 0,
+      "duration_ms": 0,
+      "confinement": "unconfined",
+      "suite_report": {
+        "schema": "agstd-json/v1",
+        "completed": true,
+        "selection": null,
+        "counts": {
+          "executed": 2,
+          "passed": 2,
+          "failed": 0,
+          "skipped": 0,
+          "todo": 0,
+          "cancelled": 0
+        },
+        "empty_reason": null
+      },
+      "error": null
+    },
+    {
+      "name": "suite_presence",
+      "group": "static",
+      "kind": "check",
+      "host": "any",
+      "status": "pass",
+      "exit_code": null,
+      "duration_ms": 0,
+      "confinement": null,
+      "suite_report": null,
+      "error": null
+    },
+    {
+      "name": "acceptance_presence",
+      "group": "static",
+      "kind": "check",
+      "host": "any",
+      "status": "pass",
+      "exit_code": null,
+      "duration_ms": 0,
+      "confinement": null,
+      "suite_report": null,
+      "error": null
+    }
+  ],
+  "commit_headers": {
+    "valid": true,
+    "commits": [
+      {
+        "sha": "{{spec}}",
+        "header": "docs(spec): greeting",
+        "valid": true,
+        "breaking": false
+      },
+      {
+        "sha": "{{feat}}",
+        "header": "feat: greet the world",
+        "valid": true,
+        "breaking": false
+      },
+      {
+        "sha": "{{ev}}",
+        "header": "docs(evidence): record the test-first run",
+        "valid": true,
+        "breaking": false
+      }
+    ],
+    "pr_title_valid": null,
+    "breaking_preserved": null
+  },
+  "loosening": null,
+  "exceptions": [],
+  "prompts_used": [
+    "lane@v0.1.0"
+  ],
+  "test_first_evidence": {
+    "schema": "agstd-lane-evidence/v1",
+    "mode": "sequential_test_first",
+    "spec_path": "docs/specs/2026-12-10-greet.md",
+    "spec_sha": "{{specblob}}",
+    "original_base_sha": "{{base0}}",
+    "current_base_sha": "{{base0}}",
+    "baseline_run": {
+      "command": "sh tools/run-tests.sh",
+      "exit_code": 0,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0
+    },
+    "attempts": [
+      {
+        "attempt": 1,
+        "author": "fixture",
+        "correction_reason": null,
+        "test_patch_sha256": "{{a1sha}}",
+        "test_patch_files": [
+          "tests/greet.sh"
+        ],
+        "selected_ids": [
+          "tests/greet.sh"
+        ],
+        "failing_ids": [],
+        "command": "sh tools/run-tests.sh",
+        "exit_code": 1,
+        "failure_classification": "setup_error",
+        "failure_summary": "The test ran a script that does not exist, so nothing was asserted."
+      },
+      {
+        "attempt": 2,
+        "author": "fixture",
+        "correction_reason": "The first test named src/gret.sh; it now names src/greet.sh.",
+        "test_patch_sha256": "{{a2sha}}",
+        "test_patch_files": [
+          "tests/greet.sh"
+        ],
+        "selected_ids": [
+          "tests/greet.sh"
+        ],
+        "failing_ids": [
+          "tests/greet.sh"
+        ],
+        "command": "sh tools/run-tests.sh",
+        "exit_code": 1,
+        "failure_classification": "assertion_failure",
+        "failure_summary": "src/greet.sh printed 'hello'; the test expected 'hello, world'."
+      }
+    ],
+    "candidate_comparison": {
+      "final_patch_sha256": "{{finalsha}}",
+      "matches_last_attempt": false,
+      "post_failure_test_changes": [
+        {
+          "path": "tests/greet-twice.sh",
+          "reason": "Added a second case after the failing run."
+        },
+        {
+          "path": "tests/greet.sh",
+          "reason": "Added an assertion on the exit status."
+        }
+      ]
+    },
+    "prompts_used": [
+      "lane@v0.1.0"
+    ]
+  }
+}
+'''
+stdout_json_ignore = ["/checks/*/duration_ms", "/result_digest", "/environment/host", "/environment/tool_versions/git", "/loosening", "/exceptions", "/test_first_evidence/attempts/*/test_patch"]
+check_result_digest = true
+changes = []

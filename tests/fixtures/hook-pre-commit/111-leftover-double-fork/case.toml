@@ -1,0 +1,7 @@
+description = "S8: sleep (on macOS the system /bin/sleep) left by a double fork into a new session, whose middle process exits at once, is killed and reported"
+program = "sh"
+args = ["-c", "exec python3 ../driver.py drive doublefork"]
+exit = 0
+stdout = "check: ok\nrun lint: pass (unconfined)\nhook: ok\nexit 0\nreported\ngone\n"
+stderr = ""
+changes = []

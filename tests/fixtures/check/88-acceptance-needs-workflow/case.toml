@@ -1,0 +1,6 @@
+description = "Settled: kind acceptance needs a workflow (wording free)."
+args = ["check", "--staged"]
+exit = 2
+stderr_prefix = '''
+agstd: error: agstd.toml: '''
+changes = []

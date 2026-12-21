@@ -1,0 +1,13 @@
+description = "C.12 S8: each check gets a fresh private TMPDIR, removed afterwards: the second check sees none of the first's files."
+args = ["hook", "pre-commit"]
+exit = 0
+stdout = '''
+check: ok
+run one: pass (unconfined)
+run two: pass (unconfined)
+hook: ok
+'''
+stderr = '''
+tmp entries: 0
+'''
+changes = []

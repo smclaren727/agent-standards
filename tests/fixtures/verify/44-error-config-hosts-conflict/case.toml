@@ -1,0 +1,29 @@
+description = "C.12 R2: two checks no one host can run: code config, exit 2."
+args = ["verify", "{{base}}"]
+exit = 2
+stderr = '''
+agstd: error: agstd.toml: checks need hosts 'linux-x86_64' and 'macos-arm64'; no one host runs both
+'''
+stdout_json = '''
+{
+  "schema": "agstd-verify-result/v1",
+  "agstd_version": "v0.1.0",
+  "status": "incomplete",
+  "coverage_claim": "none",
+  "error": {
+    "code": "config",
+    "message": "agstd.toml: checks need hosts 'linux-x86_64' and 'macos-arm64'; no one host runs both"
+  },
+  "candidate": null,
+  "environment": null,
+  "checks": [],
+  "commit_headers": null,
+  "loosening": null,
+  "exceptions": [],
+  "prompts_used": [],
+  "test_first_evidence": null
+}
+'''
+stdout_json_ignore = ["/checks/*/duration_ms", "/result_digest", "/environment", "/exceptions", "/prompts_used", "/test_first_evidence", "/candidate", "/commit_headers", "/loosening", "/error/message"]
+check_result_digest = true
+changes = []

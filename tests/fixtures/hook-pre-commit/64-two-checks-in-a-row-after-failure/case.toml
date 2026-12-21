@@ -1,0 +1,22 @@
+description = "Two checks in a row: a failing check dirties the slot (edit, stray file, TMPDIR file); the next run passes and shows nothing left over."
+program = "sh"
+args = ["../run.sh"]
+exit = 0
+stdout = '''
+check: ok
+run view: fail, exit 1 (unconfined)
+hook: 1 failed
+exit 1
+check: ok
+run view: pass (unconfined)
+hook: ok
+exit 0
+'''
+stderr = '''
+failing
+ok
+status: M  src/work.txt|
+.agstd-version,.githooks,AGENTS.md,BACKLOG.md,GLOSSARY.md,ROADMAP.md,agstd.toml,docs,scripts,src
+tmp entries: 0
+'''
+changes = ["src/work.txt", ":index", ":objects"]

@@ -1,0 +1,25 @@
+description = "C.12 S7: inside the slot HEAD and the branch are the parent's, `git diff --cached` is exactly the staged change, status shows no unstaged or untracked path, parent tags and branches are present, and the config is fresh (none of the parent's keys)."
+args = ["hook", "pre-commit"]
+exit = 0
+stdout = '''
+check: ok
+run view: pass (unconfined)
+hook: ok
+'''
+stderr = '''
+BRANCH main
+HEAD {{base}}
+SHALLOW false
+CACHED
+M src/work.txt
+STATUS
+M  src/work.txt
+TAGS
+v0.0.0-probe
+v0.0.1-annot
+BRANCHES
+main
+other
+CONFIG
+'''
+changes = []

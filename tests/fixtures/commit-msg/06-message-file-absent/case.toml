@@ -1,0 +1,6 @@
+description = "C.1: an unreadable message file is exit 2 (wording free)."
+args = ["hook", "commit-msg", "../nope"]
+exit = 2
+stderr_prefix = '''
+agstd: error:'''
+changes = []

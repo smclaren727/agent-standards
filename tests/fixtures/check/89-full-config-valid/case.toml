@@ -1,0 +1,7 @@
+description = "C.2: a config using every table validly passes."
+args = ["check", "--staged"]
+exit = 0
+stdout = '''
+check: ok
+'''
+changes = []

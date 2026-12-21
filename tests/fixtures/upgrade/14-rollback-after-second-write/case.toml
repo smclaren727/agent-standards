@@ -1,0 +1,10 @@
+description = "C.1 forced failure: after both writes, both are restored."
+args = ["upgrade"]
+exit = 2
+stderr = '''
+agstd: error: forced failure after write 2; rolled back
+'''
+changes = []
+
+[env]
+AGSTD_TEST_FAIL_AFTER_WRITE = "2"

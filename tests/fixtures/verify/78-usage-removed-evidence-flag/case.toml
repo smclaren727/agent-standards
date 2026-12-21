@@ -1,0 +1,5 @@
+description = "L2: --test-first-evidence is removed."
+args = ["verify", "{{base}}", "--test-first-evidence", "e.json"]
+exit = 2
+stderr_prefix = "agstd: error: "
+changes = []

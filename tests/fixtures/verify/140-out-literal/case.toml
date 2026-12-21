@@ -1,0 +1,6 @@
+description = "C.14: Tracked --out stays protected."
+env = { GIT_LITERAL_PATHSPECS = "1" }
+args = ["verify", "{{base}}", "--out", "docs/result.json"]
+exit = 2
+stderr_prefix = "agstd: error: "
+changes = []

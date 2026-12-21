@@ -1,0 +1,11 @@
+description = "Surface 9: a hand-edited rules file is replaced."
+args = ["upgrade"]
+exit = 0
+stdout = '''
+pin already v0.1.0
+wrote docs/agstd.md
+'''
+changes = ["docs/agstd.md"]
+
+[files]
+"docs/agstd.md" = "@pack/rules/comments-arch_map-workflow_lane.md"

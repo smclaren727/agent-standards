@@ -1,0 +1,7 @@
+description = "C.1 globs match path bytes: size_exempt glob 'bad<U+FFFD>' does not match the file 'bad\\xff', so it is counted. The printed non-UTF-8 path is unspecified, so only the exception line is pinned."
+args = ["check", "--staged"]
+exit = 1
+stdout_prefix = """
+exception: paths.size_exempt for bad\uFFFD since 2026-12-01: Fixture.
+"""
+changes = []

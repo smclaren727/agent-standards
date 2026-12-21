@@ -1,0 +1,10 @@
+description = "C.1 forced failure: rollback writes the config bytes through a symlink at .git/config to its target (shared-config, outside .git so the walk sees it); the symlink is not replaced."
+args = ["init"]
+exit = 2
+stderr = '''
+agstd: error: forced failure after write 1; rolled back
+'''
+changes = []
+
+[env]
+AGSTD_TEST_FAIL_AFTER_WRITE = "1"

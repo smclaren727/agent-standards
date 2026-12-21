@@ -1,0 +1,6 @@
+description = "C.2: an off-table needs all four keys (wording free)."
+args = ["check", "--staged"]
+exit = 2
+stderr_prefix = '''
+agstd: error: agstd.toml: '''
+changes = []

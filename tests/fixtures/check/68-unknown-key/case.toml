@@ -1,0 +1,7 @@
+description = "C.2: agstd.toml: unknown key 'limits.max_lines'."
+args = ["check", "--staged"]
+exit = 2
+stderr = '''
+agstd: error: agstd.toml: unknown key 'limits.max_lines'
+'''
+changes = []

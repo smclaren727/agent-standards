@@ -1,0 +1,17 @@
+description = "C.10: rules then pin are written; both end as this version's."
+args = ["upgrade"]
+exit = 0
+stdout = '''
+upgraded v0.0.9 -> v0.1.0
+wrote docs/agstd.md
+wrote .agstd-version
+'''
+changes = [".agstd-version", "docs/agstd.md"]
+
+[files]
+"docs/agstd.md" = "@pack/rules/comments-arch_map-workflow_lane.md"
+".agstd-version" = "@pack/starter/tree/.agstd-version"
+
+[modes]
+"docs/agstd.md" = "644"
+".agstd-version" = "644"

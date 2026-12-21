@@ -1,0 +1,9 @@
+description = "C.5 rule 9: size_exempt (with its exception) does not lift the AGENTS.md byte cap."
+args = ["check", "--staged"]
+exit = 1
+stdout = '''
+exception: paths.size_exempt for AGENTS.md since 2026-12-01: Handbook kept whole.
+fail: AGENTS.md: 9000 bytes, limit 8192
+check: 1 failed
+'''
+changes = []

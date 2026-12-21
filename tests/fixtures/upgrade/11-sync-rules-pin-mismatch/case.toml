@@ -1,0 +1,7 @@
+description = "Surface 9: --sync-rules needs the pin to match."
+args = ["upgrade", "--sync-rules"]
+exit = 2
+stderr = '''
+agstd: error: .agstd-version pins v0.0.9 but this is agstd v0.1.0; run agstd upgrade
+'''
+changes = []

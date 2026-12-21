@@ -1,0 +1,7 @@
+description = "T2: the same repo without --staged reads the working tree, where the source is gone."
+args = ["check"]
+exit = 2
+stderr = '''
+agstd: error: agstd.toml: exception 'paths.size_exempt': source 'docs/decisions/2026-12-01-vendor.md' does not exist
+'''
+changes = []

@@ -1,0 +1,13 @@
+description = "C.12: a check's `dir` and a setup's `dir` set the working directory inside the slot."
+args = ["hook", "pre-commit"]
+exit = 0
+stdout = '''
+check: ok
+run lint: pass (unconfined)
+hook: ok
+'''
+stderr = '''
+setup deps: ran (first run)
+check in sub, setup in sub
+'''
+changes = []

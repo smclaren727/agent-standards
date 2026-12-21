@@ -1,0 +1,8 @@
+description = "Surface 2 fences: four backticks hold an inner three-backtick fence; the heading inside does not count."
+args = ["check", "--staged"]
+exit = 1
+stdout = '''
+fail: BACKLOG.md: no '## Deferred' heading
+check: 1 failed
+'''
+changes = []

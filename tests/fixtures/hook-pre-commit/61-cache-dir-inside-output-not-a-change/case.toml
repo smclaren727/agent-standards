@@ -1,0 +1,20 @@
+description = "C.12 S4/S5: a cache dir inside an output is skipped by the guard: a check writing there does not rerun the setup."
+program = "sh"
+args = ["../run.sh"]
+exit = 0
+stdout = '''
+check: ok
+run show: pass (unconfined)
+hook: ok
+exit 0
+check: ok
+run show: pass (unconfined)
+hook: ok
+exit 0
+'''
+stderr = '''
+setup deps: ran (first run)
+dep v1
+dep v1
+'''
+changes = []

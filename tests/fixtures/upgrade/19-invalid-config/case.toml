@@ -1,0 +1,7 @@
+description = "C.10: an invalid config writes nothing."
+args = ["upgrade"]
+exit = 2
+stderr = '''
+agstd: error: agstd.toml: modules.model_verify = true is not supported in v0
+'''
+changes = []

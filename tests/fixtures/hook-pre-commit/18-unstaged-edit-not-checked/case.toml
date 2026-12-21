@@ -1,0 +1,12 @@
+description = "Settled 2/C.13: an unstaged edit that would break the check is not seen; the staged version passes; no note on a pass."
+args = ["hook", "pre-commit"]
+exit = 0
+stdout = '''
+check: ok
+run nobad: pass (unconfined)
+hook: ok
+'''
+stderr = '''
+clean
+'''
+changes = []

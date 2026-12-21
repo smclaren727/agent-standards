@@ -1,0 +1,7 @@
+description = "C.4 and C.5: after init in an empty repo and staging, check --staged passes (setup runs nothing of agstd; this case stages a copy of the starter)."
+args = ["check", "--staged"]
+exit = 0
+stdout = '''
+check: ok
+'''
+changes = []

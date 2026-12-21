@@ -1,0 +1,8 @@
+description = "C.5 rule 8: MM runs 01 to 12, so docs/changelog/2026-99.md is counted even with the generator's third line."
+args = ["check", "--staged"]
+exit = 1
+stdout = '''
+fail: docs/changelog/2026-99.md: 801 lines, limit 800
+check: 1 failed
+'''
+changes = []

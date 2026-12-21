@@ -1,0 +1,7 @@
+description = "C.10: a missing pin is exit 2."
+args = ["upgrade"]
+exit = 2
+stderr = '''
+agstd: error: .agstd-version is missing
+'''
+changes = []

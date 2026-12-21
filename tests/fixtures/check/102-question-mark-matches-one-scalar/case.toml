@@ -1,0 +1,9 @@
+description = "C.1 globs: ? matches one UTF-8 scalar, so size_exempt 'caf?.txt' exempts the 900-line 'café.txt' and not plain.txt."
+args = ["check", "--staged"]
+exit = 1
+stdout = '''
+exception: paths.size_exempt for caf?.txt since 2026-12-01: Fixture.
+fail: plain.txt: 900 lines, limit 800
+check: 1 failed
+'''
+changes = []

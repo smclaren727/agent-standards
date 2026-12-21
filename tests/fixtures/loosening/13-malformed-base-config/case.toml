@@ -1,0 +1,7 @@
+description = "C.7 and L4: an invalid config at the base is exit 2 with nothing on stdout."
+args = ["loosening", "base"]
+exit = 2
+stderr = '''
+agstd: error: agstd.toml at base is invalid
+'''
+changes = []

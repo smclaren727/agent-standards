@@ -1,0 +1,9 @@
+description = "C.7: the agstd.toml summary lists semantic changes in the fixed order."
+args = ["loosening", "base"]
+exit = 0
+stdout = '''
+loosening (2 items):
+- [rule_change] modified agstd.toml (effect=known): added check `clippy`; changed check `fmt`; added exception `limits.max_file_lines` for `generated/**`; raised `limits.max_file_lines` 800 -> 1000; disabled module `arch_map`; changed `tests_policy.no_tests_reason`
+- [rule_change] modified docs/agstd.md (effect=known): rules file modified
+'''
+changes = []

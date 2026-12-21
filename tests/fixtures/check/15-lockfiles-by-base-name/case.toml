@@ -1,0 +1,8 @@
+description = "Surface 2 size: lockfiles are exempt by base name at any depth; a similar name is not."
+args = ["check", "--staged"]
+exit = 1
+stdout = '''
+fail: Cargo.lock.bak: 900 lines, limit 800
+check: 1 failed
+'''
+changes = []

@@ -1,0 +1,7 @@
+description = "S11: verify publishes its result before an interrupted sweep"
+program = "sh"
+args = ["-c", 'exec python3 ../signals.py "$@"', "sh", "cleanup", "verify"]
+exit = 0
+stdout = ""
+stderr = "verify: pass\n"
+changes = []

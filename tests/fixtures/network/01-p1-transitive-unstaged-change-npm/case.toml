@@ -1,0 +1,16 @@
+description = "Leak probe P1 with npm: the parent installed and edited vendor/lib unstaged; the staged version is what the check requires through node_modules. Needs npm and node; the dependency is a local file: package, so no registry is used. Not run in the offline main groups."
+needs_large_install = true
+program = "sh"
+args = ["../run.sh"]
+exit = 0
+stdout = '''
+check: ok
+run show: pass (unconfined)
+hook: ok
+exit 0
+'''
+stderr = '''
+setup npm: ran (first run)
+lib: staged-v2 1.0.0
+'''
+changes = []

@@ -1,0 +1,5 @@
+description = "C.14: a --out path inside .git is a usage error (2); no result."
+args = ["verify", "{{base}}", "--out", ".git/result.json"]
+exit = 2
+stderr_prefix = "agstd: error: "
+changes = []

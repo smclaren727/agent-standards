@@ -1,0 +1,8 @@
+description = "Settled and G2: a lowered limit needs no exception and applies everywhere."
+args = ["check", "--staged"]
+exit = 1
+stdout = '''
+fail: src/b.txt: 501 lines, limit 500
+check: 1 failed
+'''
+changes = []

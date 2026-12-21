@@ -1,0 +1,9 @@
+description = "T1: a lone agents.md is a missing AGENTS.md plus a case failure."
+args = ["check", "--staged"]
+exit = 1
+stdout = '''
+fail: AGENTS.md: missing
+fail: agents.md: differs only in case from AGENTS.md
+check: 2 failed
+'''
+changes = []

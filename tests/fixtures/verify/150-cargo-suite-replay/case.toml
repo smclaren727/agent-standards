@@ -1,0 +1,6 @@
+description = "Cargo suite requires one identified pack and preserves sibling failures."
+program = "sh"
+args = ["-c", 'python3 "$FIXTURE_PACK/tools/replay_suite.py"']
+exit = 0
+stdout = ""
+changes = []

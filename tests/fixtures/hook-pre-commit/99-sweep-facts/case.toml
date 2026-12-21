@@ -1,0 +1,16 @@
+description = "S11: removing a gone checkout removes its facts"
+program = "sh"
+args = ["-ec", '''
+cache="$HOME/.cache/agstd"
+if test "$(uname)" = Darwin; then cache="$HOME/Library/Caches/agstd"; fi
+key=0123456789abcdef
+mkdir -p "$cache/facts" "$cache/slots/$key"
+touch "$cache/facts/$key"
+printf %s /agstd-fixture-gone-0123456789abcdef > "$cache/slots/$key.lock"
+agstd hook pre-commit
+test ! -e "$cache/facts/$key"
+''']
+exit = 0
+stdout = "check: ok\nrun quiet: pass (unconfined)\nhook: ok\n"
+stderr = "slot removed: /agstd-fixture-gone-0123456789abcdef (checkout gone)\n"
+changes = []

@@ -1,0 +1,5 @@
+description = "Surface 3/4: a real git commit through the installed commit-msg hook passes. Git rewrites the index and moves HEAD."
+program = "git"
+args = ["commit", "-q", "-m", "feat: add a"]
+exit = 0
+changes = [":index", ":objects", ":refs"]

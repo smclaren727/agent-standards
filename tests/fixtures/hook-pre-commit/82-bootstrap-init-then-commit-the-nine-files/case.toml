@@ -1,0 +1,23 @@
+description = "D29/C.11: `agstd init` in an empty repo, then a commit of the nine files through the real hooks (no checks declared); stderr holds the hook's lines."
+program = "sh"
+args = ["../run.sh"]
+exit = 0
+stdout = '''
+wrote .agstd-version
+wrote agstd.toml
+wrote AGENTS.md
+wrote docs/agstd.md
+wrote BACKLOG.md
+wrote ROADMAP.md
+wrote GLOSSARY.md
+wrote .githooks/pre-commit
+wrote .githooks/commit-msg
+activated core.hooksPath = .githooks
+commit exit 0
+chore: adopt agstd
+'''
+stderr = '''
+check: ok
+hook: ok
+'''
+changes = [".agstd-version", "agstd.toml", "AGENTS.md", "docs/agstd.md", "BACKLOG.md", "ROADMAP.md", "GLOSSARY.md", ".githooks/pre-commit", ".githooks/commit-msg", ":git-config", ":index", ":objects", ":refs"]

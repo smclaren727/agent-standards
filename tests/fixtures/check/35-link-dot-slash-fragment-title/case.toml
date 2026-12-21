@@ -1,0 +1,7 @@
+description = "B6: ./ prefix, a fragment and a title pass."
+args = ["check", "--staged"]
+exit = 0
+stdout = '''
+check: ok
+'''
+changes = []

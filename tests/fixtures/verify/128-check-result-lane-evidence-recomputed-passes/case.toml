@@ -1,0 +1,8 @@
+description = "C.14: in the second clone the evidence's Git-derived checks are recomputed; the real evidence still agrees: exit 0."
+args = ["verify", "--check-result", "../result.json", "{{base0}}"]
+cwd = "clone2"
+exit = 0
+stdout = '''
+check-result: ok
+'''
+changes = []

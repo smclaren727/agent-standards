@@ -1,0 +1,7 @@
+description = "I4: nine present with a non-executable hook is exit 2; Git would skip such a hook with only a hint."
+args = ["init"]
+exit = 2
+stderr = '''
+agstd: error: .githooks/commit-msg is not executable
+'''
+changes = []

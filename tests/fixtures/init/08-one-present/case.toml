@@ -1,0 +1,7 @@
+description = "I3: the project's own AGENTS.md alone is a partial set."
+args = ["init"]
+exit = 2
+stderr = '''
+agstd: error: 1 of 9 agstd files present; missing: .agstd-version, agstd.toml, docs/agstd.md, BACKLOG.md, ROADMAP.md, GLOSSARY.md, .githooks/pre-commit, .githooks/commit-msg
+'''
+changes = []

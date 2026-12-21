@@ -1,0 +1,7 @@
+description = "Surface 2 size: a NUL byte anywhere, here after 2,000 lines, makes a file binary and uncounted."
+args = ["check", "--staged"]
+exit = 0
+stdout = '''
+check: ok
+'''
+changes = []

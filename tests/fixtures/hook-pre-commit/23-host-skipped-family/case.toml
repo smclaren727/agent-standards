@@ -1,0 +1,9 @@
+description = "C.13 H3: a family host (linux or macos) that is not this machine's is skipped too."
+args = ["hook", "pre-commit"]
+exit = 0
+stdout = '''
+check: ok
+run far: skipped: needs host {{other_family}}, this is {{this_host}}
+hook: ok
+'''
+changes = []

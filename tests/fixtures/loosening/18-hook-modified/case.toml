@@ -1,0 +1,8 @@
+description = "C.7: a hook edit is a rule_change with unknown effect."
+args = ["loosening", "base"]
+exit = 0
+stdout = '''
+loosening (1 item):
+- [rule_change] modified .githooks/pre-commit (effect=unknown): hook modified
+'''
+changes = []

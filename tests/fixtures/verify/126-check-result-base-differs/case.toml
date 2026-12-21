@@ -1,0 +1,6 @@
+description = "Settled: the base given now is not the saved one: exit 1."
+args = ["verify", "--check-result", "../result.json", "{{root}}"]
+cwd = "clone2"
+exit = 1
+stdout_prefix = "check-result: "
+changes = []

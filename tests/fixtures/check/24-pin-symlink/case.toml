@@ -1,0 +1,7 @@
+description = "Surface 2 symlinks: a symlink at the pin is exit 2."
+args = ["check", "--staged"]
+exit = 2
+stderr = '''
+agstd: error: .agstd-version is a symlink
+'''
+changes = []

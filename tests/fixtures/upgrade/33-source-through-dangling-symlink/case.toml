@@ -1,0 +1,7 @@
+description = "C.5 view: an exception source whose path goes through a dangling symlink does not exist; upgrade --sync-rules stops before any write."
+args = ["upgrade", "--sync-rules"]
+exit = 2
+stderr = '''
+agstd: error: agstd.toml: exception 'comments.build_data': source 'decisions/missing' does not exist
+'''
+changes = []

@@ -1,0 +1,5 @@
+description = "Usage: neither a base nor --root."
+args = ["verify"]
+exit = 2
+stderr_prefix = "agstd: error: "
+changes = []

@@ -1,0 +1,7 @@
+description = "C.1 no commits: changelog on a repository with no commits is its own error, not a git failure."
+args = ["changelog"]
+exit = 2
+stderr = '''
+agstd: error: HEAD has no commits
+'''
+changes = []

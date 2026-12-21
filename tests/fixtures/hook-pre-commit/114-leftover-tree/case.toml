@@ -1,0 +1,7 @@
+description = "S8: kill a detached supervisor and its live sleep child"
+program = "sh"
+args = ["-c", "exec python3 ../driver.py drive tree"]
+exit = 0
+stdout = "check: ok\nrun lint: pass (unconfined)\nhook: ok\nexit 0\nreported\ngone\nreported\ngone\n"
+stderr = ""
+changes = []

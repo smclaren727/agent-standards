@@ -1,0 +1,25 @@
+description = "S11: a linked facts directory survives removal of a gone checkout"
+program = "sh"
+args = ["-ec", '''
+cache="$HOME/.cache/agstd"
+if test "$(uname)" = Darwin; then cache="$HOME/Library/Caches/agstd"; fi
+key=0123456789abcdef
+mkdir -p "$cache/facts" "$cache/slots/$key"
+mkdir target
+rmdir "$cache/facts"
+ln -s "$PWD/target" "$cache/facts"
+touch "$cache/facts/$key"
+printf %s /agstd-fixture-gone-0123456789abcdef > "$cache/slots/$key.lock"
+agstd hook pre-commit
+test ! -e "$cache/slots/$key"
+test ! -e "$cache/slots/$key.lock"
+test -f "target/$key"
+unlink "target/$key"
+rmdir target
+unlink "$cache/facts"
+mkdir "$cache/facts"
+''']
+exit = 0
+stdout = "check: ok\nrun quiet: pass (unconfined)\nhook: ok\n"
+stderr = "slot removed: /agstd-fixture-gone-0123456789abcdef (checkout gone)\n"
+changes = []

@@ -1,0 +1,8 @@
+description = "C.5 view: without --staged the tracked file is read from the working tree; an unstaged 801-line edit fails."
+args = ["check"]
+exit = 1
+stdout = '''
+fail: src/a.txt: 801 lines, limit 800
+check: 1 failed
+'''
+changes = []

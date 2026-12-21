@@ -1,0 +1,8 @@
+description = "Surface 4: a real git commit with a bad header is refused; Git exits 1 and HEAD does not move. Git writes the tree object and updates the index (its cache-tree) before it runs the hook, so the index changes."
+program = "git"
+args = ["commit", "-q", "-m", "add a"]
+exit = 1
+stderr_prefix = '''
+fail: commit header is not '<type>[(scope)][!]: <description>': add a
+'''
+changes = [":index", ":objects"]

@@ -1,0 +1,7 @@
+description = "C.2: trunk is required."
+args = ["check", "--staged"]
+exit = 2
+stderr = '''
+agstd: error: agstd.toml: missing key 'trunk'
+'''
+changes = []

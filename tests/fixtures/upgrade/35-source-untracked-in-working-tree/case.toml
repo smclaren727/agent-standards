@@ -1,0 +1,7 @@
+description = "C.5 view and C.10: upgrade's view is the working tree, so an untracked exception source counts; rules already current, nothing to write."
+args = ["upgrade", "--sync-rules"]
+exit = 0
+stdout = '''
+nothing to write
+'''
+changes = []

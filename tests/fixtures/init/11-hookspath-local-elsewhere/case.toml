@@ -1,0 +1,7 @@
+description = "I5: a local core.hooksPath pointing elsewhere is exit 2."
+args = ["init"]
+exit = 2
+stderr = '''
+agstd: error: core.hooksPath is set to '.husky' (local); use --no-activate
+'''
+changes = []

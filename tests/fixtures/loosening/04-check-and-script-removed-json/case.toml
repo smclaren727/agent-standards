@@ -1,0 +1,30 @@
+description = "B10: --json of case 03."
+args = ["loosening", "base", "--json"]
+exit = 0
+stdout_json = '''
+{
+  "schema": "agstd-loosening/v1",
+  "base": "{{base}}",
+  "candidate": "{{head}}",
+  "previous_config": "present",
+  "items": [
+    {
+      "category": "rule_change",
+      "path": "agstd.toml",
+      "old_path": null,
+      "change": "modified",
+      "effect": "known",
+      "summary": "removed check `web-lint`"
+    },
+    {
+      "category": "script_change",
+      "path": "web/scripts/run-lint.mjs",
+      "old_path": null,
+      "change": "deleted",
+      "effect": "unknown",
+      "summary": "check script deleted"
+    }
+  ]
+}
+'''
+changes = []

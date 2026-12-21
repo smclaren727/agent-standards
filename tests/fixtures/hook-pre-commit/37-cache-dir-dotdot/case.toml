@@ -1,0 +1,7 @@
+description = "C.12: a `cache_dirs` entry with `..` is `invalid cache dir`."
+args = ["hook", "pre-commit"]
+exit = 2
+stderr = '''
+agstd: error: agstd.toml: invalid cache dir '../cache'
+'''
+changes = []

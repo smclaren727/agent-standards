@@ -1,0 +1,10 @@
+description = "C.3 generation, G1 and G2: raised-arch-250."
+args = ["upgrade", "--sync-rules"]
+exit = 0
+stdout = '''
+wrote docs/agstd.md
+'''
+changes = ["docs/agstd.md"]
+
+[files]
+"docs/agstd.md" = "@pack/rules/raised-arch-250.md"

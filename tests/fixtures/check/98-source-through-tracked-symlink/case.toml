@@ -1,0 +1,7 @@
+description = "C.5 view: an exception source names an entry of the view without following symlinks; decisions/record.md goes through the tracked symlink decisions, so it does not exist (notes/record.md is untracked anyway)."
+args = ["check"]
+exit = 2
+stderr = '''
+agstd: error: agstd.toml: exception 'comments.build_data': source 'decisions/record.md' does not exist
+'''
+changes = []

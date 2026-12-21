@@ -1,0 +1,7 @@
+description = "C.7: a base that is not an ancestor of HEAD is exit 2."
+args = ["loosening", "side"]
+exit = 2
+stderr = '''
+agstd: error: base 'side' is not an ancestor of HEAD
+'''
+changes = []

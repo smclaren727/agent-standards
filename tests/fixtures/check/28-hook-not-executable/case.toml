@@ -1,0 +1,8 @@
+description = "U2/B3: a hook tracked without the execute bit fails."
+args = ["check", "--staged"]
+exit = 1
+stdout = '''
+fail: .githooks/commit-msg: not executable
+check: 1 failed
+'''
+changes = []

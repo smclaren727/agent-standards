@@ -1,0 +1,7 @@
+description = "C.8: an explicit month with no substantive commit is exit 2."
+args = ["changelog", "2026-10"]
+exit = 2
+stderr = '''
+agstd: error: no substantive commit on 'main' in 2026-10
+'''
+changes = []

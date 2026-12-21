@@ -1,0 +1,6 @@
+description = "C.1 usage: the message file argument is required."
+args = ["hook", "commit-msg"]
+exit = 2
+stderr_prefix = '''
+agstd: error:'''
+changes = []

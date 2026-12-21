@@ -1,0 +1,14 @@
+description = "Linked worktree: the hook run inside it uses its own index and branch; the main checkout is untouched."
+args = ["hook", "pre-commit"]
+cwd = "wt"
+exit = 0
+stdout = '''
+check: ok
+run show: pass (unconfined)
+hook: ok
+'''
+stderr = '''
+BRANCH feature
+STAGED src/work.txt
+'''
+changes = []

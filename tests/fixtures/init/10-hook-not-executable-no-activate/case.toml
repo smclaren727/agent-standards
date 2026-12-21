@@ -1,0 +1,7 @@
+description = "I4: the same with --no-activate."
+args = ["init", "--no-activate"]
+exit = 2
+stderr = '''
+agstd: error: .githooks/commit-msg is not executable
+'''
+changes = []

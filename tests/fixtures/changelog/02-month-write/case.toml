@@ -1,0 +1,10 @@
+description = "C.8: --write writes the month file and reports it."
+args = ["changelog", "2026-12", "--write"]
+exit = 0
+stdout = '''
+wrote docs/changelog/2026-12.md
+'''
+changes = ["docs/changelog/2026-12.md"]
+
+[files]
+"docs/changelog/2026-12.md" = "expected-2026-12.md"

@@ -1,0 +1,10 @@
+description = "C.12 R2: `linux` with `linux-x86_64` (or macos with macos-arm64) can both be met by one host, so no config error; both skipped here."
+args = ["hook", "pre-commit"]
+exit = 0
+stdout = '''
+check: ok
+run fam: skipped: needs host {{other_family}}, this is {{this_host}}
+run conc: skipped: needs host {{other_host}}, this is {{this_host}}
+hook: ok
+'''
+changes = []

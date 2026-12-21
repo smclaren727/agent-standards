@@ -1,0 +1,6 @@
+description = "Settled: the result names another agstd version than this binary: a fresh run is required, exit 1."
+args = ["verify", "--check-result", "../result.json", "{{base}}"]
+cwd = "clone2"
+exit = 1
+stdout_prefix = "check-result: "
+changes = []

@@ -1,0 +1,7 @@
+description = "C.2: agstd.toml: check 'tests': kind 'suite' is not allowed in group 'static'."
+args = ["check", "--staged"]
+exit = 2
+stderr = '''
+agstd: error: agstd.toml: check 'tests': kind 'suite' is not allowed in group 'static'
+'''
+changes = []

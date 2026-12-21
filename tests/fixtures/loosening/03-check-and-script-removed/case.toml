@@ -1,0 +1,9 @@
+description = "L3 and C.7: removing a check and its script lists the config as modified (not deleted) and the script resolved from the base config's dir."
+args = ["loosening", "base"]
+exit = 0
+stdout = '''
+loosening (2 items):
+- [rule_change] modified agstd.toml (effect=known): removed check `web-lint`
+- [script_change] deleted web/scripts/run-lint.mjs (effect=unknown): check script deleted
+'''
+changes = []

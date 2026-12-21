@@ -1,0 +1,10 @@
+description = "C.13 H1.1: check --staged's disabled and warn lines come first, then check: ok, then hook: ok (exit 0)."
+args = ["hook", "pre-commit"]
+exit = 0
+stdout = '''
+disabled: module arch_map since 2026-12-02: Fixture.
+warn: TODO.md: likely duplicate of a root record
+check: ok
+hook: ok
+'''
+changes = []

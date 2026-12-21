@@ -1,0 +1,12 @@
+description = "C.12 S8: every GIT_* variable is removed from a check's environment (the runner sets GIT_AUTHOR_NAME and others)."
+args = ["hook", "pre-commit"]
+exit = 0
+stdout = '''
+check: ok
+run env: pass (unconfined)
+hook: ok
+'''
+stderr = '''
+git vars: 0
+'''
+changes = []

@@ -1,0 +1,7 @@
+description = "S8: catch a detached supervisor forking sleep during the second setup command"
+program = "sh"
+args = ["-c", "exec python3 ../driver.py drive setup"]
+exit = 0
+stdout = "check: ok\nrun lint: pass (unconfined)\nhook: ok\nexit 0\nreported\ngone\nreported\ngone\n"
+stderr = ""
+changes = []

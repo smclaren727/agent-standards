@@ -1,0 +1,17 @@
+description = "C.12 S4: deleting a direct child changes the output list and forces setup on the next run."
+program = "sh"
+args = ["../run.sh"]
+exit = 0
+stdout = '''
+check: ok
+run consume: pass (unconfined)
+hook: ok
+check: ok
+run consume: pass (unconfined)
+hook: ok
+'''
+stderr = '''
+setup deps: ran (first run)
+setup deps: ran (outputs changed)
+'''
+changes = []

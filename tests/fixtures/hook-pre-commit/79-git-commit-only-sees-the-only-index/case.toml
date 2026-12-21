@@ -1,0 +1,10 @@
+description = "H4/C.13: `git commit --only src/a.txt` hands the hook a temporary index; the check sees only src/a.txt staged, not src/b.txt from the full index."
+program = "git"
+args = ["commit", "-q", "-m", "feat: change a", "--only", "src/a.txt"]
+exit = 0
+stderr_prefix = '''
+check: ok
+run onlya: pass (unconfined)
+hook: ok
+'''
+changes = [":index", ":objects", ":refs"]

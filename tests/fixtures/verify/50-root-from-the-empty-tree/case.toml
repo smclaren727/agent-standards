@@ -1,0 +1,115 @@
+description = "C.14: --root verifies from the empty tree: kind root_commit, no base, every commit in the history is in range."
+args = ["verify", "--root"]
+exit = 0
+stdout_json = '''
+{
+  "schema": "agstd-verify-result/v1",
+  "agstd_version": "v0.1.0",
+  "status": "pass",
+  "coverage_claim": "full",
+  "error": null,
+  "candidate": {
+    "kind": "root_commit",
+    "sha": "{{head}}",
+    "tree": "{{tree}}",
+    "base_sha": null,
+    "base_is_ancestor": null,
+    "merge_base_sha": null,
+    "range_commits": 3,
+    "pr_title": null,
+    "config_digest": "{{cfgdig}}"
+  },
+  "environment": {
+    "hooks": {
+      "proves_hooks_ran": false
+    },
+    "outside_inputs": [],
+    "tool_versions": {}
+  },
+  "checks": [
+    {
+      "name": "core",
+      "group": "static",
+      "kind": "check",
+      "host": "any",
+      "status": "pass",
+      "exit_code": 0,
+      "duration_ms": 0,
+      "confinement": "unconfined",
+      "suite_report": null,
+      "error": null
+    },
+    {
+      "name": "build",
+      "group": "full",
+      "kind": "check",
+      "host": "any",
+      "status": "pass",
+      "exit_code": 0,
+      "duration_ms": 0,
+      "confinement": "unconfined",
+      "suite_report": null,
+      "error": null
+    },
+    {
+      "name": "suite_presence",
+      "group": "static",
+      "kind": "check",
+      "host": "any",
+      "status": "pass",
+      "exit_code": null,
+      "duration_ms": 0,
+      "confinement": null,
+      "suite_report": null,
+      "error": null
+    },
+    {
+      "name": "acceptance_presence",
+      "group": "static",
+      "kind": "check",
+      "host": "any",
+      "status": "pass",
+      "exit_code": null,
+      "duration_ms": 0,
+      "confinement": null,
+      "suite_report": null,
+      "error": null
+    }
+  ],
+  "commit_headers": {
+    "valid": true,
+    "commits": [
+      {
+        "sha": "{{root}}",
+        "header": "chore: adopt agstd",
+        "valid": true,
+        "breaking": false
+      },
+      {
+        "sha": "{{base}}",
+        "header": "chore: configure verification",
+        "valid": true,
+        "breaking": false
+      },
+      {
+        "sha": "{{c1}}",
+        "header": "feat: add a",
+        "valid": true,
+        "breaking": false
+      }
+    ],
+    "pr_title_valid": null,
+    "breaking_preserved": null
+  },
+  "loosening": null,
+  "exceptions": [],
+  "prompts_used": [],
+  "test_first_evidence": {
+    "mode": "not_applicable",
+    "reason": "no_spec_build"
+  }
+}
+'''
+stdout_json_ignore = ["/checks/*/duration_ms", "/result_digest", "/environment/host", "/environment/tool_versions/git", "/loosening", "/exceptions", "/prompts_used"]
+check_result_digest = true
+changes = []

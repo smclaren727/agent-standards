@@ -1,0 +1,8 @@
+description = "C.13 H5: no static checks declared; only check --staged runs, then hook: ok."
+args = ["hook", "pre-commit"]
+exit = 0
+stdout = '''
+check: ok
+hook: ok
+'''
+changes = []

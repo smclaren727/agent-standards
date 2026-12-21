@@ -1,0 +1,8 @@
+description = "C.7: renaming docs/agstd.md keeps its category and noun (rules file renamed); effect known (the old path is the rules file; spec silent on which end)."
+args = ["loosening", "HEAD~1"]
+exit = 0
+stdout = '''
+loosening (1 item):
+- [rule_change] renamed docs/agstd.md -> other.md (effect=known): rules file renamed
+'''
+changes = []

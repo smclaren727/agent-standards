@@ -1,0 +1,7 @@
+description = "C.12: a duplicate setup name is a config error (2)."
+args = ["hook", "pre-commit"]
+exit = 2
+stderr = '''
+agstd: error: agstd.toml: duplicate setup name 'deps'
+'''
+changes = []

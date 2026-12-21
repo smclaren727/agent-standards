@@ -1,0 +1,11 @@
+description = "C.1: the top level is taken from Git exactly, including a trailing line feed in the directory name; only that repo's rules file is rewritten."
+args = ["upgrade", "--sync-rules"]
+cwd = "repo\n"
+exit = 0
+stdout = '''
+wrote docs/agstd.md
+'''
+changes = ["../repo\n/docs/agstd.md"]
+
+[files]
+"../repo\n/docs/agstd.md" = "@pack/starter/tree/docs/agstd.md"

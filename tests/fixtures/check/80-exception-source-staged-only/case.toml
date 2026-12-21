@@ -1,0 +1,8 @@
+description = "T2: the source is staged and deleted from the working tree; --staged reads the index and passes."
+args = ["check", "--staged"]
+exit = 0
+stdout = '''
+exception: paths.size_exempt for vendor/** since 2026-12-01: Vendored code is replaced, not edited.
+check: ok
+'''
+changes = []

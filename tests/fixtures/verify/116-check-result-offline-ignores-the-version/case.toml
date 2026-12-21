@@ -1,0 +1,8 @@
+description = "Settled: offline, a result from another agstd version is still intact: exit 0 (the pin check is the stated exception)."
+args = ["verify", "--check-result", "../result.json", "--offline"]
+cwd = "plain"
+exit = 0
+stdout = '''
+check-result: ok
+'''
+changes = []

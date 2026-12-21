@@ -1,0 +1,13 @@
+description = "Surface 9: a downgrade is allowed."
+args = ["upgrade"]
+exit = 0
+stdout = '''
+downgraded v0.2.0 -> v0.1.0
+wrote docs/agstd.md
+wrote .agstd-version
+'''
+changes = [".agstd-version", "docs/agstd.md"]
+
+[files]
+"docs/agstd.md" = "@pack/rules/comments-arch_map-workflow_lane.md"
+".agstd-version" = "@pack/starter/tree/.agstd-version"

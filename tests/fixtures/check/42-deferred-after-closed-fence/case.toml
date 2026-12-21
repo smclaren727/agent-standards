@@ -1,0 +1,7 @@
+description = "Surface 2 fences: a heading after a properly closed fence counts, with closing hashes."
+args = ["check", "--staged"]
+exit = 0
+stdout = '''
+check: ok
+'''
+changes = []

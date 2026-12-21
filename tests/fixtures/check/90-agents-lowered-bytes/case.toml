@@ -1,0 +1,8 @@
+description = "G2: a lowered AGENTS.md byte limit applies (here 4,096)."
+args = ["check", "--staged"]
+exit = 1
+stdout = '''
+fail: AGENTS.md: 4097 bytes, limit 4096
+check: 1 failed
+'''
+changes = []

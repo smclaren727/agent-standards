@@ -1,0 +1,8 @@
+description = "Surface 2 size: AGENTS.md at 8,193 bytes fails."
+args = ["check", "--staged"]
+exit = 1
+stdout = '''
+fail: AGENTS.md: 8193 bytes, limit 8192
+check: 1 failed
+'''
+changes = []

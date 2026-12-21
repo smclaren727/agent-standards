@@ -1,0 +1,8 @@
+description = "B1: --version."
+args = ["--version"]
+cwd = "plain"
+exit = 0
+stdout = '''
+agstd v0.1.0
+'''
+changes = []

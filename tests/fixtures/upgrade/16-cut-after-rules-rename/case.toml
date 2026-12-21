@@ -1,0 +1,11 @@
+description = "U1: new rules and the old pin (a kill after the first rename); a rerun writes only the pin."
+args = ["upgrade"]
+exit = 0
+stdout = '''
+upgraded v0.0.9 -> v0.1.0
+wrote .agstd-version
+'''
+changes = [".agstd-version"]
+
+[files]
+".agstd-version" = "@pack/starter/tree/.agstd-version"

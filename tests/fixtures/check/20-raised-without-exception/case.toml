@@ -1,0 +1,7 @@
+description = "Settled: a raised limit with no exception is a config error."
+args = ["check", "--staged"]
+exit = 2
+stderr = '''
+agstd: error: agstd.toml: limits.max_file_lines is raised to 1000 with no exception
+'''
+changes = []

@@ -1,0 +1,7 @@
+description = "C.6: a message file that is not valid UTF-8 is exit 2."
+args = ["hook", "commit-msg", "../msg"]
+exit = 2
+stderr = '''
+agstd: error: ../msg is not valid UTF-8
+'''
+changes = []

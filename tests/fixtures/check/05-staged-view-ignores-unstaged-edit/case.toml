@@ -1,0 +1,7 @@
+description = "C.5 view: with --staged the index blob is read; the unstaged 801-line edit is not seen."
+args = ["check", "--staged"]
+exit = 0
+stdout = '''
+check: ok
+'''
+changes = []

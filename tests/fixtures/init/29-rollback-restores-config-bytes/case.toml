@@ -1,0 +1,10 @@
+description = "C.1 forced failure: rollback restores the repository config file's exact bytes (an extra empty [core] section survives)."
+args = ["init"]
+exit = 2
+stderr = '''
+agstd: error: forced failure after write 10; rolled back
+'''
+changes = []
+
+[env]
+AGSTD_TEST_FAIL_AFTER_WRITE = "10"

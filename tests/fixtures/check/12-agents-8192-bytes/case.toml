@@ -1,0 +1,7 @@
+description = "Surface 2 size: AGENTS.md at exactly 8,192 bytes passes."
+args = ["check", "--staged"]
+exit = 0
+stdout = '''
+check: ok
+'''
+changes = []

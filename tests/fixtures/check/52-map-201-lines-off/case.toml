@@ -1,0 +1,8 @@
+description = "Surface 2 map: with arch_map off the map is ordinary text."
+args = ["check", "--staged"]
+exit = 0
+stdout = '''
+disabled: module arch_map since 2026-12-02: Fixture.
+check: ok
+'''
+changes = []

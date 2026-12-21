@@ -1,0 +1,47 @@
+trunk = "main"
+
+[paths]
+size_exempt = ["tests/fixtures/changelog/18-month-over-800-lines/expected.md"]
+cache_dirs = ["target", ".agstd-cargo-home/.global-cache"]
+
+[tests_policy]
+no_tests_reason = ""
+no_acceptance_reason = "agstd is a CLI with no deployed workflow; the fixture pack drives the real binary end to end."
+
+[[setup]]
+name = "crates"
+cmds = [["cargo", "fetch", "--locked"]]
+inputs = ["Cargo.toml", "Cargo.lock"]
+tools = ["cargo", "rustc"]
+outputs = [".agstd-cargo-home"]
+env = { CARGO_HOME = "{slot}/.agstd-cargo-home", RUSTC_WRAPPER = "" }
+
+[[checks]]
+name = "fmt"
+group = "static"
+kind = "check"
+cmd = ["cargo", "fmt", "--check"]
+timeout_secs = 60
+
+[[checks]]
+name = "clippy"
+group = "static"
+kind = "check"
+cmd = ["cargo", "clippy", "--all-targets", "--locked", "--offline", "--", "-D", "warnings"]
+needs = ["crates"]
+timeout_secs = 300
+
+[[checks]]
+name = "tests"
+group = "full"
+kind = "suite"
+cmd = ["python3", "-I", "tools/cargo-suite.py"]
+needs = ["crates"]
+timeout_secs = 900
+
+[[exceptions]]
+rule = "paths.size_exempt"
+scope = "tests/fixtures/changelog/18-month-over-800-lines/expected.md"
+date = "2026-12-20"
+source = "docs/decisions/2026-12-20-agstd-bootstrap-config.md"
+instead = "This fixture must exceed 800 lines to test the changelog size exemption; nothing else is exempt."

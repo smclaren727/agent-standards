@@ -1,0 +1,7 @@
+description = "C.12: an absolute `outputs` entry is `invalid path`."
+args = ["hook", "pre-commit"]
+exit = 2
+stderr = '''
+agstd: error: agstd.toml: setup 'deps': invalid path '/tmp/out'
+'''
+changes = []

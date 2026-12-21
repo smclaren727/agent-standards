@@ -1,0 +1,7 @@
+description = "C.13 H2: the pin is read from the index; removed from the index it is missing, though the file is still on disk."
+args = ["hook", "pre-commit"]
+exit = 2
+stderr = '''
+agstd: error: .agstd-version is missing
+'''
+changes = []

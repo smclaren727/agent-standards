@@ -1,0 +1,7 @@
+description = "C.12 R2: the same host conflict is a config error (2) for `agstd changelog`: every command that reads the config."
+args = ["changelog"]
+exit = 2
+stderr = '''
+agstd: error: agstd.toml: checks need hosts 'linux-x86_64' and 'macos-arm64'; no one host runs both
+'''
+changes = []

@@ -1,0 +1,8 @@
+description = "Settled: with --offline and no repo the file is checked against itself only: exit 0."
+args = ["verify", "--check-result", "../result.json", "--offline"]
+cwd = "plain"
+exit = 0
+stdout = '''
+check-result: ok
+'''
+changes = []

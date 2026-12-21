@@ -1,0 +1,7 @@
+description = "C.7: an unresolvable base is exit 2."
+args = ["loosening", "nope"]
+exit = 2
+stderr = '''
+agstd: error: base 'nope' does not resolve to a commit
+'''
+changes = []

@@ -1,0 +1,10 @@
+description = "C.1 forced failure: write 10 is the setting; it is unset and the files removed."
+args = ["init"]
+exit = 2
+stderr = '''
+agstd: error: forced failure after write 10; rolled back
+'''
+changes = []
+
+[env]
+AGSTD_TEST_FAIL_AFTER_WRITE = "10"

@@ -1,0 +1,7 @@
+description = "T2: an untracked source is in neither view."
+args = ["check", "--staged"]
+exit = 2
+stderr = '''
+agstd: error: agstd.toml: exception 'paths.size_exempt': source 'docs/decisions/2026-12-01-vendor.md' does not exist
+'''
+changes = []

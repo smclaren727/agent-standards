@@ -1,0 +1,8 @@
+description = "C.4: all nine present and the setting unset (a fresh clone): only the setting is written."
+args = ["init"]
+exit = 0
+stdout = '''
+all nine files present; none rewritten
+activated core.hooksPath = .githooks
+'''
+changes = [":git-config"]

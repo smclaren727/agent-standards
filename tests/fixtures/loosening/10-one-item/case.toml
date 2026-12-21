@@ -1,0 +1,8 @@
+description = "C.7: one item uses the singular."
+args = ["loosening", "base"]
+exit = 0
+stdout = '''
+loosening (1 item):
+- [test_change] modified tests/a.rs (effect=unknown): test file modified
+'''
+changes = []

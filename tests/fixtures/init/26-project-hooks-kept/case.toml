@@ -1,0 +1,8 @@
+description = "I6: nine present with project hook content: activated, not compared, not rewritten."
+args = ["init"]
+exit = 0
+stdout = '''
+all nine files present; none rewritten
+activated core.hooksPath = .githooks
+'''
+changes = [":git-config"]

@@ -1,0 +1,7 @@
+description = "C.2: a source path that does not exist in the view is exit 2."
+args = ["check", "--staged"]
+exit = 2
+stderr = '''
+agstd: error: agstd.toml: exception 'paths.size_exempt': source 'docs/decisions/2026-12-01-vendor.md' does not exist
+'''
+changes = []

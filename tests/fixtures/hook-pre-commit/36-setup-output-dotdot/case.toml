@@ -1,0 +1,7 @@
+description = "C.12: an `outputs` entry with a `..` segment is `invalid path`."
+args = ["hook", "pre-commit"]
+exit = 2
+stderr = '''
+agstd: error: agstd.toml: setup 'deps': invalid path 'a/../b'
+'''
+changes = []

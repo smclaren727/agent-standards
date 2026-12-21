@@ -1,0 +1,6 @@
+description = "C.14: a digest-valid passing suite with a null report contradicts itself."
+args = ["verify", "--check-result", "../result.json", "{{base0}}"]
+cwd = "clone2"
+exit = 2
+stderr_prefix = "agstd: error: "
+changes = []

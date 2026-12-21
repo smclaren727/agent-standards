@@ -1,0 +1,19 @@
+description = "Slot sync: src/dir is a directory in the first candidate and a file in the second; the slot follows."
+program = "sh"
+args = ["../run.sh"]
+exit = 0
+stdout = '''
+check: ok
+run show: pass (unconfined)
+hook: ok
+exit 0
+check: ok
+run show: pass (unconfined)
+hook: ok
+exit 0
+'''
+stderr = '''
+dir: a.txt,b.txt
+file: now a file
+'''
+changes = ["src/dir", "src/dir/a.txt", "src/dir/b.txt", ":index", ":objects"]

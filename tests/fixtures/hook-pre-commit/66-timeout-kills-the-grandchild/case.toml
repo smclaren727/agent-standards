@@ -1,0 +1,15 @@
+description = "C.12 S8: on timeout the whole process group is killed; the pid file the next check reads shows the grandchild is gone."
+program = "sh"
+args = ["../run.sh"]
+exit = 0
+stdout = '''
+check: ok
+run hang: fail, timed out after 1 s (unconfined)
+run probe: pass (unconfined)
+hook: 1 failed
+exit 1
+'''
+stderr = '''
+grandchild gone
+'''
+changes = ["../pid"]

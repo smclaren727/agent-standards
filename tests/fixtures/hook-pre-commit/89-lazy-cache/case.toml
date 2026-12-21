@@ -1,0 +1,16 @@
+description = "C.12 S4: lazy cache creation and a removed sibling leave setup fresh despite a future directory mtime."
+program = "sh"
+args = ["../run.sh"]
+exit = 0
+stdout = '''
+check: ok
+run consume: pass (unconfined)
+hook: ok
+check: ok
+run consume: pass (unconfined)
+hook: ok
+'''
+stderr = '''
+setup deps: ran (first run)
+'''
+changes = []

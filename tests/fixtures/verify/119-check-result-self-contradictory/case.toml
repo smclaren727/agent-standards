@@ -1,0 +1,6 @@
+description = "Settled: status pass with coverage_claim none contradicts itself (digest valid): exit 2."
+args = ["verify", "--check-result", "../result.json", "{{base}}"]
+cwd = "clone2"
+exit = 2
+stderr_prefix = "agstd: error: "
+changes = []

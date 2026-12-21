@@ -1,0 +1,27 @@
+description = "L5: an evidence file that is not JSON is malformed: exit 2, error code evidence."
+args = ["verify", "{{base0}}"]
+exit = 2
+stderr_prefix = "agstd: error: "
+stdout_json = '''
+{
+  "schema": "agstd-verify-result/v1",
+  "agstd_version": "v0.1.0",
+  "status": "incomplete",
+  "coverage_claim": "none",
+  "error": {
+    "code": "evidence",
+    "message": "docs/evidence/2026-12-10-greet.json is malformed"
+  },
+  "candidate": null,
+  "environment": null,
+  "checks": [],
+  "commit_headers": null,
+  "loosening": null,
+  "exceptions": [],
+  "prompts_used": [],
+  "test_first_evidence": null
+}
+'''
+stdout_json_ignore = ["/checks/*/duration_ms", "/result_digest", "/environment", "/exceptions", "/prompts_used", "/test_first_evidence", "/candidate", "/commit_headers", "/loosening", "/error/message", "/checks"]
+check_result_digest = true
+changes = []

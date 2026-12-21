@@ -1,0 +1,10 @@
+description = "C.1 forced failure: .git/config is a symlink to a missing shared-config; the target the run created is removed and the symlink kept."
+args = ["init"]
+exit = 2
+stderr = '''
+agstd: error: forced failure after write 1; rolled back
+'''
+changes = []
+
+[env]
+AGSTD_TEST_FAIL_AFTER_WRITE = "1"

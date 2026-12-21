@@ -1,0 +1,10 @@
+description = "C.1 forced failure: three files written, then removed."
+args = ["init"]
+exit = 2
+stderr = '''
+agstd: error: forced failure after write 3; rolled back
+'''
+changes = []
+
+[env]
+AGSTD_TEST_FAIL_AFTER_WRITE = "3"

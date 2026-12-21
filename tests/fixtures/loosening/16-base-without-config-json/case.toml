@@ -1,0 +1,62 @@
+description = "C.7: a base before adoption has no config; previous_config is absent."
+args = ["loosening", "base", "--json"]
+exit = 0
+stdout_json = '''
+{
+  "schema": "agstd-loosening/v1",
+  "base": "{{base}}",
+  "candidate": "{{head}}",
+  "previous_config": "absent",
+  "items": [
+    {
+      "category": "policy_doc_change",
+      "path": "AGENTS.md",
+      "old_path": null,
+      "change": "added",
+      "effect": "unknown",
+      "summary": "policy document added"
+    },
+    {
+      "category": "rule_change",
+      "path": ".agstd-version",
+      "old_path": null,
+      "change": "added",
+      "effect": "known",
+      "summary": "pin v0.1.0"
+    },
+    {
+      "category": "rule_change",
+      "path": ".githooks/commit-msg",
+      "old_path": null,
+      "change": "added",
+      "effect": "unknown",
+      "summary": "hook added"
+    },
+    {
+      "category": "rule_change",
+      "path": ".githooks/pre-commit",
+      "old_path": null,
+      "change": "added",
+      "effect": "unknown",
+      "summary": "hook added"
+    },
+    {
+      "category": "rule_change",
+      "path": "agstd.toml",
+      "old_path": null,
+      "change": "added",
+      "effect": "known",
+      "summary": "adopted agstd.toml"
+    },
+    {
+      "category": "rule_change",
+      "path": "docs/agstd.md",
+      "old_path": null,
+      "change": "added",
+      "effect": "known",
+      "summary": "rules file added"
+    }
+  ]
+}
+'''
+changes = []

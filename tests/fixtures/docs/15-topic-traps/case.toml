@@ -1,0 +1,9 @@
+description = "C.9: topic traps starts with its prompt header; outcomes are reviewed apart (X4)."
+args = ["docs", "traps"]
+cwd = "plain"
+exit = 0
+stdout_prefix = '''
+agstd-prompt: traps @ v0.1.0
+
+'''
+changes = []

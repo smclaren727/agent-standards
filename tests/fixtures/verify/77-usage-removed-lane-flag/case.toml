@@ -1,0 +1,5 @@
+description = "L2: --lane is removed."
+args = ["verify", "{{base}}", "--lane", "parallel"]
+exit = 2
+stderr_prefix = "agstd: error: "
+changes = []

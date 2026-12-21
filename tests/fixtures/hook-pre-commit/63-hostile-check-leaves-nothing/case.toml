@@ -1,0 +1,48 @@
+description = "Git view (G2/G3): a hostile check makes tags, branches, config, edits and a commit; the next check and the next run see none of it, and the parent's index, refs and files are unchanged."
+program = "sh"
+args = ["../run.sh"]
+exit = 0
+stdout = '''
+check: ok
+run evil: pass (unconfined)
+run view: pass (unconfined)
+hook: ok
+exit 0
+check: ok
+run evil: pass (unconfined)
+run view: pass (unconfined)
+hook: ok
+exit 0
+PARENT
+M  src/work.txt
+refs/heads/main
+no-hook-config
+no-hooks-path
+agents-clean
+no-stray-file
+'''
+stderr = '''
+BRANCH main
+HEAD {{base}}
+SHALLOW false
+CACHED
+M src/work.txt
+STATUS
+M  src/work.txt
+TAGS
+BRANCHES
+main
+CONFIG
+BRANCH main
+HEAD {{base}}
+SHALLOW false
+CACHED
+M src/work.txt
+STATUS
+M  src/work.txt
+TAGS
+BRANCHES
+main
+CONFIG
+'''
+changes = []

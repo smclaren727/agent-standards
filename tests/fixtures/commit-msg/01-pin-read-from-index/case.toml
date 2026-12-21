@@ -1,0 +1,4 @@
+description = "C.6: the pin is read from the index; an unstaged wrong pin is not seen."
+args = ["hook", "commit-msg", "../msg"]
+exit = 0
+changes = []

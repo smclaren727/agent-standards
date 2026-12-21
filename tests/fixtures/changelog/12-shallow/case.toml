@@ -1,0 +1,7 @@
+description = "C.8: a shallow clone is incomplete history, exit 2, nothing written."
+args = ["changelog", "2026-12", "--write"]
+exit = 2
+stderr = '''
+agstd: error: history of 'main' is incomplete
+'''
+changes = []

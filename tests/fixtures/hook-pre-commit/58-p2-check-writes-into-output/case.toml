@@ -1,0 +1,26 @@
+description = "Leak probe P2: a check writes into an output; the next run reruns the setup (`outputs changed`) and sees no marker; the parent is untouched."
+program = "sh"
+args = ["../run.sh"]
+exit = 0
+stdout = '''
+check: ok
+run show: pass (unconfined)
+hook: ok
+exit 0
+check: ok
+run show: pass (unconfined)
+hook: ok
+exit 0
+parent installed:
+dep.txt
+lock.txt
+'''
+stderr = '''
+setup deps: ran (first run)
+dep.txt
+lock.txt
+setup deps: ran (outputs changed)
+dep.txt
+lock.txt
+'''
+changes = []

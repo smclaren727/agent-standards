@@ -1,0 +1,8 @@
+description = "C.1 globs match path bytes: paths.test_paths 'bad<U+FFFD>' does not match an added file 'bad\\xff', so only the config item is listed."
+args = ["loosening", "base"]
+exit = 0
+stdout = '''
+loosening (1 item):
+- [rule_change] modified agstd.toml (effect=known): changed `paths.test_paths`
+'''
+changes = []

@@ -1,0 +1,7 @@
+description = "C.12 R2: two checks that no one host can run is a config error (2) in the hook."
+args = ["hook", "pre-commit"]
+exit = 2
+stderr = '''
+agstd: error: agstd.toml: checks need hosts 'linux-x86_64' and 'macos-arm64'; no one host runs both
+'''
+changes = []

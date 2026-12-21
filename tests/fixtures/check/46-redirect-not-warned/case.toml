@@ -1,0 +1,7 @@
+description = "B5: a short redirect with a link to the real record is not warned about."
+args = ["check", "--staged"]
+exit = 0
+stdout = '''
+check: ok
+'''
+changes = []

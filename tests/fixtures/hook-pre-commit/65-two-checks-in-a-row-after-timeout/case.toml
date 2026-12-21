@@ -1,0 +1,28 @@
+description = "Two checks in a row: a check that times out (1 s) with a grandchild; the next check, and the next run, see a clean slot, an empty TMPDIR and no leftover process."
+program = "sh"
+args = ["../run.sh"]
+exit = 0
+stdout = '''
+check: ok
+run t: fail, timed out after 1 s (unconfined)
+run view: pass (unconfined)
+hook: 1 failed
+exit 1
+check: ok
+run t: pass (unconfined)
+run view: pass (unconfined)
+hook: ok
+exit 0
+'''
+stderr = '''
+status: M  src/work.txt|
+no stray file
+no leftover process
+tmp entries: 0
+t ok
+status: M  src/work.txt|
+no stray file
+no leftover process
+tmp entries: 0
+'''
+changes = ["../pid"]

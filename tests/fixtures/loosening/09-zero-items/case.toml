@@ -1,0 +1,7 @@
+description = "C.7: no listed path changed."
+args = ["loosening", "base"]
+exit = 0
+stdout = '''
+loosening (0 items).
+'''
+changes = []

@@ -1,0 +1,10 @@
+description = "H4: a generated month of 829 lines is written whole, with no split."
+args = ["changelog", "2026-12", "--write"]
+exit = 0
+stdout = '''
+wrote docs/changelog/2026-12.md
+'''
+changes = ["docs/changelog/2026-12.md"]
+
+[files]
+"docs/changelog/2026-12.md" = "expected.md"

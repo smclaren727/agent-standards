@@ -1,0 +1,10 @@
+description = "H4: a failing static check makes `git commit` exit 1 and leave HEAD unmoved."
+program = "git"
+args = ["commit", "-q", "-m", "feat: add a"]
+exit = 1
+stderr_prefix = '''
+check: ok
+run lint: fail, exit 1 (unconfined)
+hook: 1 failed
+'''
+changes = []

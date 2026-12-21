@@ -1,0 +1,8 @@
+description = "D19: dated names are checked only with the lane on."
+args = ["check", "--staged"]
+exit = 0
+stdout = '''
+disabled: module workflow_lane since 2026-12-02: Fixture.
+check: ok
+'''
+changes = []

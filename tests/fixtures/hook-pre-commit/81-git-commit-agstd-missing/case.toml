@@ -1,0 +1,9 @@
+description = "Surface 1: with agstd not on PATH the real hook prints its install message and Git exits 1; HEAD unmoved. PATH is $HOME/bin (a link to the git the setup found), /usr/bin and /bin, so git is found on any system and agstd is not."
+program = "sh"
+args = ["-c", "PATH=\"$HOME/bin:/usr/bin:/bin\" exec git commit -q -m 'feat: add a'"]
+exit = 1
+stderr_prefix = '''
+agstd not found on PATH; install the release pinned in .agstd-version and retry.
+'''
+changes = []
+

@@ -1,0 +1,22 @@
+description = "Leak probe P4 with npm: a staged dependency version bump (manifest and lockfile) the parent never installed; the next run reruns the setup (`identity changed`) and the check sees 1.1.0. Needs npm and node; the dependency is a local file: package, so no registry is used. Not run in the offline main groups."
+needs_large_install = true
+program = "sh"
+args = ["../run.sh"]
+exit = 0
+stdout = '''
+check: ok
+run show: pass (unconfined)
+hook: ok
+exit 0
+check: ok
+run show: pass (unconfined)
+hook: ok
+exit 0
+'''
+stderr = '''
+setup npm: ran (first run)
+lib: v1 1.0.0
+setup npm: ran (identity changed)
+lib: v1 1.1.0
+'''
+changes = ["vendor/lib/package.json", "package-lock.json", "node_modules/.package-lock.json", ":index", ":objects"]

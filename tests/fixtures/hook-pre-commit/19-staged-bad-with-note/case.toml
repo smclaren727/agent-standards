@@ -1,0 +1,13 @@
+description = "C.13 H1.3: the staged version fails; the unstaged fix is not seen; the note counts the one unstaged path."
+args = ["hook", "pre-commit"]
+exit = 1
+stdout = '''
+check: ok
+run nobad: fail, exit 1 (unconfined)
+note: 1 unstaged or untracked paths were not checked; see git status
+hook: 1 failed
+'''
+stderr = '''
+BAD found
+'''
+changes = []

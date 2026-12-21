@@ -1,0 +1,7 @@
+description = "C.2: a glob with a leading slash is rejected."
+args = ["check", "--staged"]
+exit = 2
+stderr = '''
+agstd: error: agstd.toml: invalid glob '/tests/**'
+'''
+changes = []

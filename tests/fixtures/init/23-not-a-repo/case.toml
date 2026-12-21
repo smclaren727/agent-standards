@@ -1,0 +1,8 @@
+description = "C.4: outside a work tree."
+args = ["init"]
+cwd = "plain"
+exit = 2
+stderr = '''
+agstd: error: not a Git repository
+'''
+changes = []

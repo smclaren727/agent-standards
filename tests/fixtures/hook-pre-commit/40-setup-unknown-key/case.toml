@@ -1,0 +1,7 @@
+description = "C.12: an unknown key in a [[setup]] table is `unknown key 'setup[0].bogus'`."
+args = ["hook", "pre-commit"]
+exit = 2
+stderr = '''
+agstd: error: agstd.toml: unknown key 'setup[0].bogus'
+'''
+changes = []

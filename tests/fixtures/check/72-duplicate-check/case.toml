@@ -1,0 +1,7 @@
+description = "C.2: agstd.toml: duplicate check name 'fmt'."
+args = ["check", "--staged"]
+exit = 2
+stderr = '''
+agstd: error: agstd.toml: duplicate check name 'fmt'
+'''
+changes = []

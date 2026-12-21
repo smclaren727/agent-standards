@@ -1,0 +1,7 @@
+description = "C.12: `needs` naming no setup is a config error (2)."
+args = ["hook", "pre-commit"]
+exit = 2
+stderr = '''
+agstd: error: agstd.toml: check 'lint': needs unknown setup 'nope'
+'''
+changes = []

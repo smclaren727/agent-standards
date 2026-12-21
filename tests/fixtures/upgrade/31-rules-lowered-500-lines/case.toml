@@ -1,0 +1,10 @@
+description = "C.3 generation, G1 and G2: lowered-500-lines."
+args = ["upgrade", "--sync-rules"]
+exit = 0
+stdout = '''
+wrote docs/agstd.md
+'''
+changes = ["docs/agstd.md"]
+
+[files]
+"docs/agstd.md" = "@pack/rules/lowered-500-lines.md"

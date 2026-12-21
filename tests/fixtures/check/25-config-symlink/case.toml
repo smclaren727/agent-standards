@@ -1,0 +1,7 @@
+description = "Surface 2 symlinks: a symlink at the config is exit 2."
+args = ["check", "--staged"]
+exit = 2
+stderr = '''
+agstd: error: agstd.toml is a symlink
+'''
+changes = []

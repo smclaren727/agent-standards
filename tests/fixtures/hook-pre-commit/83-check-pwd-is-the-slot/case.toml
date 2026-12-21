@@ -1,0 +1,9 @@
+description = "C.12 S8: a check sees its slot working directory in PWD."
+args = ["hook", "pre-commit"]
+exit = 0
+stdout = '''
+check: ok
+run env: pass (unconfined)
+hook: ok
+'''
+changes = []

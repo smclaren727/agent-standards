@@ -1,0 +1,9 @@
+description = "C.9: topic comment-pass starts with its prompt header; outcomes are reviewed apart (X4)."
+args = ["docs", "comment-pass"]
+cwd = "plain"
+exit = 0
+stdout_prefix = '''
+agstd-prompt: comment-pass @ v0.1.0
+
+'''
+changes = []

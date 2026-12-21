@@ -1,0 +1,8 @@
+description = "Settled: a size_exempt glob with its exception is not counted."
+args = ["check", "--staged"]
+exit = 0
+stdout = '''
+exception: paths.size_exempt for vendor/** since 2026-12-01: Vendored code is replaced, not edited.
+check: ok
+'''
+changes = []

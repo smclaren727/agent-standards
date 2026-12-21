@@ -1,0 +1,8 @@
+description = "Settled: a module switched off is listed as disabled, not as an exception."
+args = ["check", "--staged"]
+exit = 0
+stdout = '''
+disabled: module arch_map since 2026-12-02: Fixture.
+check: ok
+'''
+changes = []

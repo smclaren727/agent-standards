@@ -1,0 +1,13 @@
+description = "C.12 S5/S7: a check writes into a cache dir; the slot is cleaned but keeps cache dirs, so the next check still sees it."
+args = ["hook", "pre-commit"]
+exit = 0
+stdout = '''
+check: ok
+run one: pass (unconfined)
+run two: pass (unconfined)
+hook: ok
+'''
+stderr = '''
+kept
+'''
+changes = []

@@ -1,0 +1,30 @@
+description = "C.1: N above the number of writes has no effect."
+args = ["init"]
+exit = 0
+stdout = '''
+wrote .agstd-version
+wrote agstd.toml
+wrote AGENTS.md
+wrote docs/agstd.md
+wrote BACKLOG.md
+wrote ROADMAP.md
+wrote GLOSSARY.md
+wrote .githooks/pre-commit
+wrote .githooks/commit-msg
+activated core.hooksPath = .githooks
+'''
+changes = [".agstd-version", ".githooks/commit-msg", ".githooks/pre-commit", ":git-config", "AGENTS.md", "BACKLOG.md", "GLOSSARY.md", "ROADMAP.md", "agstd.toml", "docs/agstd.md"]
+
+[env]
+AGSTD_TEST_FAIL_AFTER_WRITE = "11"
+
+[files]
+".agstd-version" = "@pack/starter/tree/.agstd-version"
+"agstd.toml" = "@pack/starter/tree/agstd.toml"
+"AGENTS.md" = "@pack/starter/tree/AGENTS.md"
+"docs/agstd.md" = "@pack/starter/tree/docs/agstd.md"
+"BACKLOG.md" = "@pack/starter/tree/BACKLOG.md"
+"ROADMAP.md" = "@pack/starter/tree/ROADMAP.md"
+"GLOSSARY.md" = "@pack/starter/tree/GLOSSARY.md"
+".githooks/pre-commit" = "@pack/starter/tree/.githooks/pre-commit"
+".githooks/commit-msg" = "@pack/starter/tree/.githooks/commit-msg"

@@ -1,0 +1,8 @@
+description = "C.5 rule 7: a fence indented three spaces is still a fence."
+args = ["check", "--staged"]
+exit = 1
+stdout = '''
+fail: BACKLOG.md: no '## Deferred' heading
+check: 1 failed
+'''
+changes = []

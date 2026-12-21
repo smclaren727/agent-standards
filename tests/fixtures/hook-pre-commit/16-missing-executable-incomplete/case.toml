@@ -1,0 +1,9 @@
+description = "C.12 S8/C.13: a cmd[0] that is not found is incomplete (exit 2), reported on its run line."
+args = ["hook", "pre-commit"]
+exit = 2
+stdout = '''
+check: ok
+run tool: incomplete: agstd-fixture-no-such-tool: not found
+hook: 1 failed
+'''
+changes = []

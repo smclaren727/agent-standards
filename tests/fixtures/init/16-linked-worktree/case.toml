@@ -1,0 +1,8 @@
+description = "C.4: a linked worktree is refused without --no-activate."
+args = ["init"]
+cwd = "wt"
+exit = 2
+stderr = '''
+agstd: error: linked worktree: core.hooksPath is shared with the main checkout; use --no-activate
+'''
+changes = []

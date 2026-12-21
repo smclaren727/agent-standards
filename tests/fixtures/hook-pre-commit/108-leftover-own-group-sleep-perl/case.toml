@@ -1,0 +1,7 @@
+description = "S8: sleep started by perl in its own session (on macOS the system /bin/sleep, whose environment is hidden) is killed and reported"
+program = "sh"
+args = ["-c", "exec python3 ../driver.py drive perl"]
+exit = 0
+stdout = "check: ok\nrun lint: pass (unconfined)\nhook: ok\nexit 0\nreported\ngone\n"
+stderr = ""
+changes = []

@@ -1,0 +1,10 @@
+description = "C.7: CI paths and lockfiles; lockfile tool versions are not parsed in v0 (L2)."
+args = ["loosening", "base"]
+exit = 0
+stdout = '''
+loosening (3 items):
+- [ci_change] modified .github/workflows/ci.yml (effect=unknown): CI file modified
+- [lockfile_tool_bump] modified Cargo.lock (effect=unknown): lockfile changed; tool versions not parsed
+- [lockfile_tool_bump] added web/package-lock.json (effect=unknown): lockfile changed; tool versions not parsed
+'''
+changes = []

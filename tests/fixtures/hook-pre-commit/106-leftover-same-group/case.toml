@@ -1,0 +1,7 @@
+description = "S8: a background sleep left in the check's own process group dies with the group and is not reported"
+program = "sh"
+args = ["-c", "exec python3 ../driver.py drive group"]
+exit = 0
+stdout = "check: ok\nrun lint: pass (unconfined)\nhook: ok\nexit 0\nsilent\ngone\n"
+stderr = ""
+changes = []

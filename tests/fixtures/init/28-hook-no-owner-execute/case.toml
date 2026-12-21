@@ -1,0 +1,7 @@
+description = "C.4 precondition 3: executable means the owner execute bit; mode 0655 on a hook is exit 2 and nothing changes."
+args = ["init"]
+exit = 2
+stderr = '''
+agstd: error: .githooks/commit-msg is not executable
+'''
+changes = []

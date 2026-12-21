@@ -1,0 +1,14 @@
+description = "Surface 1: pin and config staged, the other seven missing from the index: exit 1, each listed."
+args = ["check", "--staged"]
+exit = 1
+stdout = '''
+fail: .githooks/commit-msg: missing
+fail: .githooks/pre-commit: missing
+fail: AGENTS.md: missing
+fail: BACKLOG.md: missing
+fail: GLOSSARY.md: missing
+fail: ROADMAP.md: missing
+fail: docs/agstd.md: missing
+check: 7 failed
+'''
+changes = []

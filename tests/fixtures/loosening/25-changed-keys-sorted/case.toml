@@ -1,0 +1,8 @@
+description = "C.7: changed trunk, paths.* and tests_policy.* keys are listed sorted by key in byte order."
+args = ["loosening", "base"]
+exit = 0
+stdout = '''
+loosening (1 item):
+- [rule_change] modified agstd.toml (effect=known): changed `paths.golden_paths`; changed `tests_policy.no_tests_reason`; changed `trunk`
+'''
+changes = []

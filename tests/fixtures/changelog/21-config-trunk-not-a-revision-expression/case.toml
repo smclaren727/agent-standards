@@ -1,0 +1,7 @@
+description = "C.8: the config's trunk resolves only as refs/heads/<trunk>; 'main~1' is not a branch, so it does not resolve."
+args = ["changelog"]
+exit = 2
+stderr = '''
+agstd: error: trunk 'main~1' does not resolve
+'''
+changes = []

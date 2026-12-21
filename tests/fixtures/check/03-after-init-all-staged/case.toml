@@ -1,0 +1,7 @@
+description = "Surface 1: all nine staged in a repo with no commit yet: exit 0."
+args = ["check", "--staged"]
+exit = 0
+stdout = '''
+check: ok
+'''
+changes = []

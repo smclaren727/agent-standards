@@ -1,0 +1,8 @@
+description = "Settled: a saved result rechecked in a second clone recomputes config digest, tree, ancestry and the check list: exit 0."
+args = ["verify", "--check-result", "../result.json", "{{base}}"]
+cwd = "clone2"
+exit = 0
+stdout = '''
+check-result: ok
+'''
+changes = []

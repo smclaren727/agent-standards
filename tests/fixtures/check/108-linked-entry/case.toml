@@ -1,0 +1,18 @@
+description = "C.5: staged checks leave a symlink at the facts key untouched"
+program = "sh"
+args = ["-ec", '''
+cache="$HOME/.cache/agstd"
+if test "$(uname)" = Darwin; then cache="$HOME/Library/Caches/agstd"; fi
+agstd check --staged
+set -- "$cache"/facts/*
+test -f "$1"
+mv "$1" "$TMPDIR/original"
+ln -s "$TMPDIR/original" "$1"
+agstd check --staged
+test -L "$1"
+unlink "$1"
+unlink "$TMPDIR/original"
+''']
+exit = 0
+stdout = "check: ok\ncheck: ok\n"
+changes = []

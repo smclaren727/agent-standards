@@ -1,0 +1,14 @@
+description = "Leak probe P1: the parent has an unstaged change to vendor/dep.txt and its own installed copy; the staged version reaches the check through the slot's own install."
+args = ["hook", "pre-commit"]
+exit = 0
+stdout = '''
+check: ok
+run show: pass (unconfined)
+hook: ok
+'''
+stderr = '''
+setup deps: ran (first run)
+dep: staged-v2
+lock: 1
+'''
+changes = []

@@ -1,0 +1,15 @@
+description = "C.12 S4: a setup runs at most once per agstd run, before the first check that needs it."
+args = ["hook", "pre-commit"]
+exit = 0
+stdout = '''
+check: ok
+run one: pass (unconfined)
+run two: pass (unconfined)
+hook: ok
+'''
+stderr = '''
+setup deps: ran (first run)
+dep v1
+dep v1
+'''
+changes = []

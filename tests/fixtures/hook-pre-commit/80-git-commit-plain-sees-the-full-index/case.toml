@@ -1,0 +1,10 @@
+description = "H4/C.13: the same check on a plain `git commit` with both paths staged sees both and so fails: Git exit 1, HEAD unmoved."
+program = "git"
+args = ["commit", "-q", "-m", "feat: change a and b"]
+exit = 1
+stderr_prefix = '''
+check: ok
+run onlya: fail, exit 1 (unconfined)
+hook: 1 failed
+'''
+changes = []

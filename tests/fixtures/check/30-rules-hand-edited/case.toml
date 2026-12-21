@@ -1,0 +1,8 @@
+description = "D17: an edited rules file fails."
+args = ["check", "--staged"]
+exit = 1
+stdout = '''
+fail: docs/agstd.md: differs from the generated rules; run agstd upgrade --sync-rules
+check: 1 failed
+'''
+changes = []

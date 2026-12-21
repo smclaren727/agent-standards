@@ -1,0 +1,7 @@
+description = "C.1 pin: .agstd-version is malformed."
+args = ["check", "--staged"]
+exit = 2
+stderr = '''
+agstd: error: .agstd-version is malformed
+'''
+changes = []

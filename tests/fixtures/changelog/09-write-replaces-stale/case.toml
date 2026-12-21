@@ -1,0 +1,10 @@
+description = "H3: a stale month file (a rewritten trunk) is replaced; other months are untouched."
+args = ["changelog", "--write"]
+exit = 0
+stdout = '''
+wrote docs/changelog/2026-12.md
+'''
+changes = ["docs/changelog/2026-12.md"]
+
+[files]
+"docs/changelog/2026-12.md" = "expected.md"

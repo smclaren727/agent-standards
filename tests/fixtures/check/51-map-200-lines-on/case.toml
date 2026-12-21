@@ -1,0 +1,7 @@
+description = "Surface 2 map: 200 lines pass."
+args = ["check", "--staged"]
+exit = 0
+stdout = '''
+check: ok
+'''
+changes = []

@@ -1,0 +1,8 @@
+description = "C.1: a command works from a subdirectory of the work tree."
+args = ["check"]
+cwd = "repo/docs"
+exit = 0
+stdout = '''
+check: ok
+'''
+changes = []

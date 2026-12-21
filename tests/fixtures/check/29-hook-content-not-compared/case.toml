@@ -1,0 +1,7 @@
+description = "U2: a hook with project content passes; contents are never compared."
+args = ["check"]
+exit = 0
+stdout = '''
+check: ok
+'''
+changes = []

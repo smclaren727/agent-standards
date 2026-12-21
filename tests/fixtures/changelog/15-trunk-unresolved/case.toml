@@ -1,0 +1,7 @@
+description = "C.8: an unresolvable trunk is exit 2."
+args = ["changelog", "--trunk", "nope"]
+exit = 2
+stderr = '''
+agstd: error: trunk 'nope' does not resolve
+'''
+changes = []

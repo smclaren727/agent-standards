@@ -1,0 +1,14 @@
+description = "Slot sync: relative symlinks (to a file and to a directory) resolve inside the slot, to the staged content, not the unstaged edit."
+args = ["hook", "pre-commit"]
+exit = 0
+stdout = '''
+check: ok
+run show: pass (unconfined)
+hook: ok
+'''
+stderr = '''
+link: src/target.txt
+staged
+dirlink: target.txt,work.txt
+'''
+changes = []

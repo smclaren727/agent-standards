@@ -1,0 +1,6 @@
+description = "Settled: the result's config_digest differs from the checkout's agstd.toml: exit 1."
+args = ["verify", "--check-result", "../result.json", "{{base}}"]
+cwd = "clone2"
+exit = 1
+stdout_prefix = "check-result: "
+changes = []

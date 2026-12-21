@@ -1,0 +1,10 @@
+description = "C.13 exit order: with a failed and an incomplete check, 2 wins; hook: counts both."
+args = ["hook", "pre-commit"]
+exit = 2
+stdout = '''
+check: ok
+run bad: fail, exit 1 (unconfined)
+run tool: incomplete: agstd-fixture-no-such-tool: not found
+hook: 2 failed
+'''
+changes = []
