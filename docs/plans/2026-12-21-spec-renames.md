@@ -147,3 +147,5 @@ Each is a range from a base whose `agstd.toml` has `workflow_lane` on and a suit
 2. **The threshold, if b.** Recommended: Git's default 50%, the one `changelog` and `loosening` use, rather than a stricter number that blocks link-fix renames (87% in the real case) and splits `verify` from `changelog`. Blocking.
 3. **The in-place rewrite gap.** A spec whose text is replaced in place beside a code change needs no evidence today (scratch run above). It is added to `BACKLOG.md` with this plan. Recommended: leave it out of this change. Not blocking.
 4. **Where the rule is written.** Recommended: a new spec that amends C.14 by reference, as verify-reasons did; the Step 1 spec is not edited. Blocking, because it decides which file the approval covers.
+
+Answered by the owner on 2026-12-21: "Accept all". Each question takes its recommended answer: option b at Git's default 50%, with f left as its own backlog item; the in-place rewrite gap stays out of this change; a new spec amends C.14 by reference.
