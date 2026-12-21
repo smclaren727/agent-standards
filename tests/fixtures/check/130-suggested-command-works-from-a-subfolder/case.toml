@@ -1,0 +1,10 @@
+description = "adopter-messages AC6, item 4: from a folder that holds its own AGENTS.md, the suggested command stages the one at the top, and check then passes."
+program = "sh"
+args = ["../run.sh"]
+exit = 0
+stdout = '''
+fail: AGENTS.md: not tracked; run git add :/AGENTS.md
+AGENTS.md
+check: ok
+'''
+changes = [":index"]

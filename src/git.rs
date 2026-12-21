@@ -202,7 +202,7 @@ impl<'a> View<'a> {
     }
     pub fn missing(&self, path: &OsStr, fallback: &str) -> String {
         if self.index && !self.disk && exact_file(self.root, path) {
-            format!("not tracked; run git add {}", path.to_string_lossy())
+            format!("not tracked; run git add :/{}", path.to_string_lossy())
         } else {
             fallback.into()
         }

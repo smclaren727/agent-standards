@@ -6,24 +6,24 @@ stdout = '''
 # file
 $ agstd check --staged
 exit 2
-err: agstd: error: .agstd-version is not tracked; run git add .agstd-version
+err: agstd: error: .agstd-version is not tracked; run git add :/.agstd-version
 $ agstd hook commit-msg ../msg
 exit 2
-err: agstd: error: .agstd-version is not tracked; run git add .agstd-version
+err: agstd: error: .agstd-version is not tracked; run git add :/.agstd-version
 # symlink
 $ agstd check --staged
 exit 2
-err: agstd: error: .agstd-version is not tracked; run git add .agstd-version
+err: agstd: error: .agstd-version is not tracked; run git add :/.agstd-version
 $ agstd hook commit-msg ../msg
 exit 2
-err: agstd: error: .agstd-version is not tracked; run git add .agstd-version
+err: agstd: error: .agstd-version is not tracked; run git add :/.agstd-version
 # dangling symlink
 $ agstd check --staged
 exit 2
-err: agstd: error: .agstd-version is not tracked; run git add .agstd-version
+err: agstd: error: .agstd-version is not tracked; run git add :/.agstd-version
 $ agstd hook commit-msg ../msg
 exit 2
-err: agstd: error: .agstd-version is not tracked; run git add .agstd-version
+err: agstd: error: .agstd-version is not tracked; run git add :/.agstd-version
 # directory
 $ agstd check --staged
 exit 2

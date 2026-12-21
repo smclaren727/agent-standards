@@ -6,29 +6,29 @@ stdout = '''
 # file
 $ agstd check
 exit 0
-out: warn: .githooks/pre-merge-commit: not tracked; run git add .githooks/pre-merge-commit
+out: warn: .githooks/pre-merge-commit: not tracked; run git add :/.githooks/pre-merge-commit
 out: check: ok
 $ agstd check --staged
 exit 0
-out: warn: .githooks/pre-merge-commit: not tracked; run git add .githooks/pre-merge-commit
+out: warn: .githooks/pre-merge-commit: not tracked; run git add :/.githooks/pre-merge-commit
 out: check: ok
 $ agstd hook pre-commit
 exit 0
-out: warn: .githooks/pre-merge-commit: not tracked; run git add .githooks/pre-merge-commit
+out: warn: .githooks/pre-merge-commit: not tracked; run git add :/.githooks/pre-merge-commit
 out: check: ok
 out: hook: ok
 # symlink
 $ agstd check
 exit 0
-out: warn: .githooks/pre-merge-commit: not tracked; run git add .githooks/pre-merge-commit
+out: warn: .githooks/pre-merge-commit: not tracked; run git add :/.githooks/pre-merge-commit
 out: check: ok
 $ agstd check --staged
 exit 0
-out: warn: .githooks/pre-merge-commit: not tracked; run git add .githooks/pre-merge-commit
+out: warn: .githooks/pre-merge-commit: not tracked; run git add :/.githooks/pre-merge-commit
 out: check: ok
 $ agstd hook pre-commit
 exit 0
-out: warn: .githooks/pre-merge-commit: not tracked; run git add .githooks/pre-merge-commit
+out: warn: .githooks/pre-merge-commit: not tracked; run git add :/.githooks/pre-merge-commit
 out: check: ok
 out: hook: ok
 # directory

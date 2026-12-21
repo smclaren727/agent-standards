@@ -5,13 +5,13 @@ exit = 0
 stdout = '''
 $ agstd check
 exit 2
-err: agstd: error: agstd.toml is not tracked; run git add agstd.toml
+err: agstd: error: agstd.toml is not tracked; run git add :/agstd.toml
 $ agstd check --staged
 exit 2
-err: agstd: error: agstd.toml is not tracked; run git add agstd.toml
+err: agstd: error: agstd.toml is not tracked; run git add :/agstd.toml
 $ agstd hook pre-commit
 exit 2
-err: agstd: error: agstd.toml is not tracked; run git add agstd.toml
+err: agstd: error: agstd.toml is not tracked; run git add :/agstd.toml
 $ agstd hook commit-msg ../msg
 exit 0
 '''

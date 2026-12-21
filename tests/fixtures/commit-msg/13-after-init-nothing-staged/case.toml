@@ -5,15 +5,15 @@ exit = 0
 stdout = '''
 $ agstd check
 exit 2
-err: agstd: error: .agstd-version is not tracked; run git add .agstd-version
+err: agstd: error: .agstd-version is not tracked; run git add :/.agstd-version
 $ agstd check --staged
 exit 2
-err: agstd: error: .agstd-version is not tracked; run git add .agstd-version
+err: agstd: error: .agstd-version is not tracked; run git add :/.agstd-version
 $ agstd hook pre-commit
 exit 2
-err: agstd: error: .agstd-version is not tracked; run git add .agstd-version
+err: agstd: error: .agstd-version is not tracked; run git add :/.agstd-version
 $ agstd hook commit-msg ../msg
 exit 2
-err: agstd: error: .agstd-version is not tracked; run git add .agstd-version
+err: agstd: error: .agstd-version is not tracked; run git add :/.agstd-version
 '''
 changes = []

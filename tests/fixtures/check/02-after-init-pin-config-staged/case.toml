@@ -2,14 +2,14 @@ description = "Surface 1: pin and config staged, the other seven required files 
 args = ["check", "--staged"]
 exit = 1
 stdout = '''
-warn: .githooks/pre-merge-commit: not tracked; run git add .githooks/pre-merge-commit
-fail: .githooks/commit-msg: not tracked; run git add .githooks/commit-msg
-fail: .githooks/pre-commit: not tracked; run git add .githooks/pre-commit
-fail: AGENTS.md: not tracked; run git add AGENTS.md
-fail: BACKLOG.md: not tracked; run git add BACKLOG.md
-fail: GLOSSARY.md: not tracked; run git add GLOSSARY.md
-fail: ROADMAP.md: not tracked; run git add ROADMAP.md
-fail: docs/agstd.md: not tracked; run git add docs/agstd.md
+warn: .githooks/pre-merge-commit: not tracked; run git add :/.githooks/pre-merge-commit
+fail: .githooks/commit-msg: not tracked; run git add :/.githooks/commit-msg
+fail: .githooks/pre-commit: not tracked; run git add :/.githooks/pre-commit
+fail: AGENTS.md: not tracked; run git add :/AGENTS.md
+fail: BACKLOG.md: not tracked; run git add :/BACKLOG.md
+fail: GLOSSARY.md: not tracked; run git add :/GLOSSARY.md
+fail: ROADMAP.md: not tracked; run git add :/ROADMAP.md
+fail: docs/agstd.md: not tracked; run git add :/docs/agstd.md
 check: 7 failed
 '''
 changes = []
