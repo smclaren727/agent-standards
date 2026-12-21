@@ -28,7 +28,7 @@ What the build could not show. Each item needs a test or a measurement before it
 - **Setup identity on Linux**: the identity bytes were compared against `libc::uname` on macOS only.
 - **The slot cleanup**: no fixture runs it under `verify`, or a removal that fails.
 - **The comment pass** did not cover about 970 fixture files.
-- **The `changelog/18-month-over-800-lines` setup failure** (`fatal: could not parse HEAD`), seen in macOS pack runs while review loops loaded the machine; it passed alone and in reruns, and its cause is unknown.
+- **The second `changelog/18-month-over-800-lines` failure** (`history of 'main' is incomplete`): the setup failure (`fatal: could not parse HEAD`) was traced to Git's background maintenance losing the newest commit, and the fixtures now turn it off. That the same loss caused this second error is an inference; it was not reproduced.
 - **`upgrade` midway**: the old binary's results partway through an upgrade; only one version existed.
 - **Fixture review depth**: about 198 of the original 218 fixture cases were checked by one reader only (the agreement test covered 20), and the 34 cases added in review rounds were written by one writer and checked only by running them.
 - **The setup-demo table**: only its `docs/agstd.md` rows were run, not the `[[checks]]` rows; the third cold read's fixes to the docs topics were not re-read.

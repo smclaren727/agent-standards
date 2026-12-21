@@ -33,7 +33,7 @@ Cases for the nine step 1 commands, made from real Git commits by scripts. No ob
 
 `tools/lib.sh` is sourced first by every `setup.sh`, with the working directory `$FIXTURE_ROOT/repo`. It sets `set -euo pipefail`, the four author and committer variables, `TZ=UTC`, `LC_ALL=C` and `GIT_CONFIG_NOSYSTEM=1`. Its helpers:
 
-- `fx_init [dir]`: `git init` on branch `main` in `dir` (default `.`), with commit and tag signing off and `core.autocrlf` false.
+- `fx_init [dir]`: `git init` on branch `main` in `dir` (default `.`), with commit and tag signing off, and `core.autocrlf` and `maintenance.auto` false. Git's background maintenance can lose a commit made while it repacks (seen with Git 2.54.0 on macOS), so no setup may leave it on for a long run of commits.
 - `fx_init_sha256 [dir]`: the same, in a SHA-256 repository.
 - `fx_starter`: copy `starter/tree/` into the working directory.
 - `fx_starter_commit`: `fx_init`, `fx_starter`, stage everything and commit it as `root` on 2026-12-01 with the message `chore: adopt agstd`.
