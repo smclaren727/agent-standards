@@ -51,3 +51,5 @@ None.
 ## Open questions
 
 1. Accept the recommended option for each of the three? Recommended: yes.
+
+   Answer, 2026-12-21, the owner: "Accept all".
