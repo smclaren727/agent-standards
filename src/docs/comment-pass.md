@@ -29,6 +29,7 @@ Use this to remove comments under the `comments` module: files keep only interpr
    - Python docstrings.
    - JavaScript, TypeScript, Java and Kotlin `/** */`.
    - C# `///`.
+   - Swift `///` and `/** */`, and `// MARK:` section lines.
    - Elixir `@doc` and `@moduledoc`.
    - Go: a `//` block directly above a `package` clause or an exported declaration.
    - Any other form only where the repo's own doc generator reads it. Shell, SQL, YAML, TOML, HTML and CSS have none.

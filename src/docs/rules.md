@@ -30,7 +30,7 @@ Use this to learn which agstd rules bind a repo, how to record a departure from 
 7. After any change to `agstd.toml`, run `agstd upgrade --sync-rules`. It rewrites only `docs/agstd.md` and never changes the pin; only `agstd upgrade` without the flag moves the pin. Read `git diff -- docs/agstd.md`, then `git add agstd.toml docs/agstd.md` (and the decision record) together.
 8. Run `agstd check --staged`. Its lines come in this order: `exception:`, `disabled:`, `warn:`, `fail:`, then `check: ok` or `check: <n> failed`. Exit 0 passes. Exit 1 means a rule failed: fix each `fail:` line. Exit 2 means the pin or config is wrong, or the index has unmerged entries, and no rule ran.
 9. Before merge, run `agstd loosening <base>`, where `<base>` is `git merge-base <trunk> HEAD` and `<trunk>` is the `trunk` value in `agstd.toml`. Put its output in the change description, and under each item one line saying why the change needs it. The reviewer of the change (the owner, unless they name another) judges every item.
-10. The merge gate is `agstd verify <base>` on the exact commit that will merge: every check in `agstd.toml` runs on that commit. A commit the hook accepted proves the static checks only. Put the `agstd verify <base>` result in the change description. Never report the change as verified without a passing result.
+10. The merge gate is `agstd verify <base>` on the exact commit that will merge: every check in `agstd.toml` runs on that commit. A commit the hook accepted proves the static checks only, and `git cherry-pick` and `git revert` run no content hook, so only `agstd verify` checks the commits they make. Put the `agstd verify <base>` result in the change description. Never report the change as verified without a passing result.
 
 ## Done when
 

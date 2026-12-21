@@ -19,7 +19,7 @@ Use this to decide where a piece of project information goes and how to title a 
 5. Title every commit and pull request `<type>[(scope)][!]: <description>`. Pick the type by what the change does for a user of the repo:
    - `feat`: new behaviour. `fix`: corrects wrong behaviour. `perf`: faster or smaller, same behaviour. `revert`: undoes an earlier commit.
    - `docs`: documentation only. `test`: tests only. `refactor`: code restructured, same behaviour. `style`: formatting only. `build`: build system or dependencies. `ci`: CI configuration. `chore`: anything else that changes no behaviour.
-   - A change of several kinds takes the first type in that list that fits any part of it: tests and docs that come with a `feat` make it a `feat`.
+   - A change of several kinds takes the first type in that list that fits any part of it: tests and docs that come with a `feat` make it a `feat`. `docs` fits only a change that is all documentation, so a `test`, `refactor`, `build`, `ci` or `chore` change that also updates a README line keeps its own type.
    - The scope is optional: the lowercase name of the subsystem or directory changed, such as `(check)`.
 6. Write the description as the outcome a user sees, because the title becomes a changelog line: `feat`, `fix`, `perf` and `revert` are listed under Changes, and the other types are only counted. Write "reject a pin with leading zeros", not "update pin.rs".
 7. Mark a breaking change with `!` before the colon, or with a body line starting `BREAKING CHANGE: `. Keep the `!` in the pull request title too, so the mark survives a squash or merge.
