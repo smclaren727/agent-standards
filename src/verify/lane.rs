@@ -396,18 +396,32 @@ pub fn evaluate(
     {
         return Ok(na("no_spec_build"));
     }
+    fn spec_stem(path: &str) -> Option<&str> {
+        path.strip_prefix("docs/specs/")?
+            .strip_suffix(".md")
+            .filter(|s| !s.is_empty() && !s.contains('/'))
+    }
+    let mut renamed = BTreeSet::new();
+    if base.is_some() {
+        for change in git::diff(base, head, true)? {
+            if let Some(old) = change.old
+                && old.to_str().and_then(spec_stem).is_some()
+            {
+                renamed.insert(change.path);
+            }
+        }
+    }
     let mut result = None;
     for change in changes.iter().filter(|c| c.kind == "added") {
         let Some(spec) = change.path.to_str() else {
             continue;
         };
-        let Some(stem) = spec
-            .strip_prefix("docs/specs/")
-            .and_then(|s| s.strip_suffix(".md"))
-            .filter(|s| !s.is_empty() && !s.contains('/'))
-        else {
+        let Some(stem) = spec_stem(spec) else {
             continue;
         };
+        if renamed.contains(&change.path) {
+            continue;
+        }
         let file = format!("docs/evidence/{stem}.json");
         if !view.exists(&file) {
             reasons.missing.push((spec.to_owned(), file));
