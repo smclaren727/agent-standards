@@ -1,0 +1,15 @@
+description = "release-0-2-0 --check-result: a passing result with loosening null naming lane@v01.2.3, a leading zero is malformed or contradictory offline; the unedited result is ok."
+program = "sh"
+args = ["../run.sh", "{{base}}"]
+exit = 0
+stdout = '''
+verify exit 0
+status pass full loosening null prompts lane@v0.1.0
+# unedited
+check-result: ok
+offline exit 0
+# edited
+agstd: error: malformed or contradictory verification result
+offline exit 2
+'''
+changes = []

@@ -82,9 +82,26 @@ fn matches_checkout(r: &Value, opts: &Options) -> bool {
         })
 }
 
-fn recorded_pin(r: &Value) -> Option<&str> {
-    let inventory = &r["loosening"];
-    if inventory["base"] != r["candidate"]["base_sha"] || inventory["base"].is_null() {
+fn recorded_pin<'a>(r: &'a Value, prompts: &[&'a str]) -> Option<&'a str> {
+    let (c, inventory) = (&r["candidate"], &r["loosening"]);
+    let version = r["agstd_version"].as_str()?;
+    if c["base_sha"].is_null()
+        || c["base_sha"] == c["sha"]
+        || c["range_commits"] == 0
+        || r["coverage_claim"] == "docs_only"
+    {
+        return None;
+    }
+    let well_formed = |v: &str| {
+        crate::pattern!(r"^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$").is_match(v)
+    };
+    if inventory.is_null() {
+        return prompts
+            .iter()
+            .copied()
+            .find(|v| *v != version && well_formed(v));
+    }
+    if inventory["base"] != c["base_sha"] {
         return None;
     }
     let item = inventory["items"]
@@ -95,9 +112,7 @@ fn recorded_pin(r: &Value) -> Option<&str> {
         .as_str()?
         .strip_prefix("pin ")?
         .split_once(" -> ")?;
-    (new == r["agstd_version"]
-        && crate::pattern!(r"^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$").is_match(old))
-    .then_some(old)
+    (new == version && well_formed(old)).then_some(old)
 }
 fn valid(r: &Value, offline: bool) -> Option<()> {
     let version = r["agstd_version"].as_str()?;
@@ -215,11 +230,7 @@ fn valid(r: &Value, offline: bool) -> Option<()> {
         .and_then(|b| View::tree(Path::new("."), b).ok());
     let pin = match checkout {
         Some(view) => view.pin(false).ok(),
-        None if offline && !base.is_null() && inventory.is_null() => prompts
-            .iter()
-            .find(|&&rev| rev != version)
-            .map(|&rev| rev.to_owned()),
-        None => recorded_pin(r).map(str::to_owned),
+        None => recorded_pin(r, &prompts).map(str::to_owned),
     };
     let unsettled = offline
         && prompts
