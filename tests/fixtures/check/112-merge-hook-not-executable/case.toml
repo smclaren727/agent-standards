@@ -2,6 +2,7 @@ description = "init-adopt AC19: a tracked .githooks/pre-merge-commit without the
 args = ["check", "--staged"]
 exit = 1
 stdout = '''
+warn: comments: no check enforces this module
 fail: .githooks/pre-merge-commit: not executable
 check: 1 failed
 '''

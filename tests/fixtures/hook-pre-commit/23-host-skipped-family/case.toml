@@ -2,6 +2,7 @@ description = "C.13 H3: a family host (linux or macos) that is not this machine'
 args = ["hook", "pre-commit"]
 exit = 0
 stdout = '''
+warn: comments: no check enforces this module
 check: ok
 run far: skipped: needs host {{other_family}}, this is {{this_host}}
 hook: ok

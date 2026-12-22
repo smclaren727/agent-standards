@@ -3,6 +3,7 @@ args = ["check", "--staged"]
 exit = 1
 stdout = '''
 exception: paths.size_exempt for AGENTS.md since 2026-12-01: Handbook kept whole.
+warn: comments: no check enforces this module
 fail: AGENTS.md: 9000 bytes, limit 8192
 check: 1 failed
 '''

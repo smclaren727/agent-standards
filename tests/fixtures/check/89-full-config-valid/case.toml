@@ -3,6 +3,7 @@ args = ["check", "--staged"]
 exit = 0
 stdout = '''
 warn: paths.test_paths matches no tracked file; agstd loosening will not list test changes
+warn: comments: no check enforces this module
 check: ok
 '''
 changes = []

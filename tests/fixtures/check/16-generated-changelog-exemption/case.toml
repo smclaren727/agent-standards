@@ -2,6 +2,7 @@ description = "Surface 2 size: docs/changelog/YYYY-MM.md is exempt only when lin
 args = ["check", "--staged"]
 exit = 1
 stdout = '''
+warn: comments: no check enforces this module
 fail: docs/changelog/2026-11.md: 903 lines, limit 800
 fail: docs/changelog/notes.md: 900 lines, limit 800
 check: 2 failed

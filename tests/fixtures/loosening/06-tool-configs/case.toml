@@ -3,12 +3,12 @@ args = ["loosening", "base"]
 exit = 0
 stdout = '''
 loosening (7 items):
-- [config_change] added custom/lint.yaml (effect=unknown): tool config added
-- [config_change] modified mix.exs (effect=unknown): tool config modified
-- [config_change] modified package.json (effect=unknown): tool config modified
-- [config_change] added pyproject.toml (effect=unknown): tool config added
-- [config_change] modified web/eslint.config.js (effect=unknown): tool config modified
-- [config_change] added web/tsconfig.build.json (effect=unknown): tool config added
+- [config_change] added custom/lint.yaml (effect=unknown): tool config added, +1 -0
+- [config_change] modified mix.exs (effect=unknown): tool config modified, +1 -1
+- [config_change] modified package.json (effect=unknown): tool config modified, +1 -1
+- [config_change] added pyproject.toml (effect=unknown): tool config added, +1 -0
+- [config_change] modified web/eslint.config.js (effect=unknown): tool config modified, +1 -1
+- [config_change] added web/tsconfig.build.json (effect=unknown): tool config added, +1 -0
 - [rule_change] modified agstd.toml (effect=known): changed `paths.tool_configs`
 '''
 changes = []

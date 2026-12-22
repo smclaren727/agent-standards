@@ -2,6 +2,7 @@ description = "C.5 output: fails on one path follow rule order (link, lines, byt
 args = ["check", "--staged"]
 exit = 1
 stdout = '''
+warn: comments: no check enforces this module
 fail: AGENTS.md: no Markdown link to docs/agstd.md
 fail: AGENTS.md: 1000 lines, limit 800
 fail: AGENTS.md: 8893 bytes, limit 8192

@@ -3,6 +3,7 @@ args = ["check"]
 cwd = "repo/docs"
 exit = 0
 stdout = '''
+warn: comments: no check enforces this module
 check: ok
 '''
 changes = []

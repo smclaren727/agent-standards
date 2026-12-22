@@ -2,6 +2,7 @@ description = "Leak probe P1: the parent has an unstaged change to vendor/dep.tx
 args = ["hook", "pre-commit"]
 exit = 0
 stdout = '''
+warn: comments: no check enforces this module
 check: ok
 run show: pass (unconfined)
 hook: ok

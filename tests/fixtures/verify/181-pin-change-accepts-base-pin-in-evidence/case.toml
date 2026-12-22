@@ -1,0 +1,14 @@
+description = "release-0-2-0 AC6: base pins v0.1.0, candidate v0.2.0, evidence records lane@v0.1.0: the prompt check passes."
+program = "sh"
+args = ["../run.sh", "{{base0}}"]
+exit = 0
+stdout = '''
+exit 0
+status pass claim full
+check core pass
+check tests pass
+check suite_presence pass
+check acceptance_presence pass
+err: executed 2 passed 2 failed 0
+'''
+changes = []

@@ -2,6 +2,7 @@ description = "B6: a reference link with no definition fails."
 args = ["check", "--staged"]
 exit = 1
 stdout = '''
+warn: comments: no check enforces this module
 fail: AGENTS.md: no Markdown link to docs/agstd.md
 check: 1 failed
 '''

@@ -1,13 +1,14 @@
 description = "verify-reasons AC 10: two --prompt-rev values differ from the pin; the line names the first in argument order and ` (+1 more)`."
-args = ["verify", "{{base}}", "--prompt-rev", "lane@v0.2.0", "--prompt-rev", "comment-pass@v0.3.0"]
+args = ["verify", "{{base}}", "--prompt-rev", "lane@v0.3.0", "--prompt-rev", "comment-pass@v0.3.0"]
 exit = 1
 stderr = '''
-verify: fail: prompt revision lane@v0.2.0: v0.2.0 differs from the pin v0.1.0 (+1 more)
+verify: fail: prompt revision lane@v0.3.0: v0.3.0 differs from the pin v0.2.0 (+1 more)
 '''
 stdout_json = '''
 {
   "schema": "agstd-verify-result/v1",
-  "agstd_version": "v0.1.0",
+  "agstd_version": "v0.2.0",
+  "agstd_build": "unknown",
   "status": "fail",
   "coverage_claim": "none",
   "error": null,
@@ -95,7 +96,7 @@ stdout_json = '''
   "loosening": null,
   "exceptions": [],
   "prompts_used": [
-    "lane@v0.2.0",
+    "lane@v0.3.0",
     "comment-pass@v0.3.0"
   ],
   "test_first_evidence": {
@@ -104,6 +105,6 @@ stdout_json = '''
   }
 }
 '''
-stdout_json_ignore = ["/checks/*/duration_ms", "/result_digest", "/environment/host", "/environment/tool_versions/git", "/loosening", "/exceptions"]
+stdout_json_ignore = ["/agstd_build", "/checks/*/duration_ms", "/result_digest", "/environment/host", "/environment/tool_versions/git", "/loosening", "/exceptions"]
 check_result_digest = true
 changes = []

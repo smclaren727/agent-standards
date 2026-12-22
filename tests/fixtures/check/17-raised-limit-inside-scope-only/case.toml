@@ -3,6 +3,7 @@ args = ["check", "--staged"]
 exit = 1
 stdout = '''
 exception: limits.max_file_lines for generated/** since 2026-12-01: Generated files are reviewed by diff.
+warn: comments: no check enforces this module
 fail: generated/c.txt: 1001 lines, limit 1000
 fail: src/b.txt: 850 lines, limit 800
 check: 2 failed

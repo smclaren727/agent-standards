@@ -5,6 +5,7 @@ exit = 0
 stdout = '''
 $ agstd check
 exit 1
+out: warn: comments: no check enforces this module
 out: fail: .githooks/pre-commit: not tracked; run git add :/.githooks/pre-commit
 out: fail: AGENTS.md: not tracked; run git add :/AGENTS.md
 out: fail: BACKLOG.md: missing
@@ -14,6 +15,7 @@ out: fail: docs/agstd.md: not tracked; run git add :/docs/agstd.md
 out: check: 6 failed
 $ agstd check --staged
 exit 1
+out: warn: comments: no check enforces this module
 out: fail: .githooks/pre-commit: not tracked; run git add :/.githooks/pre-commit
 out: fail: AGENTS.md: not tracked; run git add :/AGENTS.md
 out: fail: BACKLOG.md: missing
@@ -23,6 +25,7 @@ out: fail: docs/agstd.md: not tracked; run git add :/docs/agstd.md
 out: check: 6 failed
 $ agstd hook pre-commit
 exit 1
+out: warn: comments: no check enforces this module
 out: fail: .githooks/pre-commit: not tracked; run git add :/.githooks/pre-commit
 out: fail: AGENTS.md: not tracked; run git add :/AGENTS.md
 out: fail: BACKLOG.md: missing
@@ -33,6 +36,7 @@ out: check: 6 failed
 out: hook: 6 failed
 $ agstd check
 exit 1
+out: warn: comments: no check enforces this module
 out: fail: .githooks/pre-commit: not tracked; run git add :/.githooks/pre-commit
 out: fail: AGENTS.md: not tracked; run git add :/AGENTS.md
 out: fail: BACKLOG.md: missing

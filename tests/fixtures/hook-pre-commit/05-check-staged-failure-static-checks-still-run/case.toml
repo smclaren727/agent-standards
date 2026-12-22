@@ -2,6 +2,7 @@ description = "C.13: a rule failure from check --staged (1) does not stop the st
 args = ["hook", "pre-commit"]
 exit = 1
 stdout = '''
+warn: comments: no check enforces this module
 fail: src/big.txt: 801 lines, limit 800
 check: 1 failed
 run lint: pass (unconfined)

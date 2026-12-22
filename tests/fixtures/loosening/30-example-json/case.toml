@@ -1,0 +1,54 @@
+description = "release-0-2-0 AC14: --json gives each item its added and removed."
+args = ["loosening", "base", "--json"]
+stdout_json = '''
+{
+  "schema": "agstd-loosening/v1",
+  "base": "{{base}}",
+  "candidate": "{{head}}",
+  "previous_config": "present",
+  "items": [
+    {
+      "category": "rule_change",
+      "path": ".githooks/pre-commit",
+      "old_path": null,
+      "change": "modified",
+      "effect": "unknown",
+      "summary": "hook modified, +1 -1",
+      "added": 1,
+      "removed": 1
+    },
+    {
+      "category": "test_change",
+      "path": "tests/b.rs",
+      "old_path": "tests/a.rs",
+      "change": "renamed",
+      "effect": "known",
+      "summary": "test file renamed, content identical",
+      "added": 0,
+      "removed": 0
+    },
+    {
+      "category": "test_change",
+      "path": "tests/new.rs",
+      "old_path": null,
+      "change": "added",
+      "effect": "known",
+      "summary": "test file added, +210 -0",
+      "added": 210,
+      "removed": 0
+    },
+    {
+      "category": "test_change",
+      "path": "tests/old.rs",
+      "old_path": null,
+      "change": "modified",
+      "effect": "unknown",
+      "summary": "test file modified, +12 -3",
+      "added": 12,
+      "removed": 3
+    }
+  ]
+}
+'''
+exit = 0
+changes = []

@@ -2,6 +2,7 @@ description = "C.5 view: with --staged the index blob is read; the unstaged 801-
 args = ["check", "--staged"]
 exit = 0
 stdout = '''
+warn: comments: no check enforces this module
 check: ok
 '''
 changes = []

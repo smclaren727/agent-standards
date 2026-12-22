@@ -1,0 +1,13 @@
+description = "release-0-2-0 AC20: setup-demo holds the comments, documentation-only and merge-hook rows."
+program = "sh"
+args = ["../run.sh"]
+cwd = "plain"
+exit = 0
+stdout = '''
+exit 0
+has Comments, where a check is marked
+has Documentation-only
+has Merge hook
+has fail: .githooks/pre-merge-commit: missing; agstd init writes it
+'''
+changes = []

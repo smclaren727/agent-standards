@@ -2,6 +2,7 @@ description = "C.12 S7: a `cache_dirs` entry with a tracked path in the candidat
 args = ["hook", "pre-commit"]
 exit = 2
 stdout = '''
+warn: comments: no check enforces this module
 check: ok
 run lint: incomplete: .cache is tracked in the candidate
 hook: 1 failed

@@ -2,5 +2,5 @@ description = "C.5: warm staged checks reuse facts, recover corruption and rejud
 program = "sh"
 args = ["-c", 'python3 "$FIXTURE_CASE/probe.py"']
 exit = 0
-stdout = "check: ok\n"
+stdout = "warn: comments: no check enforces this module\ncheck: ok\n"
 changes = []

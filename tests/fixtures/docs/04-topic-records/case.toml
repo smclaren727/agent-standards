@@ -3,7 +3,7 @@ args = ["docs", "records"]
 cwd = "plain"
 exit = 0
 stdout_prefix = '''
-agstd-prompt: records @ v0.1.0
+agstd-prompt: records @ v0.2.0
 
 '''
 changes = []

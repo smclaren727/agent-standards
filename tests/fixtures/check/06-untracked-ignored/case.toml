@@ -2,6 +2,7 @@ description = "C.5 view: untracked files are never read."
 args = ["check"]
 exit = 0
 stdout = '''
+warn: comments: no check enforces this module
 check: ok
 '''
 changes = []

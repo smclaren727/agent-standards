@@ -2,6 +2,7 @@ description = "C.13 H5: no static checks declared; only check --staged runs, the
 args = ["hook", "pre-commit"]
 exit = 0
 stdout = '''
+warn: comments: no check enforces this module
 check: ok
 hook: ok
 '''

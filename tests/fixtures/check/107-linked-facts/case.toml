@@ -12,5 +12,5 @@ unlink "$cache/facts"
 mkdir "$cache/facts"
 ''']
 exit = 0
-stdout = "check: ok\n"
+stdout = "warn: comments: no check enforces this module\ncheck: ok\n"
 changes = []

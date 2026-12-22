@@ -2,6 +2,6 @@ description = "S8: reap a detached daemon after a passing check"
 program = "sh"
 args = ["-c", "exec python3 ../driver.py check"]
 exit = 0
-stdout = "check: ok\nrun quiet: pass (unconfined)\nhook: ok\n"
+stdout = "warn: comments: no check enforces this module\ncheck: ok\nrun quiet: pass (unconfined)\nhook: ok\n"
 stderr = ""
 changes = []

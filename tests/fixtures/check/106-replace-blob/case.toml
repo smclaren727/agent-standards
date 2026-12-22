@@ -12,5 +12,5 @@ agstd check --staged
 git replace -d "$(git rev-parse :sample)" > /dev/null
 ''']
 exit = 0
-stdout = "check: ok\ncheck: ok\ncheck: ok\n"
+stdout = "warn: comments: no check enforces this module\ncheck: ok\nwarn: comments: no check enforces this module\ncheck: ok\nwarn: comments: no check enforces this module\ncheck: ok\n"
 changes = []

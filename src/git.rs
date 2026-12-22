@@ -337,6 +337,8 @@ pub struct Change {
     pub path: OsString,
     pub old: Option<OsString>,
     pub kind: &'static str,
+    pub counts: Option<(u64, u64)>,
+    pub identical: bool,
 }
 pub fn diff(base: Option<&str>, id: &str, specs: bool) -> Result<Vec<Change>> {
     diff_paths(base, id, specs, "-M")
@@ -347,56 +349,97 @@ pub fn lane_changes(base: Option<&str>, id: &str) -> Result<Vec<Change>> {
 }
 
 fn diff_paths(base: Option<&str>, id: &str, specs: bool, renames: &str) -> Result<Vec<Change>> {
-    if base.is_none() {
-        let files = bytes(&["ls-tree", "--full-tree", "-rz", "--name-only", id])?;
-        return Ok(files
-            .split(|&b| b == 0)
-            .filter(|p| !p.is_empty())
-            .filter(|p| !specs || p.starts_with(b"docs/specs/"))
-            .map(|p| Change {
-                path: OsStr::from_bytes(p).into(),
-                old: None,
-                kind: "added",
-            })
-            .collect());
-    }
+    let empty;
+    let before = match base {
+        Some(id) => id,
+        None => {
+            empty = git(&["hash-object", "-t", "tree", "--stdin"])?;
+            &empty
+        }
+    };
+    let counts = !specs && renames == "-M";
     let mut args = vec![
         "diff-tree",
         "--no-commit-id",
         "-r",
         "-z",
-        "--name-status",
-        "--root",
+        "--raw",
+        "--no-abbrev",
         renames,
     ];
-    args.extend(base);
-    args.extend([id, "--"]);
+    if counts {
+        args.push("--numstat");
+    }
+    args.extend([before, id, "--"]);
     if specs {
-        args.push(":(top)docs/specs/")
+        args.push(":(top)docs/specs/");
     }
     let data = bytes(&args)?;
-    let mut fields = data
-        .split(|&b| b == 0)
-        .filter(|p| !p.is_empty())
-        .map(OsStr::from_bytes);
+    let mut fields = data.split(|&b| b == 0).filter(|p| !p.is_empty()).peekable();
     let mut changes = Vec::new();
-    while let Some(status) = fields.next() {
-        let kind = match status.as_bytes().first() {
-            Some(b'A') => "added",
-            Some(b'D') => "deleted",
-            Some(b'R') => "renamed",
+    while let Some(raw) = fields.next_if(|p| p.starts_with(b":")) {
+        let meta = std::str::from_utf8(raw)
+            .map_err(|_| "invalid diff")?
+            .split_whitespace()
+            .collect::<Vec<_>>();
+        let [_, _, old_id, new_id, status] = meta[..] else {
+            return Err("invalid diff".into());
+        };
+        let kind = match status.as_bytes()[0] {
+            b'A' => "added",
+            b'D' => "deleted",
+            b'R' => "renamed",
             _ => "modified",
         };
+        let mut path = || {
+            fields
+                .next()
+                .map(|p| OsStr::from_bytes(p).to_owned())
+                .ok_or("invalid diff")
+        };
         let old = if kind == "renamed" {
-            Some(fields.next().ok_or("invalid rename")?.into())
+            Some(path()?)
         } else {
             None
         };
         changes.push(Change {
-            path: fields.next().ok_or("invalid diff")?.into(),
+            path: path()?,
             old,
             kind,
+            counts: None,
+            identical: old_id == new_id,
         });
+    }
+    if counts {
+        for change in &mut changes {
+            let mut stat = fields
+                .next()
+                .ok_or("missing numstat")?
+                .splitn(3, |&b| b == b'\t');
+            let mut count = || {
+                let value = stat.next().ok_or("invalid numstat")?;
+                if value == b"-" {
+                    Ok(None)
+                } else {
+                    std::str::from_utf8(value)
+                        .ok()
+                        .and_then(|n| n.parse().ok())
+                        .map(Some)
+                        .ok_or("invalid numstat")
+                }
+            };
+            change.counts = count()?.zip(count()?);
+            let mut path = stat.next();
+            if let Some(old) = &change.old {
+                if path != Some(&[][..]) || fields.next() != Some(old.as_bytes()) {
+                    return Err("invalid rename counts".into());
+                }
+                path = fields.next();
+            }
+            if path != Some(change.path.as_bytes()) {
+                return Err("invalid diff counts".into());
+            }
+        }
     }
     changes.sort_by(|a, b| a.path.cmp(&b.path));
     Ok(changes)

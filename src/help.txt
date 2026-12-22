@@ -22,7 +22,7 @@ Usage: agstd <command>
                                  generate a month's changelog
   docs [<topic> | --list]        print a procedure, or list them
   upgrade [--sync-rules]         move the pin and rules file to this version
-  --version                      print the version
+  --version                      print the version and the build
 
 Exit codes: 0 passed, 1 failed, 2 incomplete or error, 130 interrupted.
 Start with: agstd docs rules

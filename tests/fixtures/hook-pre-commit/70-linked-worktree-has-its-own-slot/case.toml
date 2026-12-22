@@ -3,6 +3,7 @@ args = ["hook", "pre-commit"]
 cwd = "wt"
 exit = 0
 stdout = '''
+warn: comments: no check enforces this module
 check: ok
 run show: pass (unconfined)
 hook: ok

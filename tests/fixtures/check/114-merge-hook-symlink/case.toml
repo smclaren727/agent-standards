@@ -2,6 +2,7 @@ description = "init-adopt AC19: a symlink at the merge hook path fails."
 args = ["check", "--staged"]
 exit = 1
 stdout = '''
+warn: comments: no check enforces this module
 fail: .githooks/pre-merge-commit: is a symlink
 check: 1 failed
 '''

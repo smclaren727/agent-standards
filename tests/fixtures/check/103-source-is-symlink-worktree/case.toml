@@ -3,6 +3,7 @@ args = ["check"]
 exit = 0
 stdout = '''
 exception: comments.build_data for src/** since 2026-12-01: Moved with the code later.
+warn: comments: no check enforces this module
 check: ok
 '''
 changes = []

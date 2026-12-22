@@ -2,7 +2,7 @@ description = "Surface 9: a downgrade is allowed."
 args = ["upgrade"]
 exit = 0
 stdout = '''
-downgraded v0.2.0 -> v0.1.0
+downgraded v0.3.0 -> v0.2.0
 wrote docs/agstd.md
 wrote .agstd-version
 '''

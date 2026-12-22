@@ -2,6 +2,7 @@ description = "Surface 2 size: 800 lines pass, 801 fail, with and without a fina
 args = ["check", "--staged"]
 exit = 1
 stdout = '''
+warn: comments: no check enforces this module
 fail: b801.txt: 801 lines, limit 800
 fail: d801-nolf.txt: 801 lines, limit 800
 check: 2 failed

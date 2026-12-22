@@ -3,6 +3,7 @@ args = ["check", "--staged"]
 exit = 1
 stdout = '''
 exception: paths.size_exempt for caf?.txt since 2026-12-01: Fixture.
+warn: comments: no check enforces this module
 fail: plain.txt: 900 lines, limit 800
 check: 1 failed
 '''

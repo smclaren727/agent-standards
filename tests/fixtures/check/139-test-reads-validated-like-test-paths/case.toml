@@ -1,0 +1,16 @@
+description = "release-0-2-0 Failure cases, paths.test_reads: a bad value or glob exits 2 with the message a bad test_paths gives; a good list passes."
+program = "sh"
+args = ["../run.sh"]
+exit = 0
+stdout = '''
+"x" same
+[1] same
+["/x/**"] same
+["{a,b}.md"] same
+agstd: error: agstd.toml: invalid glob '/x/**'
+exit 2
+warn: comments: no check enforces this module
+check: ok
+exit 0
+'''
+changes = []

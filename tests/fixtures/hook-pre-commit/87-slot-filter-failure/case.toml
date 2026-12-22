@@ -3,6 +3,7 @@ program = "sh"
 args = ["../run.sh"]
 exit = 2
 stdout = '''
+warn: comments: no check enforces this module
 check: ok
 run lint: incomplete: slot does not match the candidate: SLOT: unavailable; offline; ...
 hook: 1 failed

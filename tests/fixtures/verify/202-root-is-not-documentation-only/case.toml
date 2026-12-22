@@ -1,0 +1,14 @@
+description = "release-0-2-0 Documentation-only (boundary): --root counts every path in the tree, agstd.toml among them."
+program = "sh"
+args = ["../run.sh", "--root"]
+exit = 0
+stdout = '''
+exit 0
+status pass claim full
+check core pass
+check lint pass
+check tests pass
+check suite_presence pass
+check acceptance_presence pass
+'''
+changes = ["../ran"]

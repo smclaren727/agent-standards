@@ -1,0 +1,15 @@
+description = "release-0-2-0 AC11: a documentation-only range with a failing static check is fail, claim none, full skipped."
+program = "sh"
+args = ["../run.sh", "{{base}}"]
+exit = 0
+stdout = '''
+exit 1
+status fail claim none
+check core pass
+check lint fail
+check tests skipped skip_reason=docs_only duration_ms=0 exit_code=null confinement=null suite_report=null error=null
+check suite_presence pass
+check acceptance_presence pass
+err: verify: fail: check lint: exit 1
+'''
+changes = []

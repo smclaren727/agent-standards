@@ -1,0 +1,7 @@
+description = "release-0-2-0 Failure cases, Constraint: no exception rule makes a range documentation-only."
+args = ["check"]
+exit = 2
+stderr = '''
+agstd: error: agstd.toml: exception 'verify.documentation_only': unknown rule
+'''
+changes = []

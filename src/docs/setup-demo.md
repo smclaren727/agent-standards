@@ -22,6 +22,7 @@ Use this to show that every rule the repo promises really refuses a bad change. 
 | `cmd` | the command as a list of arguments; no shell | required |
 | `dir` | folder to run in, relative to the top level | `"."` |
 | `host` | `any`, `linux`, `macos`, `linux-x86_64`, `linux-arm64`, `macos-arm64` or `macos-x86_64`; elsewhere the hook skips the check and `verify` marks it `pending` | `"any"` |
+| `enforces` | use `["comments"]` for a check that rejects comments | `[]` |
 | `timeout_secs` | whole seconds, at least 1 | 30 for `static`, 600 for `full` |
 | `needs` | names of the setups to run first | `[]` |
 | `workflow` | what an `acceptance` check exercises, in words; not allowed on other kinds | required for `acceptance` |
@@ -77,7 +78,10 @@ Add one demonstration row for setup reuse. Run `agstd hook pre-commit` with a st
 
    | Rule | Break (staged with `git add`) | Entry point and expected refusal |
    |---|---|---|
-   | Pin | set `.agstd-version` to `v0.0.9` | `agstd check --staged`: exit 2, `.agstd-version pins v0.0.9 but this is agstd v0.1.0` |
+   | Comments, where a check is marked | add a plain comment to a source file | the marked check fails through the hook or `agstd verify` |
+   | Documentation-only | change a Markdown file a test reads so the test fails, alone in a commit | `agstd verify <base>` fails on the test instead of skipping it |
+   | Merge hook | `git rm .githooks/pre-merge-commit` | `agstd check`: `fail: .githooks/pre-merge-commit: missing; agstd init writes it` |
+   | Pin | set `.agstd-version` to `v0.0.9` | `agstd check --staged`: exit 2, `.agstd-version pins v0.0.9 but this is agstd v0.2.0` |
    | Size, lines | add an 801-line text file | `agstd check --staged`: exit 1, `fail: <path>: 801 lines, limit 800` |
    | Size, `AGENTS.md` | pad `AGENTS.md` to 8,193 bytes | exit 1, `fail: AGENTS.md: 8193 bytes, limit 8192` |
    | Link to rules | replace the link in `AGENTS.md` with a bare path | exit 1, `fail: AGENTS.md: no Markdown link to docs/agstd.md` |

@@ -1,0 +1,9 @@
+description = "release-0-2-0 Behaviour 3 and 5: a change to enforces is `changed check`, one to test_reads is `changed paths.test_reads`, with no suffix."
+args = ["loosening", "base"]
+exit = 0
+stdout = '''
+loosening (1 item):
+- [rule_change] modified agstd.toml (effect=known): changed check `lint`; changed `paths.test_reads`
+'''
+changes = []
+

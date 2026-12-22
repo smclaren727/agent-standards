@@ -2,6 +2,7 @@ description = "S7: slot files and Git read the original staged blob despite pare
 args = ["hook", "pre-commit"]
 exit = 0
 stdout = '''
+warn: comments: no check enforces this module
 check: ok
 run lint: pass (unconfined)
 hook: ok

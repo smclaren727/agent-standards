@@ -2,6 +2,7 @@ description = "C.12 S4: a setup runs at most once per agstd run, before the firs
 args = ["hook", "pre-commit"]
 exit = 0
 stdout = '''
+warn: comments: no check enforces this module
 check: ok
 run one: pass (unconfined)
 run two: pass (unconfined)

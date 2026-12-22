@@ -47,7 +47,7 @@ pub(super) fn check(file: &str, opts: &Options) -> Result<i32> {
     if stored != result_digest(&r)? {
         return Err("wrong result digest".into());
     }
-    if valid(&r).is_none() {
+    if valid(&r, opts.offline).is_none() {
         return Err("malformed or contradictory verification result".into());
     }
     if r["status"] != "pass" {
@@ -66,6 +66,7 @@ fn matches_checkout(r: &Value, opts: &Options) -> bool {
     let mut live = json!({});
     if r["agstd_version"] != VERSION
         || inspect(opts, &mut live, None, &mut lane::Reasons::default()) != Ok("pass")
+        || live["coverage_claim"] != r["coverage_claim"]
         || live["candidate"] != r["candidate"]
         || live["test_first_evidence"] != r["test_first_evidence"]
     {
@@ -81,7 +82,24 @@ fn matches_checkout(r: &Value, opts: &Options) -> bool {
         })
 }
 
-fn valid(r: &Value) -> Option<()> {
+fn recorded_pin(r: &Value) -> Option<&str> {
+    let inventory = &r["loosening"];
+    if inventory["base"] != r["candidate"]["base_sha"] || inventory["base"].is_null() {
+        return None;
+    }
+    let item = inventory["items"]
+        .as_array()?
+        .iter()
+        .find(|i| i["path"] == crate::PIN)?;
+    let (old, new) = item["summary"]
+        .as_str()?
+        .strip_prefix("pin ")?
+        .split_once(" -> ")?;
+    (new == r["agstd_version"]
+        && crate::pattern!(r"^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$").is_match(old))
+    .then_some(old)
+}
+fn valid(r: &Value, offline: bool) -> Option<()> {
     let version = r["agstd_version"].as_str()?;
     let status = r["status"].as_str()?;
     let env = &r["environment"];
@@ -93,17 +111,30 @@ fn valid(r: &Value) -> Option<()> {
         .map(Value::as_str)
         .collect::<Option<Vec<_>>>()?;
     r["exceptions"].as_array()?;
-    let mut prompts_ok = true;
-    for entry in r["prompts_used"].as_array()? {
-        prompts_ok &= prompt(entry.as_str()?)?.1 == version;
-    }
+    let checks = r["checks"].as_array()?;
+    let docs = r["coverage_claim"] == "docs_only";
+    let skipped = checks.iter().any(|c| c["status"] == "skipped");
+    let expected_claim = if status == "pass" && (docs || skipped) {
+        "docs_only"
+    } else {
+        coverage(status)
+    };
     if r["schema"] != SCHEMA
         || env["hooks"]["proves_hooks_ran"] != false
-        || r["coverage_claim"] != coverage(status)
+        || r.get("agstd_build").is_some_and(|v| !v.is_string())
+        || r["coverage_claim"] != expected_claim
+        || (docs || skipped)
+            && checks
+                .iter()
+                .any(|c| (c["group"] == "full") != (c["status"] == "skipped"))
     {
         return None;
     }
-    let checks = r["checks"].as_array()?;
+    let prompts = r["prompts_used"]
+        .as_array()?
+        .iter()
+        .map(|p| Some(prompt(p.as_str()?)?.1))
+        .collect::<Option<Vec<_>>>()?;
     let candidate = r.get("candidate")?;
     let headers = r.get("commit_headers")?;
     let evidence = r.get("test_first_evidence")?;
@@ -162,8 +193,19 @@ fn valid(r: &Value) -> Option<()> {
     {
         return None;
     }
+    let checkout = base
+        .as_str()
+        .filter(|_| !offline)
+        .and_then(|b| View::tree(Path::new("."), b).ok());
+    let pin = match checkout {
+        Some(view) => view.pin(false).ok(),
+        None => recorded_pin(r).map(str::to_owned),
+    };
+    let prompts_ok = prompts
+        .into_iter()
+        .all(|rev| rev == version || Some(rev) == pin.as_deref());
     let header_ok = header_status(headers, c)?;
-    let lane_ok = lane::consistent(evidence, base.as_str(), version).ok()?;
+    let lane_ok = lane::consistent(evidence, base.as_str(), version, pin.as_deref()).ok()?;
     if ancestor == false {
         return (checks.is_empty() && status == "fail").then_some(());
     }
@@ -260,6 +302,19 @@ fn check_status(entry: &Value, presence: bool) -> Option<&str> {
         || !matches!(entry.get("confinement")?, Value::Null | Value::String(_))
         || !(exit.is_null() || exit.is_i64())
     {
+        return None;
+    }
+    if status == "skipped" {
+        return (entry["group"] == "full"
+            && entry["skip_reason"] == "docs_only"
+            && entry["duration_ms"] == 0
+            && exit.is_null()
+            && report.is_null()
+            && entry["error"].is_null()
+            && entry["confinement"].is_null())
+        .then_some("pass");
+    }
+    if entry.get("skip_reason").is_some() {
         return None;
     }
     if kind == "suite" && status == "pass" && report.is_null() {

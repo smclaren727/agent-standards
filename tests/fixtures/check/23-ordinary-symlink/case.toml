@@ -2,6 +2,7 @@ description = "Surface 2 symlinks: an ordinary tracked symlink is not counted, e
 args = ["check", "--staged"]
 exit = 0
 stdout = '''
+warn: comments: no check enforces this module
 check: ok
 '''
 changes = []

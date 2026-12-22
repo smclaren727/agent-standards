@@ -2,6 +2,7 @@ description = "C.12 S2: a declared tool that is not on PATH is incomplete before
 args = ["hook", "pre-commit"]
 exit = 2
 stdout = '''
+warn: comments: no check enforces this module
 check: ok
 run lint: incomplete: setup 'deps': tool 'agstd-fixture-no-such-tool' not found
 hook: 1 failed

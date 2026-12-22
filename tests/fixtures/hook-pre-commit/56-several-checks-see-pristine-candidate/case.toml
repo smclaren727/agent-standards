@@ -2,6 +2,7 @@ description = "Settled 2/C.12 S7: check 1 edits a tracked file and adds a stray 
 args = ["hook", "pre-commit"]
 exit = 0
 stdout = '''
+warn: comments: no check enforces this module
 check: ok
 run dirty: pass (unconfined)
 run view: pass (unconfined)

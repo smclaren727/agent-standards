@@ -3,10 +3,10 @@ args = ["loosening", "base"]
 exit = 0
 stdout = '''
 loosening (5 items):
-- [policy_doc_change] modified AGENTS.md (effect=unknown): policy document modified
-- [policy_doc_change] modified docs/conventions.md (effect=unknown): policy document modified
-- [policy_doc_change] added docs/new.md (effect=unknown): policy document added
-- [policy_doc_change] modified docs/style.md (effect=unknown): policy document modified
+- [policy_doc_change] modified AGENTS.md (effect=unknown): policy document modified, +1 -1
+- [policy_doc_change] modified docs/conventions.md (effect=unknown): policy document modified, +1 -1
+- [policy_doc_change] added docs/new.md (effect=unknown): policy document added, +1 -0
+- [policy_doc_change] modified docs/style.md (effect=unknown): policy document modified, +1 -1
 - [rule_change] modified agstd.toml (effect=known): changed `paths.rule_docs`
 '''
 changes = []

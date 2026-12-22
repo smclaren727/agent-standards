@@ -1,0 +1,11 @@
+description = "release-0-2-0 Amendment 2: a saved failing documentation-only result is well formed with claim none: not a full pass."
+program = "sh"
+args = ["../run.sh", "{{base}}"]
+exit = 0
+stdout = '''
+check-result: not a full pass
+checkout exit 1
+check-result: not a full pass
+offline exit 1
+'''
+changes = []

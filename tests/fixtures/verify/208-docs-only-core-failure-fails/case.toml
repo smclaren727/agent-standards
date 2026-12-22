@@ -1,0 +1,15 @@
+description = "release-0-2-0 Documentation-only (failure): a failing core rule keeps its status and claim."
+program = "sh"
+args = ["../run.sh", "{{base}}"]
+exit = 0
+stdout = '''
+exit 1
+status fail claim none
+check core fail
+check lint pass
+check tests skipped skip_reason=docs_only duration_ms=0 exit_code=null confinement=null suite_report=null error=null
+check suite_presence pass
+check acceptance_presence pass
+err: verify: fail: check core: BACKLOG.md: no '## Deferred' heading
+'''
+changes = []

@@ -14,7 +14,9 @@ stdout_json = '''
       "old_path": null,
       "change": "modified",
       "effect": "known",
-      "summary": "removed check `web-lint`"
+      "summary": "removed check `web-lint`",
+      "added": 0,
+      "removed": 7
     },
     {
       "category": "script_change",
@@ -22,7 +24,9 @@ stdout_json = '''
       "old_path": null,
       "change": "deleted",
       "effect": "unknown",
-      "summary": "check script deleted"
+      "summary": "check script deleted, +0 -1",
+      "added": 0,
+      "removed": 1
     }
   ]
 }

@@ -1,6 +1,7 @@
 trunk = "main"
 
 [paths]
+test_reads = ["src/docs/**"]
 size_exempt = ["tests/fixtures/changelog/18-month-over-800-lines/expected.md"]
 cache_dirs = ["target", ".agstd-cargo-home/.global-cache"]
 

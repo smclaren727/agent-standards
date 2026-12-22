@@ -1,0 +1,7 @@
+description = "release-0-2-0 Failure cases, Pin: the hook refuses a staged v0.1.0 pin and runs nothing."
+args = ["hook", "pre-commit"]
+exit = 2
+stderr = '''
+agstd: error: .agstd-version pins v0.1.0 but this is agstd v0.2.0
+'''
+changes = []

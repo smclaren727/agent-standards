@@ -3,6 +3,7 @@ program = "git"
 args = ["commit", "-q", "-m", "feat: add big"]
 exit = 1
 stderr_prefix = '''
+warn: comments: no check enforces this module
 fail: src/big.txt: 801 lines, limit 800
 check: 1 failed
 run lint: pass (unconfined)

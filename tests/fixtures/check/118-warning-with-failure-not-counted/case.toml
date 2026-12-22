@@ -1,9 +1,10 @@
-description = "init-adopt: the warning does not count toward check: <n> failed and does not change the exit code: one real failure, one warning."
+description = "init-adopt: a warning does not count toward check: <n> failed: two failures, the missing merge hook among them (release-0-2-0 Behaviour 6), and one warning."
 args = ["check", "--staged"]
 exit = 1
 stdout = '''
-warn: .githooks/pre-merge-commit: missing; agstd init writes it
+warn: comments: no check enforces this module
+fail: .githooks/pre-merge-commit: missing; agstd init writes it
 fail: AGENTS.md: missing
-check: 1 failed
+check: 2 failed
 '''
 changes = []

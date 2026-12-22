@@ -1,0 +1,11 @@
+description = "release-0-2-0 Failure cases, Pin: upgrade --sync-rules names `run agstd upgrade`; a malformed pin is reported before any comparison."
+program = "sh"
+args = ["../run.sh"]
+exit = 0
+stdout = '''
+agstd: error: .agstd-version pins v0.1.0 but this is agstd v0.2.0; run agstd upgrade
+exit 2
+agstd: error: .agstd-version is malformed
+exit 2
+'''
+changes = []

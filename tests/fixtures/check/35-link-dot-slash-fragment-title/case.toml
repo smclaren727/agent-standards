@@ -2,6 +2,7 @@ description = "B6: ./ prefix, a fragment and a title pass."
 args = ["check", "--staged"]
 exit = 0
 stdout = '''
+warn: comments: no check enforces this module
 check: ok
 '''
 changes = []

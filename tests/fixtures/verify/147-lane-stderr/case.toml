@@ -6,7 +6,8 @@ stderr_prefix = "agstd: error: "
 stdout_json = '''
 {
   "schema": "agstd-verify-result/v1",
-  "agstd_version": "v0.1.0",
+  "agstd_version": "v0.2.0",
+  "agstd_build": "unknown",
   "status": "incomplete",
   "coverage_claim": "none",
   "error": {
@@ -23,6 +24,6 @@ stdout_json = '''
   "test_first_evidence": null
 }
 '''
-stdout_json_ignore = ["/checks/*/duration_ms", "/result_digest", "/environment", "/exceptions", "/prompts_used", "/test_first_evidence", "/candidate", "/commit_headers", "/loosening", "/checks"]
+stdout_json_ignore = ["/agstd_build", "/checks/*/duration_ms", "/result_digest", "/environment", "/exceptions", "/prompts_used", "/test_first_evidence", "/candidate", "/commit_headers", "/loosening", "/checks"]
 check_result_digest = true
 changes = []

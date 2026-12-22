@@ -2,6 +2,7 @@ description = "C.1 paths are bytes: an unrelated index entry whose name is not v
 args = ["check", "--staged"]
 exit = 0
 stdout = '''
+warn: comments: no check enforces this module
 check: ok
 '''
 changes = []

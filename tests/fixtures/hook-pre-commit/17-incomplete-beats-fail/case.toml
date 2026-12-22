@@ -2,6 +2,7 @@ description = "C.13 exit order: with a failed and an incomplete check, 2 wins; h
 args = ["hook", "pre-commit"]
 exit = 2
 stdout = '''
+warn: comments: no check enforces this module
 check: ok
 run bad: fail, exit 1 (unconfined)
 run tool: incomplete: agstd-fixture-no-such-tool: not found

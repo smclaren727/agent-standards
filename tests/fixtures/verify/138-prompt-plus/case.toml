@@ -1,5 +1,5 @@
 description = "C.14: a skill id and revision may contain plus signs in the flag."
-args = ["verify", "{{base0}}", "--prompt-rev", "lane@v0.1.0+skill:local+tool@1.2.0+build5"]
+args = ["verify", "{{base0}}", "--prompt-rev", "lane@v0.2.0+skill:local+tool@1.2.0+build5"]
 exit = 0
 stderr = '''
 executed 2 passed 2 failed 0
@@ -7,7 +7,8 @@ executed 2 passed 2 failed 0
 stdout_json = '''
 {
   "schema": "agstd-verify-result/v1",
-  "agstd_version": "v0.1.0",
+  "agstd_version": "v0.2.0",
+  "agstd_build": "unknown",
   "status": "pass",
   "coverage_claim": "full",
   "error": null,
@@ -120,7 +121,7 @@ stdout_json = '''
   "loosening": null,
   "exceptions": [],
   "prompts_used": [
-    "lane@v0.1.0+skill:local+tool@1.2.0+build5"
+    "lane@v0.2.0+skill:local+tool@1.2.0+build5"
   ],
   "test_first_evidence": {
     "schema": "agstd-lane-evidence/v1",
@@ -189,11 +190,11 @@ stdout_json = '''
       ]
     },
     "prompts_used": [
-      "lane@v0.1.0+skill:local+tool@1.2.0+build5"
+      "lane@v0.2.0+skill:local+tool@1.2.0+build5"
     ]
   }
 }
 '''
-stdout_json_ignore = ["/checks/*/duration_ms", "/result_digest", "/environment/host", "/environment/tool_versions/git", "/loosening", "/exceptions", "/test_first_evidence/attempts/*/test_patch"]
+stdout_json_ignore = ["/agstd_build", "/checks/*/duration_ms", "/result_digest", "/environment/host", "/environment/tool_versions/git", "/loosening", "/exceptions", "/test_first_evidence/attempts/*/test_patch"]
 check_result_digest = true
 changes = []

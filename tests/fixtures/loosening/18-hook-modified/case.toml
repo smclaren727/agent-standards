@@ -3,6 +3,6 @@ args = ["loosening", "base"]
 exit = 0
 stdout = '''
 loosening (1 item):
-- [rule_change] modified .githooks/pre-commit (effect=unknown): hook modified
+- [rule_change] modified .githooks/pre-commit (effect=unknown): hook modified, +1 -0
 '''
 changes = []

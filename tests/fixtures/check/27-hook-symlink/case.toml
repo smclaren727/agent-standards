@@ -2,6 +2,7 @@ description = "B4: a symlink at a hook path fails."
 args = ["check", "--staged"]
 exit = 1
 stdout = '''
+warn: comments: no check enforces this module
 fail: .githooks/pre-commit: is a symlink
 check: 1 failed
 '''

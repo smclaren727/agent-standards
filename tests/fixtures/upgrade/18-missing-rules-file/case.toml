@@ -2,7 +2,7 @@ description = "C.10: a missing rules file is written."
 args = ["upgrade"]
 exit = 0
 stdout = '''
-pin already v0.1.0
+pin already v0.2.0
 wrote docs/agstd.md
 '''
 changes = ["docs/agstd.md"]

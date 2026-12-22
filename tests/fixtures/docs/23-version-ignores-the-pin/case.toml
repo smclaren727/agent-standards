@@ -1,0 +1,10 @@
+description = "release-0-2-0 AC1: --version in a repository pinned at v0.1.0 still prints the one line."
+program = "sh"
+args = ["../run.sh"]
+exit = 0
+stdout = '''
+exit 0
+lines 1
+matching 1
+'''
+changes = []

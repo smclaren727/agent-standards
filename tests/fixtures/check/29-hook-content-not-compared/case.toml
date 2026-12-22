@@ -2,6 +2,7 @@ description = "U2: a hook with project content passes; contents are never compar
 args = ["check"]
 exit = 0
 stdout = '''
+warn: comments: no check enforces this module
 check: ok
 '''
 changes = []

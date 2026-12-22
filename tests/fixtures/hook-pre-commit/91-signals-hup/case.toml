@@ -2,6 +2,6 @@ description = "S8: SIGHUP kills the grandchild and cleans up"
 program = "sh"
 args = ["-c", 'exec python3 ../signals.py "$@"', "sh", "hup", "hook"]
 exit = 130
-stdout = "check: ok\n"
+stdout = "warn: comments: no check enforces this module\ncheck: ok\n"
 stderr = ""
 changes = []

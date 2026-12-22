@@ -1,63 +1,77 @@
-description = "adopter-messages AC7: the merge hook on disk but not tracked gives the not-tracked warn: line and exit 0; a directory or nothing at its path keeps the missing line."
+description = "adopter-messages AC7: the merge hook on disk but not tracked gives the not-tracked fail: line and exit 1; a directory or nothing at its path gives the missing line (release-0-2-0 Behaviour 6)."
 program = "sh"
 args = ["../run.sh"]
 exit = 0
 stdout = '''
 # file
 $ agstd check
-exit 0
-out: warn: .githooks/pre-merge-commit: not tracked; run git add :/.githooks/pre-merge-commit
-out: check: ok
+exit 1
+out: warn: comments: no check enforces this module
+out: fail: .githooks/pre-merge-commit: not tracked; run git add :/.githooks/pre-merge-commit
+out: check: 1 failed
 $ agstd check --staged
-exit 0
-out: warn: .githooks/pre-merge-commit: not tracked; run git add :/.githooks/pre-merge-commit
-out: check: ok
+exit 1
+out: warn: comments: no check enforces this module
+out: fail: .githooks/pre-merge-commit: not tracked; run git add :/.githooks/pre-merge-commit
+out: check: 1 failed
 $ agstd hook pre-commit
-exit 0
-out: warn: .githooks/pre-merge-commit: not tracked; run git add :/.githooks/pre-merge-commit
-out: check: ok
-out: hook: ok
+exit 1
+out: warn: comments: no check enforces this module
+out: fail: .githooks/pre-merge-commit: not tracked; run git add :/.githooks/pre-merge-commit
+out: check: 1 failed
+out: note: 1 unstaged or untracked paths were not checked; see git status
+out: hook: 1 failed
 # symlink
 $ agstd check
-exit 0
-out: warn: .githooks/pre-merge-commit: not tracked; run git add :/.githooks/pre-merge-commit
-out: check: ok
+exit 1
+out: warn: comments: no check enforces this module
+out: fail: .githooks/pre-merge-commit: not tracked; run git add :/.githooks/pre-merge-commit
+out: check: 1 failed
 $ agstd check --staged
-exit 0
-out: warn: .githooks/pre-merge-commit: not tracked; run git add :/.githooks/pre-merge-commit
-out: check: ok
+exit 1
+out: warn: comments: no check enforces this module
+out: fail: .githooks/pre-merge-commit: not tracked; run git add :/.githooks/pre-merge-commit
+out: check: 1 failed
 $ agstd hook pre-commit
-exit 0
-out: warn: .githooks/pre-merge-commit: not tracked; run git add :/.githooks/pre-merge-commit
-out: check: ok
-out: hook: ok
+exit 1
+out: warn: comments: no check enforces this module
+out: fail: .githooks/pre-merge-commit: not tracked; run git add :/.githooks/pre-merge-commit
+out: check: 1 failed
+out: note: 1 unstaged or untracked paths were not checked; see git status
+out: hook: 1 failed
 # directory
 $ agstd check
-exit 0
-out: warn: .githooks/pre-merge-commit: missing; agstd init writes it
-out: check: ok
+exit 1
+out: warn: comments: no check enforces this module
+out: fail: .githooks/pre-merge-commit: missing; agstd init writes it
+out: check: 1 failed
 $ agstd check --staged
-exit 0
-out: warn: .githooks/pre-merge-commit: missing; agstd init writes it
-out: check: ok
+exit 1
+out: warn: comments: no check enforces this module
+out: fail: .githooks/pre-merge-commit: missing; agstd init writes it
+out: check: 1 failed
 $ agstd hook pre-commit
-exit 0
-out: warn: .githooks/pre-merge-commit: missing; agstd init writes it
-out: check: ok
-out: hook: ok
+exit 1
+out: warn: comments: no check enforces this module
+out: fail: .githooks/pre-merge-commit: missing; agstd init writes it
+out: check: 1 failed
+out: hook: 1 failed
 # absent
 $ agstd check
-exit 0
-out: warn: .githooks/pre-merge-commit: missing; agstd init writes it
-out: check: ok
+exit 1
+out: warn: comments: no check enforces this module
+out: fail: .githooks/pre-merge-commit: missing; agstd init writes it
+out: check: 1 failed
 $ agstd check --staged
-exit 0
-out: warn: .githooks/pre-merge-commit: missing; agstd init writes it
-out: check: ok
+exit 1
+out: warn: comments: no check enforces this module
+out: fail: .githooks/pre-merge-commit: missing; agstd init writes it
+out: check: 1 failed
 $ agstd hook pre-commit
-exit 0
-out: warn: .githooks/pre-merge-commit: missing; agstd init writes it
-out: check: ok
-out: hook: ok
+exit 1
+out: warn: comments: no check enforces this module
+out: fail: .githooks/pre-merge-commit: missing; agstd init writes it
+out: check: 1 failed
+out: hook: 1 failed
 '''
 changes = []

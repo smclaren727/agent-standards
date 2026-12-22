@@ -1,0 +1,23 @@
+description = "release-0-2-0 AC18: absent from the index, check and check --staged fail with the missing line; on disk and untracked, the not tracked line."
+program = "sh"
+args = ["../run.sh"]
+exit = 0
+stdout = '''
+warn: comments: no check enforces this module
+fail: .githooks/pre-merge-commit: missing; agstd init writes it
+check: 1 failed
+exit 1
+warn: comments: no check enforces this module
+fail: .githooks/pre-merge-commit: missing; agstd init writes it
+check: 1 failed
+exit 1
+warn: comments: no check enforces this module
+fail: .githooks/pre-merge-commit: not tracked; run git add :/.githooks/pre-merge-commit
+check: 1 failed
+exit 1
+warn: comments: no check enforces this module
+fail: .githooks/pre-merge-commit: not tracked; run git add :/.githooks/pre-merge-commit
+check: 1 failed
+exit 1
+'''
+changes = []

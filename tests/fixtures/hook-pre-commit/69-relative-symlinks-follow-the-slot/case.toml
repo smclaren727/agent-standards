@@ -2,6 +2,7 @@ description = "Slot sync: relative symlinks (to a file and to a directory) resol
 args = ["hook", "pre-commit"]
 exit = 0
 stdout = '''
+warn: comments: no check enforces this module
 check: ok
 run show: pass (unconfined)
 hook: ok

@@ -2,6 +2,7 @@ description = "C.4 and C.5: after init in an empty repo and staging, check --sta
 args = ["check", "--staged"]
 exit = 0
 stdout = '''
+warn: comments: no check enforces this module
 check: ok
 '''
 changes = []

@@ -3,6 +3,6 @@ args = ["loosening", "base"]
 exit = 0
 stdout = '''
 loosening (1 item):
-- [rule_change] modified .agstd-version (effect=known): pin v0.0.9 -> v0.1.0
+- [rule_change] modified .agstd-version (effect=known): pin v0.0.9 -> v0.2.0
 '''
 changes = []

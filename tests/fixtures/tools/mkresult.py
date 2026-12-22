@@ -100,7 +100,8 @@ def build(repo, base, root, kind, pr_title):
     git_version = git(repo, "--version").split()[2]
     result = {
         "schema": "agstd-verify-result/v1",
-        "agstd_version": "v0.1.0",
+        "agstd_version": "v0.2.0",
+        "agstd_build": "unknown",
         "status": "pass",
         "coverage_claim": "full",
         "error": None,

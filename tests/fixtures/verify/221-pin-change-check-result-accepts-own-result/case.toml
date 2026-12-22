@@ -1,0 +1,13 @@
+description = "release-0-2-0 Behaviour 2: --check-result accepts the result agstd saved for a range that changes the pin, against a checkout and with --offline."
+program = "sh"
+args = ["../run.sh", "{{base0}}"]
+exit = 0
+stdout = '''
+verify exit 0
+saved lane@v0.1.0
+check-result: ok
+checkout exit 0
+check-result: ok
+offline exit 0
+'''
+changes = []

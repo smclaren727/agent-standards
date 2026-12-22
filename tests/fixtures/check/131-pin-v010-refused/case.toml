@@ -1,0 +1,7 @@
+description = "release-0-2-0 AC3: with the pin at v0.1.0, check exits 2 with the mismatch message."
+args = ["check"]
+exit = 2
+stderr = '''
+agstd: error: .agstd-version pins v0.1.0 but this is agstd v0.2.0
+'''
+changes = []

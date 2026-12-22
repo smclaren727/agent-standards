@@ -2,6 +2,6 @@ description = "C.6: a staged wrong pin is exit 2 even when the working tree is r
 args = ["hook", "commit-msg", "../msg"]
 exit = 2
 stderr = '''
-agstd: error: .agstd-version pins v0.0.9 but this is agstd v0.1.0
+agstd: error: .agstd-version pins v0.0.9 but this is agstd v0.2.0
 '''
 changes = []

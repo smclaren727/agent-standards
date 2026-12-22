@@ -2,6 +2,7 @@ description = "Surface 1: all ten staged in a repo with no commit yet: exit 0."
 args = ["check", "--staged"]
 exit = 0
 stdout = '''
+warn: comments: no check enforces this module
 check: ok
 '''
 changes = []

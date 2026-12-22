@@ -2,6 +2,7 @@ description = "C.12 S7: inside the slot HEAD and the branch are the parent's, `g
 args = ["hook", "pre-commit"]
 exit = 0
 stdout = '''
+warn: comments: no check enforces this module
 check: ok
 run view: pass (unconfined)
 hook: ok

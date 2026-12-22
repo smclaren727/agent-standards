@@ -2,6 +2,6 @@ description = "S8: a background sleep left in the check's own process group dies
 program = "sh"
 args = ["-c", "exec python3 ../driver.py drive group"]
 exit = 0
-stdout = "check: ok\nrun lint: pass (unconfined)\nhook: ok\nexit 0\nsilent\ngone\n"
+stdout = "warn: comments: no check enforces this module\ncheck: ok\nrun lint: pass (unconfined)\nhook: ok\nexit 0\nsilent\ngone\n"
 stderr = ""
 changes = []

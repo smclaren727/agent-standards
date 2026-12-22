@@ -1,0 +1,11 @@
+description = "release-0-2-0 AC4 (Behaviour 2): the pin is compared as major, minor, patch numbers, not as text."
+program = "sh"
+args = ["../run.sh"]
+exit = 0
+stdout = '''
+upgraded v0.1.9 -> v0.2.0
+downgraded v0.2.1 -> v0.2.0
+downgraded v1.0.0 -> v0.2.0
+agstd: error: .agstd-version is malformed
+'''
+changes = []

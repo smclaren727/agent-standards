@@ -1,0 +1,15 @@
+description = "release-0-2-0 AC6: --prompt-rev lane@v0.0.9 fails, the message naming the candidate's pin."
+program = "sh"
+args = ["../run.sh", "{{base}}", "--prompt-rev", "lane@v0.0.9"]
+exit = 0
+stdout = '''
+exit 1
+status fail claim none
+check core pass
+check lint pass
+check tests pass
+check suite_presence pass
+check acceptance_presence pass
+err: verify: fail: prompt revision lane@v0.0.9: v0.0.9 differs from the pin v0.2.0
+'''
+changes = ["../ran"]

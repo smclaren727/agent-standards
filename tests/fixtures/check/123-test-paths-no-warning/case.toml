@@ -6,22 +6,27 @@ stdout = '''
 # ["Tests/**"]
 $ agstd check
 exit 0
+out: warn: comments: no check enforces this module
 out: check: ok
 # []
 $ agstd check
 exit 0
+out: warn: comments: no check enforces this module
 out: check: ok
 # ["nothing/**", "Tests/**"]
 $ agstd check
 exit 0
+out: warn: comments: no check enforces this module
 out: check: ok
 # no suite check
 $ agstd check
 exit 0
+out: warn: comments: no check enforces this module
 out: check: ok
 # no checks
 $ agstd check
 exit 0
+out: warn: comments: no check enforces this module
 out: check: ok
 '''
 changes = []

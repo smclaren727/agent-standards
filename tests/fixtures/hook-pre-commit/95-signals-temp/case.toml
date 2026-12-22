@@ -2,6 +2,6 @@ description = "S11: remove only old idle snapshot directories"
 program = "sh"
 args = ["-c", 'exec python3 ../signals.py "$@"', "sh", "temp", "hook"]
 exit = 0
-stdout = "check: ok\nrun quiet: pass (unconfined)\nhook: ok\n"
+stdout = "warn: comments: no check enforces this module\ncheck: ok\nrun quiet: pass (unconfined)\nhook: ok\n"
 stderr = "slot removed: SLOTS/.tmpold (stale temp)\n"
 changes = []

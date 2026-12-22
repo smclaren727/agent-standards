@@ -1,0 +1,16 @@
+description = "release-0-2-0 Failure cases, Constraint: an adopter at v0.1.0 runs upgrade, init, stages the hook, and check --staged exits 0 with only warnings."
+program = "sh"
+args = ["../run.sh"]
+exit = 0
+stdout = '''
+upgraded v0.1.0 -> v0.2.0
+wrote docs/agstd.md
+wrote .agstd-version
+next: run agstd init to add .githooks/pre-merge-commit
+exit 0
+init exit 0
+warn: comments: no check enforces this module
+check: ok
+exit 0
+'''
+changes = [".agstd-version", "docs/agstd.md", ".githooks/pre-merge-commit", ":index"]

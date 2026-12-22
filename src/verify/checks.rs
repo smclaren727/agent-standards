@@ -32,6 +32,7 @@ pub fn run(
     view: &View,
     cfg: &Config,
     head: &str,
+    docs_only: bool,
     tree: &OnceCell<Result<Tree>>,
 ) -> Result<Vec<Value>> {
     let mut checks = declarations(cfg);
@@ -59,6 +60,11 @@ pub fn run(
             return Err("interrupted".into());
         }
         let check = &cfg.checks[name];
+        if docs_only && entry["group"] == "full" {
+            entry["status"] = json!("skipped");
+            entry["skip_reason"] = json!("docs_only");
+            continue;
+        }
         let required = field(check, "host");
         if !host_matches(required, &host) {
             issue(

@@ -29,6 +29,6 @@ What the build could not show. Each item needs a test or a measurement before it
 - **The slot cleanup**: no fixture runs it under `verify`, or a removal that fails.
 - **The comment pass** did not cover about 970 fixture files.
 - **The cause of the `changelog/18-month-over-800-lines` failures** (`fatal: could not parse HEAD` in its setup, and `history of 'main' is incomplete`). The first is consistent with Git's background maintenance losing the newest commit: under load the setup failed 1 of 12 runs with maintenance on and 0 of 12 with it off, and in the failed repository that commit was in no pack and no loose object remained. The fixtures now turn maintenance off. No failure was caught with tracing on, and the second error was not reproduced. The validator also took over four minutes in the runs that failed on 2026-12-21; in parallel parts it now takes about 84 seconds. If either error returns, the cause is something else.
-- **`upgrade` midway**: the old binary's results partway through an upgrade; only one version existed.
+- **`upgrade` midway**: the old binary's results partway through an upgrade are untested. No fixture runs two versions of the binary.
 - **Fixture review depth**: about 198 of the original 218 fixture cases were checked by one reader only (the agreement test covered 20), and the 34 cases added in review rounds were written by one writer and checked only by running them.
 - **The setup-demo table**: only its `docs/agstd.md` rows were run, not the `[[checks]]` rows; the third cold read's fixes to the docs topics were not re-read.

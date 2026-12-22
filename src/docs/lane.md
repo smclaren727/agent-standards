@@ -49,12 +49,12 @@ Use this to build an approved spec so that the tests come from the spec, not fro
         "failure_summary": "<test id>: expected <x>, got <y>"}],
       "candidate_comparison": {"final_patch_sha256": "", "matches_last_attempt": true,
         "post_failure_test_changes": [{"path": "", "reason": ""}]},
-      "prompts_used": ["lane@v0.1.0"]
+      "prompts_used": ["lane@v0.2.0"]
     }
     ```
 
 14. Check every commit. In `../<repo>-base`, for each sha in `git rev-list --reverse <original_base_sha>..HEAD` (run in your checkout), run `git checkout --detach <sha>` and the full test command. Put each sha with its exit code in the change description under "Commit runs". A nonzero exit means the branch must be rewritten before handover; ask the owner how. Then run `git worktree remove ../<repo>-base`.
-15. Run `agstd verify <base>` on the final commit and put its result in the change description. Add `--prompt-rev <topic>@<version>` for each prompt you used. It checks the committed evidence file and runs every check in `agstd.toml`. If it does not pass, fix the cause; never report the change as verified.
+15. Run `agstd verify <base>` on the final commit and put its result in the change description. Add `--prompt-rev <topic>@<version>` for each prompt you used. It checks the committed evidence file and runs every check in `agstd.toml`. A prompt revision's version must be the pin, or the pin at `<base>` when the branch changes it. If it does not pass, fix the cause; never report the change as verified.
 
 ## Who records what in parallel mode
 

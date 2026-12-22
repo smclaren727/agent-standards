@@ -1,0 +1,11 @@
+description = "release-0-2-0 AC5 (Behaviour 2): --sync-rules prints the next: line too."
+args = ["upgrade", "--sync-rules"]
+exit = 0
+stdout = '''
+wrote docs/agstd.md
+next: run agstd init to add .githooks/pre-merge-commit
+'''
+changes = ["docs/agstd.md"]
+
+[files]
+"docs/agstd.md" = "@pack/starter/tree/docs/agstd.md"

@@ -16,7 +16,7 @@ use config::Config;
 use git::View;
 use std::{env, fs};
 type Result<T> = std::result::Result<T, String>;
-const VERSION: &str = "v0.1.0";
+const VERSION: &str = concat!("v", env!("CARGO_PKG_VERSION"));
 const PIN: &str = ".agstd-version";
 const RULES: &str = "docs/agstd.md";
 const CONFIG: &str = "agstd.toml";
@@ -58,7 +58,7 @@ fn run(args: &[&str]) -> Result<i32> {
             return Ok(0);
         }
         ["--version"] => {
-            println!("agstd {VERSION}");
+            println!("agstd {VERSION} ({})", env!("AGSTD_BUILD"));
             return Ok(0);
         }
         ["docs", rest @ ..] => return docs::run(rest),

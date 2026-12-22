@@ -3,11 +3,13 @@ program = "sh"
 args = ["../run.sh"]
 exit = 0
 stdout = '''
+warn: comments: no check enforces this module
 check: ok
 run t: fail, timed out after 1 s (unconfined)
 run view: pass (unconfined)
 hook: 1 failed
 exit 1
+warn: comments: no check enforces this module
 check: ok
 run t: pass (unconfined)
 run view: pass (unconfined)

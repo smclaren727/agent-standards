@@ -2,6 +2,7 @@ description = "C.13 H2: with GIT_INDEX_FILE set, the 801-line file staged only i
 args = ["hook", "pre-commit"]
 exit = 1
 stdout = '''
+warn: comments: no check enforces this module
 fail: src/big.txt: 801 lines, limit 800
 check: 1 failed
 run lint: pass (unconfined)

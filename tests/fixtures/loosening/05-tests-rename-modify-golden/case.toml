@@ -3,8 +3,8 @@ args = ["loosening", "base"]
 exit = 0
 stdout = '''
 loosening (3 items):
-- [test_change] modified golden/out.txt (effect=unknown): test file modified
-- [test_change] renamed tests/a_test.py -> tests/b_test.py (effect=unknown): test file renamed
-- [test_change] added tests/c_test.py (effect=unknown): test file added
+- [test_change] modified golden/out.txt (effect=unknown): test file modified, +1 -1
+- [test_change] renamed tests/a_test.py -> tests/b_test.py (effect=known): test file renamed, content identical
+- [test_change] added tests/c_test.py (effect=known): test file added, +2 -0
 '''
 changes = []

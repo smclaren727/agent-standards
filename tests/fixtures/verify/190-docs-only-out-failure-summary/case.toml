@@ -1,0 +1,8 @@
+description = "release-0-2-0 AC8 (failure): a documentation-only range that fails prints the reason line and `verify: fail`."
+args = ["verify", "{{base}}", "--out", "../out.json"]
+exit = 1
+stderr = '''
+verify: fail: check lint: exit 1
+verify: fail
+'''
+changes = ["../out.json"]

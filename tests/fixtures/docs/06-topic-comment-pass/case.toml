@@ -3,7 +3,7 @@ args = ["docs", "comment-pass"]
 cwd = "plain"
 exit = 0
 stdout_prefix = '''
-agstd-prompt: comment-pass @ v0.1.0
+agstd-prompt: comment-pass @ v0.2.0
 
 '''
 changes = []

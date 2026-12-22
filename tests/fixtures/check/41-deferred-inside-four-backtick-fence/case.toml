@@ -2,6 +2,7 @@ description = "Surface 2 fences: four backticks hold an inner three-backtick fen
 args = ["check", "--staged"]
 exit = 1
 stdout = '''
+warn: comments: no check enforces this module
 fail: BACKLOG.md: no '## Deferred' heading
 check: 1 failed
 '''

@@ -1,0 +1,21 @@
+description = "release-0-2-0 AC20: every topic's first line ends @ v0.2.0."
+program = "sh"
+args = ["../run.sh"]
+cwd = "plain"
+exit = 0
+stdout = '''
+agstd-prompt: rules @ v0.2.0
+agstd-prompt: records @ v0.2.0
+agstd-prompt: setup-demo @ v0.2.0
+agstd-prompt: comment-pass @ v0.2.0
+agstd-prompt: arch-map @ v0.2.0
+agstd-prompt: planning @ v0.2.0
+agstd-prompt: plan-to-spec @ v0.2.0
+agstd-prompt: lane @ v0.2.0
+agstd-prompt: brief-builder @ v0.2.0
+agstd-prompt: brief-tester @ v0.2.0
+agstd-prompt: hardening @ v0.2.0
+agstd-prompt: design @ v0.2.0
+agstd-prompt: traps @ v0.2.0
+'''
+changes = []

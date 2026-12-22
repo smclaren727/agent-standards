@@ -56,7 +56,7 @@ esac
         config.write("\n[limits]\nmax_file_lines = 500\n")
     shutil.copyfile(Path(os.environ["FIXTURE_PACK"]) / "rules/lowered-500-lines.md", "docs/agstd.md")
     git("add", "-A")
-    assert check(1) == b"fail: sample: 501 lines, limit 500\ncheck: 1 failed\n"
+    assert check(1) == b"warn: comments: no check enforces this module\nfail: sample: 501 lines, limit 500\ncheck: 1 failed\n"
     assert oid not in log.read_bytes()
     with open("sample", "ab") as sample:
         sample.write(b"\0")

@@ -2,6 +2,7 @@ description = "C.5 view: a tracked record deleted from the working tree is absen
 args = ["check"]
 exit = 1
 stdout = '''
+warn: comments: no check enforces this module
 fail: ROADMAP.md: missing
 check: 1 failed
 '''

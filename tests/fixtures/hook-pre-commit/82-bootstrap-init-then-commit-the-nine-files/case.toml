@@ -19,6 +19,7 @@ commit exit 0
 chore: adopt agstd
 '''
 stderr = '''
+warn: comments: no check enforces this module
 check: ok
 hook: ok
 '''

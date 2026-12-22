@@ -1,0 +1,9 @@
+description = "init-adopt AC20 (check side): check --staged fails while the merge hook is not in the index (release-0-2-0 Behaviour 6)."
+args = ["check", "--staged"]
+exit = 1
+stdout = '''
+warn: comments: no check enforces this module
+fail: .githooks/pre-merge-commit: not tracked; run git add :/.githooks/pre-merge-commit
+check: 1 failed
+'''
+changes = []

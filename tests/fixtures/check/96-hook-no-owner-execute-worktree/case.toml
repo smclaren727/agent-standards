@@ -2,6 +2,7 @@ description = "C.5 view: in the working-tree view executable means the owner exe
 args = ["check"]
 exit = 1
 stdout = '''
+warn: comments: no check enforces this module
 fail: .githooks/commit-msg: not executable
 check: 1 failed
 '''

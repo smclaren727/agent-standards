@@ -52,7 +52,7 @@ def build(d):
                 {"path": "tests/greet.sh", "reason": "Added an assertion on the exit status."},
             ],
         },
-        "prompts_used": ["lane@v0.1.0"],
+        "prompts_used": ["lane@v0.2.0"],
     }
 
 
@@ -96,7 +96,7 @@ def mut_inconsistent(name, e, d):
     elif name == "post-changes-wrong":
         cc["post_failure_test_changes"] = cc["post_failure_test_changes"][1:]
     elif name == "prompt-version":
-        e["prompts_used"] = ["lane@v0.2.0"]
+        e["prompts_used"] = ["lane@v0.3.0"]
     else:
         return False
     return True
@@ -137,9 +137,9 @@ def main():
     else:
         e = build(d)
         if mutation == "adapted":
-            e["prompts_used"] = ["lane@v0.1.0+skill:local@r3"]
+            e["prompts_used"] = ["lane@v0.2.0+skill:local@r3"]
         elif mutation == "plus":
-            e["prompts_used"] = ["lane@v0.1.0+skill:local+tool@1.2.0+build5"]
+            e["prompts_used"] = ["lane@v0.2.0+skill:local+tool@1.2.0+build5"]
         elif mutation != "none" and not (mut_inconsistent(mutation, e, d) or mut_malformed(mutation, e)):
             sys.exit(f"unhandled mutation {mutation}")
         text = json.dumps(e, indent=2, ensure_ascii=False) + "\n"

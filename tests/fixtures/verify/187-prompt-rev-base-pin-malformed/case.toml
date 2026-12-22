@@ -1,0 +1,15 @@
+description = "release-0-2-0 AC6 (failure): a base whose .agstd-version is malformed gives no second pin."
+program = "sh"
+args = ["../run.sh", "{{base}}", "--prompt-rev", "lane@v0.1.0", "--prompt-rev", "comment-pass@v0.2.0"]
+exit = 0
+stdout = '''
+exit 1
+status fail claim none
+check core pass
+check lint pass
+check tests pass
+check suite_presence pass
+check acceptance_presence pass
+err: verify: fail: prompt revision lane@v0.1.0: v0.1.0 differs from the pin v0.2.0
+'''
+changes = ["../ran"]

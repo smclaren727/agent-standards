@@ -136,7 +136,12 @@ impl<'a> Evidence<'a> {
         None
     }
 
-    fn local_rule(&self, base: Option<&str>, version: &str) -> Option<(u8, String)> {
+    fn local_rule(
+        &self,
+        base: Option<&str>,
+        version: &str,
+        old: Option<&str>,
+    ) -> Option<(u8, String)> {
         if base.is_some_and(|b| self.current_base_sha != b) {
             return Some((3, "current_base_sha is not the base".into()));
         }
@@ -152,7 +157,10 @@ impl<'a> Evidence<'a> {
         }
         self.prompts_used
             .iter()
-            .find(|p| super::prompt(p).unwrap().1 != version)
+            .find(|p| {
+                let v = super::prompt(p).unwrap().1;
+                v != version && Some(v) != old
+            })
             .map(|rev| {
                 (
                     18,
@@ -357,7 +365,12 @@ fn replay(
     Ok(actual == expected)
 }
 
-pub fn consistent(value: &Value, base: Option<&str>, version: &str) -> Result<bool> {
+pub fn consistent(
+    value: &Value,
+    base: Option<&str>,
+    version: &str,
+    old: Option<&str>,
+) -> Result<bool> {
     match value["mode"].as_str() {
         Some("not_applicable")
             if matches!(
@@ -368,12 +381,15 @@ pub fn consistent(value: &Value, base: Option<&str>, version: &str) -> Result<bo
             Ok(true)
         }
         Some("undeclared") => Ok(false),
-        _ => Ok(Evidence::parse(value)?.local_rule(base, version).is_none()),
+        _ => Ok(Evidence::parse(value)?
+            .local_rule(base, version, old)
+            .is_none()),
     }
 }
 
 #[derive(Default)]
 pub(super) struct Reasons {
+    pub(super) base_pin: Option<String>,
     pub(super) missing: Vec<(String, String)>,
     pub(super) inconsistent: Vec<(String, String)>,
 }
@@ -383,13 +399,13 @@ pub fn evaluate(
     cfg: &Config,
     head: &str,
     base: Option<&str>,
+    changes: &[git::Change],
     reasons: &mut Reasons,
 ) -> Result<(Value, &'static str)> {
     let na = |reason: &str| (json!({"mode":"not_applicable","reason":reason}), "pass");
     if cfg.off.contains_key("workflow_lane") {
         return Ok(na("workflow_lane_disabled"));
     }
-    let changes = git::lane_changes(base, head)?;
     if changes
         .iter()
         .all(|c| c.path.as_bytes().starts_with(b"docs/"))
@@ -439,7 +455,7 @@ pub fn evaluate(
                 &empty
             }
         };
-        let local = evidence.local_rule(Some(base), VERSION);
+        let local = evidence.local_rule(Some(base), VERSION, reasons.base_pin.as_deref());
         let before = local.as_ref().map_or(u8::MAX, |(n, _)| *n);
         let git = evidence.git_rule(
             view.root,

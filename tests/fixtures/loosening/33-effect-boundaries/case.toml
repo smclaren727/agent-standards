@@ -1,0 +1,13 @@
+description = "release-0-2-0 Behaviour 4 boundaries: empty and binary files, a mode change, an identical rename of a golden file and of a hook."
+args = ["loosening", "base"]
+exit = 0
+stdout = '''
+loosening (6 items):
+- [rule_change] renamed .githooks/pre-push -> .githooks/post-merge (effect=unknown): hook renamed, +0 -0
+- [test_change] renamed golden/a -> golden/b (effect=known): test file renamed, content identical
+- [test_change] modified tests/blob.bin (effect=unknown): test file modified, binary
+- [test_change] deleted tests/dead.bin (effect=known): test file deleted, binary
+- [test_change] added tests/empty.rs (effect=known): test file added, +0 -0
+- [test_change] modified tests/mode.sh (effect=unknown): test file modified, +0 -0
+'''
+changes = []

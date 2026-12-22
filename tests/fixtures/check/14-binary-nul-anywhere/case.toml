@@ -2,6 +2,7 @@ description = "Surface 2 size: a NUL byte anywhere, here after 2,000 lines, make
 args = ["check", "--staged"]
 exit = 0
 stdout = '''
+warn: comments: no check enforces this module
 check: ok
 '''
 changes = []

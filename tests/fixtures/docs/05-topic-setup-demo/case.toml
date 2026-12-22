@@ -3,7 +3,7 @@ args = ["docs", "setup-demo"]
 cwd = "plain"
 exit = 0
 stdout_prefix = '''
-agstd-prompt: setup-demo @ v0.1.0
+agstd-prompt: setup-demo @ v0.2.0
 
 '''
 changes = []

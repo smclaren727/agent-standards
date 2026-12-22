@@ -1,0 +1,19 @@
+description = "release-0-2-0 Behaviour 2: that saved result with its prompts_used entry at a third version, v0.0.9, and its digest recomputed is malformed or contradictory, both ways."
+program = "sh"
+args = ["../run.sh", "{{base0}}"]
+exit = 0
+stdout = '''
+verify exit 0
+saved lane@v0.1.0
+# v0.1.0
+check-result: ok
+checkout exit 0
+check-result: ok
+offline exit 0
+# v0.0.9
+agstd: error: malformed or contradictory verification result
+checkout exit 2
+agstd: error: malformed or contradictory verification result
+offline exit 2
+'''
+changes = []

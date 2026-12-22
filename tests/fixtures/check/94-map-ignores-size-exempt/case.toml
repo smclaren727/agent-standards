@@ -3,6 +3,7 @@ args = ["check", "--staged"]
 exit = 1
 stdout = '''
 exception: paths.size_exempt for ARCHITECTURE.md since 2026-12-01: Map kept whole.
+warn: comments: no check enforces this module
 fail: ARCHITECTURE.md: 300 lines, limit 200
 check: 1 failed
 '''

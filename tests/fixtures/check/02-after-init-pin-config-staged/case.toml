@@ -1,15 +1,16 @@
-description = "Surface 1: pin and config staged, the other seven required files missing, and the merge hook missing as a warning from the index: exit 1, each listed."
+description = "Surface 1: pin and config staged, the other eight required files, the merge hook among them, missing from the index: exit 1, each listed."
 args = ["check", "--staged"]
 exit = 1
 stdout = '''
-warn: .githooks/pre-merge-commit: not tracked; run git add :/.githooks/pre-merge-commit
+warn: comments: no check enforces this module
 fail: .githooks/commit-msg: not tracked; run git add :/.githooks/commit-msg
 fail: .githooks/pre-commit: not tracked; run git add :/.githooks/pre-commit
+fail: .githooks/pre-merge-commit: not tracked; run git add :/.githooks/pre-merge-commit
 fail: AGENTS.md: not tracked; run git add :/AGENTS.md
 fail: BACKLOG.md: not tracked; run git add :/BACKLOG.md
 fail: GLOSSARY.md: not tracked; run git add :/GLOSSARY.md
 fail: ROADMAP.md: not tracked; run git add :/ROADMAP.md
 fail: docs/agstd.md: not tracked; run git add :/docs/agstd.md
-check: 7 failed
+check: 8 failed
 '''
 changes = []

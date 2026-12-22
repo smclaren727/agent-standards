@@ -1,0 +1,10 @@
+description = "release-0-2-0 AC15: a deleted test file and a binary one added are known; a renamed and edited one is unknown with counts."
+args = ["loosening", "base"]
+exit = 0
+stdout = '''
+loosening (3 items):
+- [test_change] renamed tests/before.rs -> tests/after.rs (effect=unknown): test file renamed, +1 -1
+- [test_change] added tests/data.bin (effect=known): test file added, binary
+- [test_change] deleted tests/gone.rs (effect=known): test file deleted, +0 -5
+'''
+changes = []

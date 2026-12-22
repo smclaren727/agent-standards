@@ -2,6 +2,7 @@ description = "Surface 2: likely duplicates warn and never fail; any case; root 
 args = ["check", "--staged"]
 exit = 0
 stdout = '''
+warn: comments: no check enforces this module
 warn: CHANGELOG.md: likely duplicate of a root record
 warn: TODO.md: likely duplicate of a root record
 warn: concepts.md: likely duplicate of a root record

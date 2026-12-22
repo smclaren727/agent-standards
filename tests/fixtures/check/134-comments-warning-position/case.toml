@@ -1,0 +1,11 @@
+description = "release-0-2-0 AC16 (Behaviour 5): the warning follows the test_paths warning and precedes path lines, and is not counted."
+args = ["check", "--staged"]
+exit = 1
+stdout = '''
+warn: paths.test_paths matches no tracked file; agstd loosening will not list test changes
+warn: comments: no check enforces this module
+warn: TODO.md: likely duplicate of a root record
+fail: ROADMAP.md: missing
+check: 1 failed
+'''
+changes = []

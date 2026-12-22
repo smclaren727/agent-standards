@@ -3,6 +3,7 @@ args = ["check", "--staged"]
 exit = 1
 stdout = '''
 disabled: module arch_map since 2026-12-02: Fixture.
+warn: comments: no check enforces this module
 fail: docs/agstd.md: differs from the generated rules; run agstd upgrade --sync-rules
 check: 1 failed
 '''

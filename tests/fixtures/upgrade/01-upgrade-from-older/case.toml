@@ -2,7 +2,7 @@ description = "C.10: rules then pin are written; both end as this version's."
 args = ["upgrade"]
 exit = 0
 stdout = '''
-upgraded v0.0.9 -> v0.1.0
+upgraded v0.0.9 -> v0.2.0
 wrote docs/agstd.md
 wrote .agstd-version
 '''

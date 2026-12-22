@@ -7,7 +7,8 @@ executed 1 passed 1 failed 0
 stdout_json = '''
 {
   "schema": "agstd-verify-result/v1",
-  "agstd_version": "v0.1.0",
+  "agstd_version": "v0.2.0",
+  "agstd_build": "unknown",
   "status": "pass",
   "coverage_claim": "full",
   "error": null,
@@ -120,6 +121,6 @@ stdout_json = '''
   }
 }
 '''
-stdout_json_ignore = ["/checks/*/duration_ms", "/result_digest", "/environment/host", "/environment/tool_versions/git", "/loosening", "/exceptions", "/test_first_evidence/attempts/*/test_patch"]
+stdout_json_ignore = ["/agstd_build", "/checks/*/duration_ms", "/result_digest", "/environment/host", "/environment/tool_versions/git", "/loosening", "/exceptions", "/test_first_evidence/attempts/*/test_patch"]
 check_result_digest = true
 changes = []

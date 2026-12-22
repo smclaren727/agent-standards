@@ -2,6 +2,7 @@ description = "Settled and G2: a lowered limit needs no exception and applies ev
 args = ["check", "--staged"]
 exit = 1
 stdout = '''
+warn: comments: no check enforces this module
 fail: src/b.txt: 501 lines, limit 500
 check: 1 failed
 '''

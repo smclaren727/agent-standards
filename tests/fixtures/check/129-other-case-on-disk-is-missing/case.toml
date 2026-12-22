@@ -5,17 +5,19 @@ exit = 0
 stdout = '''
 $ agstd check
 exit 1
-out: warn: .githooks/pre-merge-commit: missing; agstd init writes it
+out: warn: comments: no check enforces this module
+out: fail: .githooks/pre-merge-commit: missing; agstd init writes it
 out: fail: AGENTS.md: missing
 out: fail: ROADMAP.md: missing
 out: fail: docs/agstd.md: missing
-out: check: 3 failed
+out: check: 4 failed
 $ agstd check --staged
 exit 1
-out: warn: .githooks/pre-merge-commit: missing; agstd init writes it
+out: warn: comments: no check enforces this module
+out: fail: .githooks/pre-merge-commit: missing; agstd init writes it
 out: fail: AGENTS.md: missing
 out: fail: ROADMAP.md: missing
 out: fail: docs/agstd.md: missing
-out: check: 3 failed
+out: check: 4 failed
 '''
 changes = []

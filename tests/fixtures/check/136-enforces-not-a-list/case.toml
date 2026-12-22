@@ -1,0 +1,7 @@
+description = "release-0-2-0 AC17: enforces = \"comments\" exits 2 with `check 'lint': invalid enforces`."
+args = ["check"]
+exit = 2
+stderr = '''
+agstd: error: agstd.toml: check 'lint': invalid enforces
+'''
+changes = []

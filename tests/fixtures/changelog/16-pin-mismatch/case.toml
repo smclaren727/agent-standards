@@ -2,6 +2,6 @@ description = "C.8: the pin is read from HEAD."
 args = ["changelog"]
 exit = 2
 stderr = '''
-agstd: error: .agstd-version pins v0.0.9 but this is agstd v0.1.0
+agstd: error: .agstd-version pins v0.0.9 but this is agstd v0.2.0
 '''
 changes = []

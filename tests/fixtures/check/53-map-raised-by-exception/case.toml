@@ -3,6 +3,7 @@ args = ["check", "--staged"]
 exit = 0
 stdout = '''
 exception: limits.max_arch_lines for ARCHITECTURE.md since 2026-12-01: Split planned.
+warn: comments: no check enforces this module
 check: ok
 '''
 changes = []

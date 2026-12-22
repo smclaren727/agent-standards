@@ -285,6 +285,7 @@ fn checks(
                 "host",
                 "timeout_secs",
                 "workflow",
+                "enforces",
                 "outside_inputs",
                 "needs",
             ],
@@ -312,6 +313,15 @@ fn checks(
             return Err(error("empty cmd"));
         }
         let mut item = row.clone();
+        if let Some(value) = item.remove("enforces") {
+            let list = strings(&value).map_err(|_| error("invalid enforces"))?;
+            if let Some(other) = list.iter().find(|s| *s != "comments") {
+                return Err(error(&format!("unknown module '{other}' in enforces")));
+            }
+            if !list.is_empty() {
+                item.insert("enforces".into(), Value::Array(vec!["comments".into()]));
+            }
+        }
         for (k, v) in [("dir", "."), ("host", "any"), ("workflow", "")] {
             if item.entry(k).or_insert(v.into()).as_str().is_none() {
                 return Err(error("expected string"));
@@ -434,6 +444,7 @@ impl Config {
         let names = [
             "test_paths",
             "golden_paths",
+            "test_reads",
             "rule_docs",
             "size_exempt",
             "tool_configs",

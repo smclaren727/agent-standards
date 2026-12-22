@@ -1,0 +1,3 @@
+source "$FIXTURE_PACK/tools/lib.sh"
+fx_starter_commit
+printf 'v0.0.9\n' > .agstd-version

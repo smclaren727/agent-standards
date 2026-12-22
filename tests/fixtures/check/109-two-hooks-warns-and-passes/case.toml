@@ -1,8 +1,0 @@
-description = "init-adopt AC8: a repo adopted with two hooks: check exits 0 and warns the merge hook is missing before check: ok."
-args = ["check"]
-exit = 0
-stdout = '''
-warn: .githooks/pre-merge-commit: missing; agstd init writes it
-check: ok
-'''
-changes = []

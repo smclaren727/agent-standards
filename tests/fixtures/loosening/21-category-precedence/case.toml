@@ -3,6 +3,6 @@ args = ["loosening", "base"]
 exit = 0
 stdout = '''
 loosening (1 item):
-- [test_change] modified tests/pyproject.toml (effect=unknown): test file modified
+- [test_change] modified tests/pyproject.toml (effect=unknown): test file modified, +1 -1
 '''
 changes = []

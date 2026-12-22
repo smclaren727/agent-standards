@@ -3,7 +3,7 @@ args = ["docs", "plan-to-spec"]
 cwd = "plain"
 exit = 0
 stdout_prefix = '''
-agstd-prompt: plan-to-spec @ v0.1.0
+agstd-prompt: plan-to-spec @ v0.2.0
 
 '''
 changes = []

@@ -5,7 +5,8 @@ stderr_prefix = 'verify: fail: check tests: '
 stdout_json = '''
 {
   "schema": "agstd-verify-result/v1",
-  "agstd_version": "v0.1.0",
+  "agstd_version": "v0.2.0",
+  "agstd_build": "unknown",
   "status": "fail",
   "coverage_claim": "none",
   "error": null,
@@ -118,6 +119,6 @@ stdout_json = '''
   }
 }
 '''
-stdout_json_ignore = ["/checks/*/duration_ms", "/result_digest", "/environment/host", "/environment/tool_versions/git", "/loosening", "/exceptions", "/prompts_used", "/checks/*/error"]
+stdout_json_ignore = ["/agstd_build", "/checks/*/duration_ms", "/result_digest", "/environment/host", "/environment/tool_versions/git", "/loosening", "/exceptions", "/prompts_used", "/checks/*/error"]
 check_result_digest = true
 changes = []

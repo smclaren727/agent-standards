@@ -162,7 +162,7 @@ pub fn run(args: &[&str]) -> Result<i32> {
     process::enable_subreaper();
     let git_version = git(&["--version"]).unwrap_or_default();
     let mut result = json!({
-        "schema":SCHEMA,"agstd_version":VERSION,"candidate":null,"error":null,
+        "schema":SCHEMA,"agstd_version":VERSION,"agstd_build":env!("AGSTD_BUILD"),"candidate":null,"error":null,
         "environment":{"host":checks::host(),"hooks":{"proves_hooks_ran":false},
             "outside_inputs":[],"tool_versions":{"git":git_version.split_whitespace().nth(2)}},
         "checks":[],"commit_headers":null,"loosening":null,"exceptions":[],
@@ -190,10 +190,13 @@ pub fn run(args: &[&str]) -> Result<i32> {
         }
     };
     result["status"] = json!(status);
-    result["coverage_claim"] = json!(coverage(status));
+    let docs = status == "pass" && result["coverage_claim"] == "docs_only";
+    if !docs {
+        result["coverage_claim"] = json!(coverage(status));
+    }
     result["result_digest"] = json!(saved::result_digest(&result)?);
     let text = serde_json::to_string_pretty(&result).unwrap();
-    publish(out, &text, status, process::interrupted)
+    publish(out, &text, status, docs, process::interrupted)
 }
 
 fn line(text: &str) -> String {
@@ -223,7 +226,7 @@ fn print_reasons(opts: &Options, result: &Value, reasons: lane::Reasons) {
     }
     for check in result["checks"].as_array().unwrap() {
         let status = check["status"].as_str().unwrap();
-        if status == "pass" {
+        if matches!(status, "pass" | "skipped") {
             continue;
         }
         let name = line(check["name"].as_str().unwrap());
@@ -271,7 +274,8 @@ fn print_reasons(opts: &Options, result: &Value, reasons: lane::Reasons) {
     }
     let mut mismatches = opts.prompts.iter().filter_map(|rev| {
         let (_, version) = prompt(rev)?;
-        (version != VERSION).then_some((rev, version))
+        (version != VERSION && Some(version) != reasons.base_pin.as_deref())
+            .then_some((rev, version))
     });
     if let Some((rev, version)) = mismatches.next() {
         let _ = writeln!(
@@ -300,6 +304,7 @@ fn publish(
     out: Option<PathBuf>,
     text: &str,
     status: &str,
+    docs: bool,
     interrupted: impl FnOnce() -> bool,
 ) -> Result<i32> {
     if let Some(path) = out {
@@ -311,7 +316,8 @@ fn publish(
             return Ok(130);
         }
         temp.persist(path).map_err(|e| e.to_string())?;
-        eprintln!("verify: {status}");
+        let suffix = if docs { " (documentation only)" } else { "" };
+        eprintln!("verify: {status}{suffix}");
     } else {
         if interrupted() {
             eprintln!("agstd: interrupted");
@@ -352,6 +358,15 @@ fn worst<'a>(parts: impl Iterator<Item = &'a str>) -> &'static str {
 type Stop = (&'static str, String);
 fn history(message: String) -> Stop {
     ("history", message)
+}
+fn docs_only(cfg: &Config, changes: &[git::Change]) -> bool {
+    !changes.is_empty()
+        && changes.iter().all(|c| {
+            c.path.as_bytes().ends_with(b".md")
+                && !["test_paths", "golden_paths", "test_reads"]
+                    .iter()
+                    .any(|k| cfg.matches(k, &c.path))
+        })
 }
 fn inspect(
     opts: &Options,
@@ -420,10 +435,17 @@ fn inspect(
         result["test_first_evidence"] = json!({"mode":"not_applicable","reason":"no_spec_build"});
         return Ok("fail");
     }
-    let (evidence, lane_status) = lane::evaluate(&view, &cfg, &head, base.as_deref(), reasons)
-        .map_err(|e| ("evidence", e))?;
+    let changes = git::lane_changes(base.as_deref(), &head).map_err(history)?;
+    let docs = docs_only(&cfg, &changes);
+    result["coverage_claim"] = json!(if docs { "docs_only" } else { "full" });
+    reasons.base_pin = base
+        .as_deref()
+        .and_then(|b| View::tree(&root, b).ok()?.pin(false).ok());
+    let (evidence, lane_status) =
+        lane::evaluate(&view, &cfg, &head, base.as_deref(), &changes, reasons)
+            .map_err(|e| ("evidence", e))?;
     let checks = if let Some(slot) = tree_slot {
-        checks::run(&view, &cfg, &head, slot).map_err(history)?
+        checks::run(&view, &cfg, &head, docs, slot).map_err(history)?
     } else {
         checks::declarations(&cfg)
     };
@@ -432,11 +454,9 @@ fn inspect(
     } else {
         "pass"
     };
-    let prompt_status = if opts
-        .prompts
-        .iter()
-        .all(|p| prompt(p).is_some_and(|(_, v)| v == VERSION))
-    {
+    let prompt_status = if opts.prompts.iter().all(|p| {
+        prompt(p).is_some_and(|(_, v)| v == VERSION || Some(v) == reasons.base_pin.as_deref())
+    }) {
         "pass"
     } else {
         "fail"
@@ -504,7 +524,7 @@ mod tests {
         let dir = tempfile::tempdir().unwrap();
         let path = dir.path().join("result");
         fs::write(&path, "previous").unwrap();
-        let code = publish(Some(path.clone()), "new", "pass", || {
+        let code = publish(Some(path.clone()), "new", "pass", false, || {
             assert_eq!(fs::read_dir(dir.path()).unwrap().count(), 2);
             true
         })
@@ -512,7 +532,7 @@ mod tests {
         assert_eq!(code, 130);
         assert_eq!(fs::read_to_string(path).unwrap(), "previous");
         assert_eq!(fs::read_dir(dir.path()).unwrap().count(), 1);
-        assert_eq!(publish(None, "new", "pass", || true).unwrap(), 130);
+        assert_eq!(publish(None, "new", "pass", false, || true).unwrap(), 130);
     }
 
     #[test]

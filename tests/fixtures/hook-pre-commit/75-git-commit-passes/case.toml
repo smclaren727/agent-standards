@@ -3,6 +3,7 @@ program = "git"
 args = ["commit", "-q", "-m", "feat: add a"]
 exit = 0
 stderr_prefix = '''
+warn: comments: no check enforces this module
 check: ok
 run lint: pass (unconfined)
 hook: ok

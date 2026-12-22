@@ -1,0 +1,8 @@
+description = "release-0-2-0 AC4: upgrade from v0.2.0 prints `pin already v0.2.0`."
+args = ["upgrade"]
+exit = 0
+stdout = '''
+pin already v0.2.0
+nothing to write
+'''
+changes = []

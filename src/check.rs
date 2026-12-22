@@ -184,6 +184,10 @@ pub fn diagnostics(view: &View, cfg: &Config) -> Result<(Vec<String>, Vec<String
     {
         output.push("warn: paths.test_paths matches no tracked file; agstd loosening will not list test changes".into());
     }
+    if !cfg.off.contains_key("comments") && !cfg.checks.values().any(|c| c.contains_key("enforces"))
+    {
+        output.push("warn: comments: no check enforces this module".into());
+    }
     let mut paths: std::collections::BTreeSet<_> = view
         .files
         .keys()
@@ -199,7 +203,7 @@ pub fn diagnostics(view: &View, cfg: &Config) -> Result<(Vec<String>, Vec<String
         let Some(entry) = view.files.get(key) else {
             if path == ".githooks/pre-merge-commit" {
                 let reason = view.missing(key, "missing; agstd init writes it");
-                output.push(format!("warn: {path}: {reason}"));
+                errors.push(format!("{path}: {reason}"));
             } else {
                 errors.push(format!("{path}: {}", view.missing(key, "missing")));
             }

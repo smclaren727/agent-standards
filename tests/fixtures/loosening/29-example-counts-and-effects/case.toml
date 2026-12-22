@@ -1,0 +1,11 @@
+description = "release-0-2-0 AC14: the Behaviour 4 example, in C.7's order (category, path, change)."
+args = ["loosening", "base"]
+exit = 0
+stdout = '''
+loosening (4 items):
+- [rule_change] modified .githooks/pre-commit (effect=unknown): hook modified, +1 -1
+- [test_change] renamed tests/a.rs -> tests/b.rs (effect=known): test file renamed, content identical
+- [test_change] added tests/new.rs (effect=known): test file added, +210 -0
+- [test_change] modified tests/old.rs (effect=unknown): test file modified, +12 -3
+'''
+changes = []

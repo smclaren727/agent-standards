@@ -1,0 +1,11 @@
+description = "release-0-2-0 AC13: claim docs_only with a full check not skipped is malformed or contradictory."
+program = "sh"
+args = ["../run.sh", "{{base}}"]
+exit = 0
+stdout = '''
+agstd: error: malformed or contradictory verification result
+checkout exit 2
+agstd: error: malformed or contradictory verification result
+offline exit 2
+'''
+changes = []

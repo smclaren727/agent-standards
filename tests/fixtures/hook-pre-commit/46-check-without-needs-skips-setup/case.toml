@@ -2,6 +2,7 @@ description = "C.12: a check with no `needs` runs without any setup, which does 
 args = ["hook", "pre-commit"]
 exit = 0
 stdout = '''
+warn: comments: no check enforces this module
 check: ok
 run lint: pass (unconfined)
 hook: ok

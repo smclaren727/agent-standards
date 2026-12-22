@@ -4,7 +4,8 @@ exit = 0
 stdout_json = '''
 {
   "schema": "agstd-verify-result/v1",
-  "agstd_version": "v0.1.0",
+  "agstd_version": "v0.2.0",
+  "agstd_build": "unknown",
   "status": "pass",
   "coverage_claim": "full",
   "error": null,
@@ -100,8 +101,10 @@ stdout_json = '''
         "path": "tests/a_test.rs",
         "old_path": null,
         "change": "added",
-        "effect": "unknown",
-        "summary": "test file added"
+        "effect": "known",
+        "summary": "test file added, +1 -0",
+        "added": 1,
+        "removed": 0
       }
     ]
   },
@@ -113,6 +116,6 @@ stdout_json = '''
   }
 }
 '''
-stdout_json_ignore = ["/checks/*/duration_ms", "/result_digest", "/environment/host", "/environment/tool_versions/git", "/exceptions", "/prompts_used"]
+stdout_json_ignore = ["/agstd_build", "/checks/*/duration_ms", "/result_digest", "/environment/host", "/environment/tool_versions/git", "/exceptions", "/prompts_used"]
 check_result_digest = true
 changes = []

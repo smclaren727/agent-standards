@@ -2,6 +2,7 @@ description = "C.13 H1: a check that exits 3 is `fail, exit 3`, exit 1; its outp
 args = ["hook", "pre-commit"]
 exit = 1
 stdout = '''
+warn: comments: no check enforces this module
 check: ok
 run lint: fail, exit 3 (unconfined)
 hook: 1 failed

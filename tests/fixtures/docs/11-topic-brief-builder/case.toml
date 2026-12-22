@@ -3,7 +3,7 @@ args = ["docs", "brief-builder"]
 cwd = "plain"
 exit = 0
 stdout_prefix = '''
-agstd-prompt: brief-builder @ v0.1.0
+agstd-prompt: brief-builder @ v0.2.0
 
 '''
 changes = []

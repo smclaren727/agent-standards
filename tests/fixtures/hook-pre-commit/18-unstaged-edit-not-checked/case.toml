@@ -2,6 +2,7 @@ description = "Settled 2/C.13: an unstaged edit that would break the check is no
 args = ["hook", "pre-commit"]
 exit = 0
 stdout = '''
+warn: comments: no check enforces this module
 check: ok
 run nobad: pass (unconfined)
 hook: ok

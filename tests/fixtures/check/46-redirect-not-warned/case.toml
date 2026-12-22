@@ -2,6 +2,7 @@ description = "B5: a short redirect with a link to the real record is not warned
 args = ["check", "--staged"]
 exit = 0
 stdout = '''
+warn: comments: no check enforces this module
 check: ok
 '''
 changes = []

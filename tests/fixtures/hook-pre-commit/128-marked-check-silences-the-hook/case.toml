@@ -1,0 +1,9 @@
+description = "release-0-2-0 AC16: with a check marked enforces = comments the hook prints no warning."
+args = ["hook", "pre-commit"]
+exit = 0
+stdout = '''
+check: ok
+run lint: pass (unconfined)
+hook: ok
+'''
+changes = []

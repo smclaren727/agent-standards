@@ -2,6 +2,7 @@ description = "C.13: a skipped check changes no count or exit; the one failure g
 args = ["hook", "pre-commit"]
 exit = 1
 stdout = '''
+warn: comments: no check enforces this module
 check: ok
 run far: skipped: needs host {{other_host}}, this is {{this_host}}
 run bad: fail, exit 1 (unconfined)

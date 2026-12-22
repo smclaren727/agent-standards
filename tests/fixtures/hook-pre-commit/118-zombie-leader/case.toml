@@ -2,6 +2,6 @@ description = "S8: kill a zombie leader whose other thread still runs on Linux; 
 program = "sh"
 args = ["-c", "exec python3 ../driver.py drive zombie"]
 exit = 0
-stdout = "check: ok\nrun lint: pass (unconfined)\nhook: ok\nexit 0\nreported\ngone\n"
+stdout = "warn: comments: no check enforces this module\ncheck: ok\nrun lint: pass (unconfined)\nhook: ok\nexit 0\nreported\ngone\n"
 stderr = ""
 changes = []

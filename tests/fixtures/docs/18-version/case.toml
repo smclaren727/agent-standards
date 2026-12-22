@@ -1,8 +1,18 @@
-description = "B1: --version."
-args = ["--version"]
+description = "B1, release-0-2-0 AC1: --version prints one line, `agstd v0.2.0 (<build id>)`, and exits 0."
+program = "sh"
+args = ["-c", '''
+agstd --version >../v 2>../e
+echo "exit $?"
+echo "lines $(wc -l < ../v | tr -d ' ')"
+echo "matching $(grep -Ecx 'agstd v0\.2\.0 \(([0-9a-f]{12}(-modified)?|unknown)\)' ../v)"
+cat ../e
+rm ../v ../e
+''']
 cwd = "plain"
 exit = 0
 stdout = '''
-agstd v0.1.0
+exit 0
+lines 1
+matching 1
 '''
 changes = []

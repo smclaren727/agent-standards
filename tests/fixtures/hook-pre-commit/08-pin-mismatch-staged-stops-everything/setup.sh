@@ -20,5 +20,5 @@ no_acceptance_reason = ""
 EOT
 git add -A
 fx_commit base 2026-12-02T09:00:00+00:00 'chore: configure checks'
-printf 'v0.2.0\n' > .agstd-version
+printf 'v0.3.0\n' > .agstd-version
 git add .agstd-version

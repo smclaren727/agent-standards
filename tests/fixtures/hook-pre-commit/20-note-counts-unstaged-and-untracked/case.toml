@@ -2,6 +2,7 @@ description = "C.13 H1.3: the note counts one unstaged edit and two untracked fi
 args = ["hook", "pre-commit"]
 exit = 1
 stdout = '''
+warn: comments: no check enforces this module
 check: ok
 run nobad: fail, exit 1 (unconfined)
 note: 3 unstaged or untracked paths were not checked; see git status

@@ -3,7 +3,7 @@ args = ["docs", "arch-map"]
 cwd = "plain"
 exit = 0
 stdout_prefix = '''
-agstd-prompt: arch-map @ v0.1.0
+agstd-prompt: arch-map @ v0.2.0
 
 '''
 changes = []

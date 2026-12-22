@@ -2,7 +2,7 @@ description = "C.10: nothing differs."
 args = ["upgrade"]
 exit = 0
 stdout = '''
-pin already v0.1.0
+pin already v0.2.0
 nothing to write
 '''
 changes = []

@@ -2,6 +2,7 @@ description = "C.13 H1.3: the note also follows an incomplete line."
 args = ["hook", "pre-commit"]
 exit = 2
 stdout = '''
+warn: comments: no check enforces this module
 check: ok
 run tool: incomplete: agstd-fixture-no-such-tool: not found
 note: 1 unstaged or untracked paths were not checked; see git status

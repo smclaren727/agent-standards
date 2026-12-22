@@ -14,5 +14,5 @@ unlink "$1"
 unlink "$TMPDIR/original"
 ''']
 exit = 0
-stdout = "check: ok\ncheck: ok\n"
+stdout = "warn: comments: no check enforces this module\ncheck: ok\nwarn: comments: no check enforces this module\ncheck: ok\n"
 changes = []

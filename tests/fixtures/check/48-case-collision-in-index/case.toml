@@ -2,6 +2,7 @@ description = "T1: a second path differing only in case from AGENTS.md fails."
 args = ["check", "--staged"]
 exit = 1
 stdout = '''
+warn: comments: no check enforces this module
 fail: Agents.md: differs only in case from AGENTS.md
 check: 1 failed
 '''

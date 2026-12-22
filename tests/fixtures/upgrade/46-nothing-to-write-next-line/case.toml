@@ -1,0 +1,12 @@
+description = "release-0-2-0 AC5 (boundary): with nothing to write the next: line is still last, with and without --sync-rules."
+program = "sh"
+args = ["../run.sh"]
+exit = 0
+stdout = '''
+pin already v0.2.0
+nothing to write
+next: run agstd init to add .githooks/pre-merge-commit
+nothing to write
+next: run agstd init to add .githooks/pre-merge-commit
+'''
+changes = []

@@ -1,0 +1,9 @@
+description = "init-adopt AC8: a repo adopted with two hooks: check fails on the missing merge hook and exits 1 (release-0-2-0 Behaviour 6)."
+args = ["check"]
+exit = 1
+stdout = '''
+warn: comments: no check enforces this module
+fail: .githooks/pre-merge-commit: missing; agstd init writes it
+check: 1 failed
+'''
+changes = []

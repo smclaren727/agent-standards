@@ -12,6 +12,7 @@ Cases for the nine step 1 commands, made from real Git commits by scripts. No ob
 - `tools/validate.py`: runs every setup twice and checks the pack is well formed and deterministic. It needs no `agstd` binary.
 - `tools/mkresult.py`: builds a saved `agstd-verify-result/v1` file from real Git ids, with `result_digest` computed per RFC 8785 (sorted keys, no whitespace, integers only), so a setup can save a result without the binary.
 - `tools/lane.sh` and `tools/mkevidence.py`: build one real sequential test-first evidence file in a toy repo (spec, a `sh` test runner, attempt 1 `setup_error`, attempt 2 `assertion_failure`, the implementation, a later test change), with the patches made by `fx_patch` using C.14’s pinned Git options and hashes by `shasum -a 256`; `mkevidence.py` can tamper one field to give each L5 inconsistency.
+- `tools/docsrange.sh` and `tools/summary.py`: the toy repo of the documentation-only cases (a silent static check and a suite that leaves a marker outside the slot), and a script that runs `agstd verify` and prints the exit, status, claim, each check and stderr.
 - `tools/blind.py <out-dir>`: exports every case and table row without its expected result, under shuffled numbers, for readers who must answer from the spec alone. Give them `pack` and `cases`; `KEY.toml` maps numbers back.
 - `<group>/<case>/case.toml` and `<group>/<case>/setup.sh`: one case each.
 - `commit-msg/table.toml`: the shared message table, run against one setup.
@@ -84,7 +85,7 @@ Cases for the nine step 1 commands, made from real Git commits by scripts. No ob
 | `stdout` / `stderr` | Exact expected bytes. An omitted key means empty. |
 | `stdout_prefix` / `stderr_prefix` | Expected leading bytes, used instead of the exact form. |
 | `stdout_json` | stdout parsed as JSON must equal this JSON. |
-| `stdout_json_ignore` | JSON pointers (RFC 6901, with `*` standing for any array index) removed from both sides before the `stdout_json` comparison, e.g. `["/checks/*/duration_ms", "/result_digest"]`. Used for fields a fixture cannot fix (durations, the concrete host, the Git version) or that the spec leaves free (error wording). |
+| `stdout_json_ignore` | JSON pointers (RFC 6901, with `*` standing for any array index) removed from both sides before the `stdout_json` comparison, e.g. `["/checks/*/duration_ms", "/result_digest"]`. Used for fields a fixture cannot fix (durations, the concrete host, the Git version, the build id in `agstd_build`) or that the spec leaves free (error wording). |
 | `result_json` / `result_json_ignore` | The same two comparisons for a file written by `--out`: tables keyed by the file's path relative to `R/repo`. |
 | `check_result_digest` | `true`: the runner recomputes `result_digest` (SHA-256 of the RFC 8785 form of the result without that key, `sha256:<hex>`) of stdout's JSON, and of every `result_json` file, and requires it to match the stored one. |
 | `needs_network` / `needs_large_install` | `true` for a case that cannot run offline or needs a real ecosystem. Such cases live in `network/` and say so in `description`; no other case may set them. |

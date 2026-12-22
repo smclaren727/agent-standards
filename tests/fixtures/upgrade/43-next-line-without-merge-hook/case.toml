@@ -1,0 +1,12 @@
+description = "release-0-2-0 AC5: with no .githooks/pre-merge-commit, upgrade ends with the next: line."
+args = ["upgrade"]
+exit = 0
+stdout = '''
+upgraded v0.1.0 -> v0.2.0
+wrote .agstd-version
+next: run agstd init to add .githooks/pre-merge-commit
+'''
+changes = [".agstd-version"]
+
+[files]
+".agstd-version" = "@pack/starter/tree/.agstd-version"

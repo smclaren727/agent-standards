@@ -1,0 +1,33 @@
+description = "release-0-2-0 AC16: the warning appears with comments on and no marked check, and not with one marked or the module off; the exit is 0."
+program = "sh"
+args = ["../run.sh"]
+exit = 0
+stdout = '''
+# no check
+warn: comments: no check enforces this module
+check: ok
+exit 0
+# unmarked
+warn: comments: no check enforces this module
+check: ok
+exit 0
+# empty list
+warn: comments: no check enforces this module
+check: ok
+exit 0
+# marked
+check: ok
+exit 0
+# marked full, repeated, beside another
+check: ok
+exit 0
+# off, unmarked
+disabled: module comments since 2026-12-02: Fixture.
+check: ok
+exit 0
+# off, marked
+disabled: module comments since 2026-12-02: Fixture.
+check: ok
+exit 0
+'''
+changes = []

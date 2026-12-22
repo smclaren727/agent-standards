@@ -5,9 +5,10 @@ stdout = '''
 exception: paths.size_exempt for vendor/** since 2026-12-01: Vendored code is replaced, not edited.
 disabled: module arch_map since 2026-12-02: Fixture.
 warn: paths.test_paths matches no tracked file; agstd loosening will not list test changes
-warn: .githooks/pre-merge-commit: missing; agstd init writes it
+warn: comments: no check enforces this module
 warn: TODO.md: likely duplicate of a root record
+fail: .githooks/pre-merge-commit: missing; agstd init writes it
 fail: ROADMAP.md: missing
-check: 1 failed
+check: 2 failed
 '''
 changes = []

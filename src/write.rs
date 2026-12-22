@@ -188,6 +188,9 @@ fn config_target(mut path: PathBuf) -> io::Result<PathBuf> {
     }
     Err(io::Error::other("too many config symlinks"))
 }
+fn components(tag: &str) -> impl Iterator<Item = (usize, &str)> {
+    tag[1..].split('.').map(|n| (n.len(), n))
+}
 pub fn upgrade(view: View, sync: bool) -> Result<i32> {
     let root = view.root;
     let old = view.pin(sync).map_err(|s| {
@@ -203,7 +206,7 @@ pub fn upgrade(view: View, sync: bool) -> Result<i32> {
         tx.lines.push(if old == VERSION {
             format!("pin already {VERSION}")
         } else {
-            let verb = if old.starts_with("v0.0.") {
+            let verb = if components(&old).cmp(components(VERSION)).is_lt() {
                 "upgraded"
             } else {
                 "downgraded"
@@ -217,6 +220,10 @@ pub fn upgrade(view: View, sync: bool) -> Result<i32> {
     }
     if tx.count == 0 {
         tx.lines.push("nothing to write".into())
+    }
+    if !root.join(".githooks/pre-merge-commit").is_file() {
+        tx.lines
+            .push("next: run agstd init to add .githooks/pre-merge-commit".into());
     }
     tx.finish()
 }

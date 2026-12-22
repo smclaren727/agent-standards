@@ -1,0 +1,11 @@
+description = "release-0-2-0 AC4: upgrade from v0.3.0 prints `downgraded v0.3.0 -> v0.2.0`."
+args = ["upgrade"]
+exit = 0
+stdout = '''
+downgraded v0.3.0 -> v0.2.0
+wrote .agstd-version
+'''
+changes = [".agstd-version"]
+
+[files]
+".agstd-version" = "@pack/starter/tree/.agstd-version"

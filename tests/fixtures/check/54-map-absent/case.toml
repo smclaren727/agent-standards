@@ -2,6 +2,7 @@ description = "B3: ARCHITECTURE.md is optional with arch_map on."
 args = ["check", "--staged"]
 exit = 0
 stdout = '''
+warn: comments: no check enforces this module
 check: ok
 '''
 changes = []

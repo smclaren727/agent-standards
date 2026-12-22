@@ -1,0 +1,7 @@
+description = "release-0-2-0 AC17: enforces = [\"comments\", \"arch_map\"] exits 2 with `check 'lint': unknown module 'arch_map' in enforces`."
+args = ["check"]
+exit = 2
+stderr = '''
+agstd: error: agstd.toml: check 'lint': unknown module 'arch_map' in enforces
+'''
+changes = []

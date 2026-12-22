@@ -259,7 +259,11 @@ pub fn inventory(
         };
         let matched = matched.to_str().unwrap_or_default();
         let kind = c.kind;
-        let effect = if matches!(matched, CONFIG | PIN | RULES) {
+        let identical = kind == "renamed" && c.identical && category == "test_change";
+        let effect = if matches!(matched, CONFIG | PIN | RULES)
+            || identical
+            || category == "test_change" && matches!(kind, "added" | "deleted")
+        {
             "known"
         } else {
             "unknown"
@@ -280,14 +284,18 @@ pub fn inventory(
                 format!("pin {prev}{}", crate::VERSION)
             }
             _ if noun == "lockfile" => "lockfile changed; tool versions not parsed".into(),
-            _ => format!("{noun} {kind}"),
+            _ if identical => "test file renamed, content identical".into(),
+            _ => match c.counts {
+                Some((added, removed)) => format!("{noun} {kind}, +{added} -{removed}"),
+                None => format!("{noun} {kind}, binary"),
+            },
         };
         let from = old_path
             .as_ref()
             .map(|p| format!("{p} -> "))
             .unwrap_or_default();
         let line = format!("- [{category}] {kind} {from}{path} (effect={effect}): {description}");
-        let value = json!({"category":category,"path":path,"old_path":old_path,"change":kind,"effect":effect,"summary":description});
+        let value = json!({"category":category,"path":path,"old_path":old_path,"change":kind,"effect":effect,"summary":description,"added":c.counts.map(|n|n.0),"removed":c.counts.map(|n|n.1)});
         items.push(((category, c.path, kind), line, value));
     }
     items.sort_by(|a, b| a.0.cmp(&b.0));

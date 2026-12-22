@@ -2,6 +2,7 @@ description = "C.13 H3: a check needing a concrete host this machine is not is s
 args = ["hook", "pre-commit"]
 exit = 0
 stdout = '''
+warn: comments: no check enforces this module
 check: ok
 run far: skipped: needs host {{other_host}}, this is {{this_host}}
 hook: ok

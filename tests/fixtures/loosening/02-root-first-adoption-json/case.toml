@@ -14,7 +14,9 @@ stdout_json = '''
       "old_path": null,
       "change": "added",
       "effect": "unknown",
-      "summary": "policy document added"
+      "summary": "policy document added, +3 -0",
+      "added": 3,
+      "removed": 0
     },
     {
       "category": "rule_change",
@@ -22,7 +24,9 @@ stdout_json = '''
       "old_path": null,
       "change": "added",
       "effect": "known",
-      "summary": "pin v0.1.0"
+      "summary": "pin v0.2.0",
+      "added": 1,
+      "removed": 0
     },
     {
       "category": "rule_change",
@@ -30,7 +34,9 @@ stdout_json = '''
       "old_path": null,
       "change": "added",
       "effect": "unknown",
-      "summary": "hook added"
+      "summary": "hook added, +7 -0",
+      "added": 7,
+      "removed": 0
     },
     {
       "category": "rule_change",
@@ -38,7 +44,9 @@ stdout_json = '''
       "old_path": null,
       "change": "added",
       "effect": "unknown",
-      "summary": "hook added"
+      "summary": "hook added, +7 -0",
+      "added": 7,
+      "removed": 0
     },
     {
       "category": "rule_change",
@@ -46,7 +54,9 @@ stdout_json = '''
       "old_path": null,
       "change": "added",
       "effect": "unknown",
-      "summary": "hook added"
+      "summary": "hook added, +7 -0",
+      "added": 7,
+      "removed": 0
     },
     {
       "category": "rule_change",
@@ -54,7 +64,9 @@ stdout_json = '''
       "old_path": null,
       "change": "added",
       "effect": "known",
-      "summary": "adopted agstd.toml"
+      "summary": "adopted agstd.toml",
+      "added": 5,
+      "removed": 0
     },
     {
       "category": "rule_change",
@@ -62,15 +74,19 @@ stdout_json = '''
       "old_path": null,
       "change": "added",
       "effect": "known",
-      "summary": "rules file added"
+      "summary": "rules file added, +39 -0",
+      "added": 39,
+      "removed": 0
     },
     {
       "category": "test_change",
       "path": "tests/a_test.rs",
       "old_path": null,
       "change": "added",
-      "effect": "unknown",
-      "summary": "test file added"
+      "effect": "known",
+      "summary": "test file added, +2 -0",
+      "added": 2,
+      "removed": 0
     }
   ]
 }

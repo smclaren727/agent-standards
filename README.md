@@ -2,16 +2,16 @@
 
 `agstd` is a small command-line tool that holds a repository to a set of standards when most of its commits are written by LLM agents. It is one static Rust binary. It works with any language, host or agent, because the project declares its own checks and `agstd` only runs and records them.
 
-Version 0.1.0. It runs on macOS and Linux and needs Git. It has been used only on its own repository so far.
+Version 0.2.0. It runs on macOS and Linux and needs Git. It is used on its own repository and on two others.
 
 Run `agstd --help` to list all commands and options.
 
 ## What it does
 
 - **Checks the exact content being committed.** A check sees the staged or committed files and nothing else, never the working checkout. An unstaged edit cannot make a commit pass or fail.
-- **Runs the project's own checks.** `agstd.toml` lists them. Fast `static` checks run in the pre-commit hook; every check runs in `agstd verify` before merge.
+- **Runs the project's own checks.** `agstd.toml` lists them. Fast `static` checks run in the pre-commit hook; every check runs in `agstd verify` before merge. A range that changes only Markdown no check reads skips the `full` checks, and the result says so.
 - **Records a verification result.** `verify` writes a JSON result bound to one commit, the config and the host, with a digest, so a later reader can confirm what was verified.
-- **Lists changes that loosen the rules.** `agstd loosening` shows changes to tests, tool configs, hooks and policy files in a range, for a reviewer to judge.
+- **Lists changes that loosen the rules.** `agstd loosening` shows changes to tests, tool configs, hooks and policy files in a range, with the lines each gained and lost, for a reviewer to judge.
 - **Carries the procedures an agent needs.** `agstd docs <topic>` prints the written procedure or prompt for a task, such as planning, writing a spec, or briefing a builder and a test writer.
 
 It has no sandbox. Every check runs with the user's own permissions and is reported as `unconfined`.
@@ -22,7 +22,13 @@ It has no sandbox. Every check runs with the user's own permissions and is repor
 cargo install --locked --path .
 ```
 
-There is no published release yet, so build it from a checkout of this repository.
+There is no published binary, so build it from a checkout of this repository. `agstd --version` names the version and the commit the binary was built from:
+
+```text
+agstd v0.2.0 (9cb35a6e1f02)
+```
+
+The build reads `<commit>-modified` when tracked files had changes, and `unknown` outside a Git work tree. Only the version is compared with a repository's pin.
 
 ## Start in a repository
 
@@ -52,7 +58,7 @@ todo: AGENTS.md: no Markdown link to docs/agstd.md
 next: stage these files, do each todo, then run agstd check --staged
 ```
 
-A path that is a directory or a symlink, or a hook that is not executable, is refused with exit 2 before anything is written. In a repository set up before the merge hook existed, `agstd check` warns that `.githooks/pre-merge-commit` is missing; run `agstd init` again to add it.
+A path that is a directory or a symlink, or a hook that is not executable, is refused with exit 2 before anything is written. In a repository set up before the merge hook existed, `agstd check` fails because `.githooks/pre-merge-commit` is missing; run `agstd init` again to add it.
 
 Run `agstd init` without the flag to turn the hooks on. Then declare the project's checks:
 
@@ -74,6 +80,13 @@ cmd = ["python3", "tools/run-tests.py"]
 
 A check that needs installed dependencies declares a `[[setup]]` entry, because untracked and ignored folders such as `node_modules` are not part of the content a check sees. `agstd docs setup-demo` explains this.
 
+Two settings tell `agstd` what it cannot see for itself:
+
+- `enforces = ["comments"]` on a check says that the check rejects comments. While the `comments` module is on and no check is marked, `agstd check` warns.
+- `paths.test_reads` lists Markdown that a check reads outside `paths.test_paths`, such as a test input or a file compiled into the build.
+
+A range is documentation-only when every changed path ends in `.md` and none is under `paths.test_paths`, `paths.golden_paths` or `paths.test_reads`. `agstd verify` then skips the `full` checks and records `coverage_claim` `docs_only`. A Markdown file that a check reads and no list names can change without that check running.
+
 ## Commands
 
 | Command | What it does |
@@ -82,11 +95,12 @@ A check that needs installed dependencies declares a `[[setup]]` entry, because 
 | `agstd check [--staged]` | Checks the built-in rules: file sizes, records, the rules file, the config |
 | `agstd hook pre-commit` | Runs `check --staged` and every `static` check on the staged content |
 | `agstd hook commit-msg <file>` | Checks the commit header: `<type>[(scope)][!]: <description>` |
-| `agstd verify <base \| --root>` | Runs every check on a commit and writes the verification result |
-| `agstd loosening <base \| --root>` | Lists changes in the range that could weaken enforcement |
+| `agstd verify <base \| --root>` | Runs every check on a commit and writes the verification result; a documentation-only range skips the `full` checks |
+| `agstd loosening <base \| --root>` | Lists changes in the range that could weaken enforcement, with line counts |
 | `agstd changelog [YYYY-MM] [--write]` | Generates a month's changelog from commit headers |
 | `agstd docs [<topic> \| --list]` | Prints a procedure or prompt |
 | `agstd upgrade [--sync-rules]` | Moves the pin and the rules file to this binary's version |
+| `agstd --version` | Prints the version and the build |
 
 Exit codes are the same everywhere: `0` passed, `1` failed, `2` incomplete or an error that stopped the run, `130` interrupted. Incomplete means `agstd` could not give an answer; it is never treated as a pass.
 

@@ -2,6 +2,7 @@ description = "init-adopt AC19: a path differing only in case from .githooks/pre
 args = ["check", "--staged"]
 exit = 1
 stdout = '''
+warn: comments: no check enforces this module
 fail: .githooks/Pre-Merge-Commit: differs only in case from .githooks/pre-merge-commit
 check: 1 failed
 '''

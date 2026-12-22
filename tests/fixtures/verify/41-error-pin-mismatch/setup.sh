@@ -20,7 +20,7 @@ EOT
 git add -A
 fx_commit base 2026-12-02T09:00:00+00:00 'chore: configure verification'
 git switch -q -c feature
-printf 'v0.2.0\n' > .agstd-version
+printf 'v0.3.0\n' > .agstd-version
 git add .agstd-version
 fx_commit c1 2026-12-03T09:00:00+00:00 'chore: bump pin'
 fx_record head HEAD

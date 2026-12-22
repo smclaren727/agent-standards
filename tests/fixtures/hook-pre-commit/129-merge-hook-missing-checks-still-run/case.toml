@@ -1,0 +1,11 @@
+description = "release-0-2-0 Failure cases, Merge hook: the hook fails on it and still runs the static checks."
+args = ["hook", "pre-commit"]
+exit = 1
+stdout = '''
+warn: comments: no check enforces this module
+fail: .githooks/pre-merge-commit: missing; agstd init writes it
+check: 1 failed
+run lint: pass (unconfined)
+hook: 1 failed
+'''
+changes = []
