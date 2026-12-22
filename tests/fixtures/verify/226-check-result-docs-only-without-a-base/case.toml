@@ -1,0 +1,15 @@
+description = "release-0-2-0 --check-result: a docs_only claim with no base (root_commit) is malformed or contradictory offline; the unedited result, a .md policy document change, is ok."
+program = "sh"
+args = ["../run.sh", "{{base}}"]
+exit = 0
+stdout = '''
+verify exit 0
+docs_only AGENTS.md
+# unedited
+check-result: ok
+offline exit 0
+# edited
+agstd: error: malformed or contradictory verification result
+offline exit 2
+'''
+changes = []

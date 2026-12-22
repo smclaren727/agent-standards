@@ -193,14 +193,38 @@ fn valid(r: &Value, offline: bool) -> Option<()> {
     {
         return None;
     }
+    if docs
+        && (base.is_null()
+            || base == &c["sha"]
+            || c["range_commits"] == 0
+            || inventory["items"].as_array().is_some_and(|items| {
+                items.iter().any(|item| {
+                    item["category"] == "test_change"
+                        || !item["path"].as_str().is_some_and(|p| p.ends_with(".md"))
+                        || item["old_path"]
+                            .as_str()
+                            .is_some_and(|p| !p.ends_with(".md"))
+                })
+            }))
+    {
+        return None;
+    }
     let checkout = base
         .as_str()
         .filter(|_| !offline)
         .and_then(|b| View::tree(Path::new("."), b).ok());
     let pin = match checkout {
         Some(view) => view.pin(false).ok(),
+        None if offline && !base.is_null() && inventory.is_null() => prompts
+            .iter()
+            .find(|&&rev| rev != version)
+            .map(|&rev| rev.to_owned()),
         None => recorded_pin(r).map(str::to_owned),
     };
+    let unsettled = offline
+        && prompts
+            .iter()
+            .any(|&rev| rev != version && Some(rev) == pin.as_deref());
     let prompts_ok = prompts
         .into_iter()
         .all(|rev| rev == version || Some(rev) == pin.as_deref());
@@ -253,7 +277,7 @@ fn valid(r: &Value, offline: bool) -> Option<()> {
     (status == expected
         || status == "fail"
             && matches!(expected, "pass" | "pending")
-            && evidence["spec_sha"].is_string())
+            && (unsettled || evidence["spec_sha"].is_string()))
     .then_some(())
 }
 

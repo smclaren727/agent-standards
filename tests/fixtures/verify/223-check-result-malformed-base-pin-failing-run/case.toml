@@ -1,0 +1,13 @@
+description = "release-0-2-0 --check-result: the failing result of a range whose base pin is malformed (no final line feed) is not a full pass, against the checkout and offline, never malformed."
+program = "sh"
+args = ["../run.sh", "{{base}}"]
+exit = 0
+stdout = '''
+verify exit 1
+status fail
+check-result: not a full pass
+checkout exit 1
+check-result: not a full pass
+offline exit 1
+'''
+changes = []

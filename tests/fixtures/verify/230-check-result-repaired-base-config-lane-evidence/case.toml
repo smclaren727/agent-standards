@@ -1,0 +1,13 @@
+description = "release-0-2-0 --check-result: a passing result with loosening null, from a range that repairs an invalid base agstd.toml, accepts lane evidence naming the base pin, against the checkout and offline."
+program = "sh"
+args = ["../run.sh", "{{base0}}"]
+exit = 0
+stdout = '''
+verify exit 0
+status pass loosening null prompts brief-tester@v0.1.0 lane@v0.1.0
+check-result: ok
+checkout exit 0
+check-result: ok
+offline exit 0
+'''
+changes = []
