@@ -1,16 +1,20 @@
 source "$FIXTURE_PACK/tools/lib.sh"
 fx_starter_commit
 fx_script scripts/lint.sh <<'EOS'
-(
-  sleep 300 &
-  echo $! > "$TMPDIR/pid"
-)
+orphan() {
+  (
+    sleep 300 &
+    echo $! > "$TMPDIR/pid"
+  )
+  kill "-$1" "$(cat "$TMPDIR/pid")"
+}
+if [ "$(uname)" = Linux ]; then orphan 34; fi
+orphan 9
 pid="$(cat "$TMPDIR/pid")"
-kill -9 "$pid"
 tries=0
 while kill -0 "$pid" 2>/dev/null; do
   tries=$((tries + 1))
-  if [ "$tries" -gt 20 ]; then
+  if [ "$tries" -gt 100 ]; then
     echo "orphan still there" >&2
     exit 1
   fi

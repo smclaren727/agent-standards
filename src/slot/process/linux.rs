@@ -6,6 +6,7 @@ use std::{
 
 #[cfg(target_os = "linux")]
 use nix::{
+    errno::Errno,
     sys::{
         prctl::set_child_subreaper,
         wait::{Id, WaitPidFlag, waitid, waitpid},
@@ -159,11 +160,14 @@ fn reaped_pid(result: nix::Result<WaitStatus>) -> Option<Pid> {
 }
 
 /// Reaps adopted children that have exited, so they do not linger as zombies.
-/// `command` is the running command, which its own waiter reaps.
+/// `command` is the running command, which its own waiter reaps. nix answers
+/// `EINVAL` for a child that a real-time signal killed.
 #[cfg(target_os = "linux")]
 pub(super) fn reap(baseline: &BTreeSet<Pid>, command: Pid) {
     let exited = WaitPidFlag::WEXITED | WaitPidFlag::WNOHANG | WaitPidFlag::WNOWAIT;
-    if reaped_pid(waitid(Id::All, exited)).is_none_or(|pid| pid == command) {
+    let peek = waitid(Id::All, exited);
+    let undecodable = peek == Err(Errno::EINVAL);
+    if !undecodable && reaped_pid(peek).is_none_or(|pid| pid == command) {
         return;
     }
     let me = getpid();

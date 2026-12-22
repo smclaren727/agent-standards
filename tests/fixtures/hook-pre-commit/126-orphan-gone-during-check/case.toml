@@ -1,4 +1,4 @@
-description = "S8: a process whose parent exited and which then dies is gone while the check still runs: kill -0 fails for it"
+description = "S8: a process whose parent exited and which then dies is gone while the check still runs: kill -0 fails for it, also after another orphan died by a real-time signal on Linux"
 args = ["hook", "pre-commit"]
 exit = 0
 stdout = "check: ok\nrun lint: pass (unconfined)\nhook: ok\n"
