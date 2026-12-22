@@ -8,7 +8,7 @@ use std::{
 use nix::{
     sys::{
         prctl::set_child_subreaper,
-        wait::{WaitPidFlag, waitpid},
+        wait::{Id, WaitPidFlag, waitid, waitpid},
     },
     unistd::getpid,
 };
@@ -155,6 +155,23 @@ fn reaped_pid(result: nix::Result<WaitStatus>) -> Option<Pid> {
     match result {
         Ok(WaitStatus::Exited(pid, _) | WaitStatus::Signaled(pid, _, _)) => Some(pid),
         _ => None,
+    }
+}
+
+/// Reaps adopted children that have exited, so they do not linger as zombies.
+/// `command` is the running command, which its own waiter reaps.
+#[cfg(target_os = "linux")]
+pub(super) fn reap(baseline: &BTreeSet<Pid>, command: Pid) {
+    let exited = WaitPidFlag::WEXITED | WaitPidFlag::WNOHANG | WaitPidFlag::WNOWAIT;
+    if reaped_pid(waitid(Id::All, exited)).is_none_or(|pid| pid == command) {
+        return;
+    }
+    let me = getpid();
+    let owned = crate::git::OWNED_CHILDREN.lock().unwrap().clone();
+    for (pid, stat) in processes(false).unwrap_or_default() {
+        if stat.zombie && pid != command && stat.sweepable(pid, me, baseline, &owned) {
+            let _ = waitpid(pid, Some(WaitPidFlag::WNOHANG));
+        }
     }
 }
 

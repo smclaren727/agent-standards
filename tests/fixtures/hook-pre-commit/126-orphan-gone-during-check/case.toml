@@ -1,0 +1,6 @@
+description = "S8: a process whose parent exited and which then dies is gone while the check still runs: kill -0 fails for it"
+args = ["hook", "pre-commit"]
+exit = 0
+stdout = "check: ok\nrun lint: pass (unconfined)\nhook: ok\n"
+stderr = "orphan gone\n"
+changes = []

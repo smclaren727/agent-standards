@@ -110,6 +110,10 @@ pub fn run(
                     recorder.poll();
                     continue;
                 }
+                #[cfg(target_os = "linux")]
+                if let Some(baseline) = &run.baseline {
+                    linux::reap(baseline, group);
+                }
                 thread::sleep(Duration::from_millis(5));
             }
         }
