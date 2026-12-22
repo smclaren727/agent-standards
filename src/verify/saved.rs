@@ -228,11 +228,12 @@ fn valid(r: &Value, offline: bool) -> Option<()> {
         .as_str()
         .filter(|_| !offline)
         .and_then(|b| View::tree(Path::new("."), b).ok());
+    let base_unread = checkout.is_none();
     let pin = match checkout {
         Some(view) => view.pin(false).ok(),
         None => recorded_pin(r, &prompts).map(str::to_owned),
     };
-    let unsettled = offline
+    let unsettled = base_unread
         && prompts
             .iter()
             .any(|&rev| rev != version && Some(rev) == pin.as_deref());

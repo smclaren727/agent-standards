@@ -1,0 +1,19 @@
+description = "release-0-2-0 --check-result: the failing result of a range with a malformed base pin is not a full pass in a repository without the base commit."
+program = "sh"
+args = ["../run.sh", "{{base}}"]
+exit = 0
+stdout = '''
+verify exit 1
+status fail loosening present prompts lane@v0.1.0
+check-result: not a full pass
+checkout exit 1
+check-result: not a full pass
+offline exit 1
+shallow lacks the base
+check-result: not a full pass
+shallow exit 1
+fresh lacks the base
+check-result: not a full pass
+fresh exit 1
+'''
+changes = []

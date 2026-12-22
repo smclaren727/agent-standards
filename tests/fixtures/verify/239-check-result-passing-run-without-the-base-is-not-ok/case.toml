@@ -1,0 +1,19 @@
+description = "release-0-2-0 --check-result: the passing result of a base pin prompt, with loosening null, is never ok in a repository without the base commit."
+program = "sh"
+args = ["../run.sh", "{{base}}"]
+exit = 0
+stdout = '''
+verify exit 0
+status pass loosening null prompts lane@v0.1.0
+check-result: ok
+checkout exit 0
+check-result: ok
+offline exit 0
+shallow lacks the base
+check-result: result differs from checkout
+shallow exit 1
+fresh lacks the base
+check-result: result differs from checkout
+fresh exit 1
+'''
+changes = []
